@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-integrity:
+    name: repository-integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify required project documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s NEON_MASTER_PROMPT.md
+          test -s docs/AI_COLLABORATION_HUB_PLAN.md
+          test -s docs/AI_TASK_PROTOCOL.md
+          test -s docs/NEON_ARCHITECTURE.md
+          test -s docs/NEON_PROGRESS.md
+          test -s CLAUDE.md
+          echo "Required NEON project documents are present."
+
+      - name: Validate package scripts when a Node project exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f package.json ]; then
+            echo "No root package.json yet; application build checks are deferred until the stack is selected."
+            exit 0
+          fi
+
+          node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'))"
+          if [ -f package-lock.json ]; then
+            npm ci
+          elif [ -f pnpm-lock.yaml ]; then
+            corepack enable
+            pnpm install --frozen-lockfile
+          elif [ -f yarn.lock ]; then
+            corepack enable
+            yarn install --immutable
+          else
+            echo "No recognized lockfile found; refusing a non-reproducible install."
+            exit 1
+          fi
+
+          node -e "const p=require('./package.json'); for (const s of ['lint','typecheck','test','build']) if (p.scripts?.[s]) console.log(s)"
+          for script in lint typecheck test build; do
+            if npm run | grep -qE "^  ${script}($| )"; then
+              npm run "$script"
+            fi
+          done
