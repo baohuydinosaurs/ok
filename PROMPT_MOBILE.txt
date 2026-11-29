@@ -12,6 +12,7 @@ This specification governs two independent deliverables: (A) the real NEON TRINE
 - Every explicitly approved idea is a requirement. Preserve the approved feature inventory and document it consistently in the dossier and all three profile prompts. Do not add a proposal to the approved inventory merely because it was discussed or selected for analysis.
 - Track each requirement accurately as DISCUSSED, APPROVED, DOCUMENTED, IMPLEMENTED or VERIFIED. Documentation is not implementation; implementation is not verification.
 - Never silently omit, downgrade, rename, reinterpret, renumber or delete an approved requirement. If two requirements conflict, reconcile them without loss where possible; if genuine conflict remains, ask the project owner before changing either.
+- For the film's website-interface shots, the user has authorized only the eight specified UI background-color intensity variations, alternating light/dark. No other interface, content, asset, camera, sound, application setting, source or data change is authorized without explicit prior permission.
 - MOBILE, BALANCED and ULTRA must retain the same approved core features, modules, navigation, story and project compatibility. Profiles change resource/quality strategy, not access to paid features or the feature inventory.
 - Respect the approved zero-cost policy: no mandatory paid subscription, AI/API, model, hosting, VPS, cloud storage/database, plugin or license for core use. Prefer local-first and compatible open-source tooling; disclose optional free-tier quotas, accounts, network requirements and terms.
 - Never expose credentials, tokens, private user data or secrets in source, repository, logs, exports, film captures or the consolidated source file. Never silently upload project data or enable telemetry.
@@ -242,6 +243,32 @@ LIVE-CODING AUTHENTICITY — NON-NEGOTIABLE
 - The 02:00–05:00 live-coding segment overrides any older generic website-tour description for that exact time window. It does not authorize deleting any other approved story beat; the timeline above relocates and preserves them.
 
 VISUAL GRAMMAR
+
+
+UI BACKGROUND COLOR VARIATION — USER-APPROVED SCOPE ONLY
+The NEON TRINER website/application interface shown in the 20-minute introduction must appear in alternating light and dark background-color states. Show all eight requested intensity levels:
+LIGHT FAMILY:
+1. Bright (sáng)
+2. Moderately Bright (sáng vừa)
+3. Medium Bright (sáng trung bình)
+4. Extremely Bright (cực sáng)
+DARK FAMILY:
+5. Dark (tối)
+6. Slightly Dark (tối nhẹ)
+7. Medium Dark (tối trung bình)
+8. Extremely Dark (cực tối)
+
+SEQUENCING
+- Interleave the light and dark states throughout the film rather than placing all light states together and all dark states together. Suggested progression: Bright → Dark → Moderately Bright → Slightly Dark → Medium Bright → Medium Dark → Extremely Bright → Extremely Dark, then repeat or rearrange while preserving clear light/dark alternation.
+- Use deliberate cuts or smooth background-only transitions within the existing 20-minute timeline. These are variations of the same website interface, not eight different website designs.
+- Keep the same underlying interface composition visible across comparisons so viewers can clearly perceive that only its background color changes.
+- The ONLY permitted change in these shots is the website/application UI background color or background fill. Do not change the interface layout, page, navigation, content, text, typography, font size/weight, icons, buttons, controls, component states, spacing, dimensions, positions, cursor behavior, assets, animations, camera framing, audio, or any other visual/audio property as part of this variation.
+- Preserve the original foreground colors and all content exactly. Select background shades that maintain readable contrast with the unchanged foreground. If any requested intensity makes existing text or controls unreadable, do not silently alter text, icons, borders or other elements to compensate; choose a still-legible shade within that intensity or pause and request the owner's permission.
+- Do not recolor foreground surfaces, text, icons, borders, buttons, illustrations, the film's cosmic scenery, or the NEON brand identity.
+- Do not change the application's saved theme, settings, source code, content or user data merely to create the film shots. Use an existing legitimate background control if available, or a precisely isolated background-only post-production treatment that does not affect foreground pixels. If neither is possible without changing other elements, stop and ask before proceeding.
+- Do not invent a theme-switching feature or claim that the application supports eight selectable themes unless that feature actually exists. If the eight states are created only for the film in post-production, label them as film presentation treatments, not shipped app functionality.
+- These background variations do not authorize any redesign, retouching, UI cleanup, animation change, content replacement, whole-frame color grading, or any other modification. Any additional change requires the user's explicit prior approval.
+- Keep the original 20:00 runtime, four chapter boundaries, approved Hybrid style, live-coding sequence and every other approved story beat unchanged.
 Deep black foundations; nebulae, galaxies and stars; pearl white, platinum silver, ice cyan and aurora violet; holographic geometry; premium Liquid Glass; controlled Bloom; volumetric light; macro source code; cinematic 3D camera movement and depth of field. Maintain one recurring luminous motif across all four chapters. Use restrained premium composition in the product showcase and high-impact scale in the finale. Avoid generic cluttered cyberpunk, random HUD, illegible text, excessive bloom, cheap transitions and repetitive stock footage.
 
 PROGRAMMING PRESENTATION MODES
