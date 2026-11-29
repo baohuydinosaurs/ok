@@ -750,7 +750,8 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
   const search=byId("proposal-search"), large=byId("large-filter"), small=byId("small-filter"), view=byId("view-mode");
   function filtered(){
     const q=(search.value||"").toLocaleLowerCase("vi").trim();
-    return data.filter(r=>(large.value==="all"||String(r.large)===large.value)&&(small.value==="all"||(r.large+"-"+r.small)===small.value)&&(!q||String(r.id).includes(q)||r.title.toLocaleLowerCase("vi").includes(q)||r.description.toLocaleLowerCase("vi").includes(q)));
+    const exactId=q.match(/^#?(\d+)$/);
+    return data.filter(r=>(large.value==="all"||String(r.large)===large.value)&&(small.value==="all"||(r.large+"-"+r.small)===small.value)&&(!q||(exactId?r.id===Number(exactId[1]):r.title.toLocaleLowerCase("vi").includes(q)||r.description.toLocaleLowerCase("vi").includes(q))));
   }
   function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function render(){
