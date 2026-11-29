@@ -84,7 +84,7 @@ FEATURE MODULES
 2. Design Studio — composition, 3D geometry, scene/material editing and Liquid Glass.
 3. AI Workflow — visual node/workflow system; distinguish connected providers from local examples/unconfigured nodes.
 4. Gallery / 118 Elements — gallery and 118-elements concept; verify scientific data/count.
-5. Code Symphony — code-focused visual experience; keyboard-reactive audio only if implemented, user-enabled and tested.
+5. Code Symphony — code-focused creative workspace. Integrate the real source-code page/module identified as page/source number 6 in the actual project navigation/source map; it must provide a real editor, save, Run, runtime, preview/output, diagnostics and a reproducible 2D/3D coding workflow. This page number is distinct from item 6 in this feature list (RUN NEON STUDIO / RUN). Keyboard-reactive audio is optional and only a real feature when implemented, user-enabled and tested.
 6. RUN NEON STUDIO / RUN — real launch/experience flow.
 7. Singularity — central convergence/transition experience.
 8. Portals and Wormholes — visual/interactive motifs; do not present speculative physics as proven technology.
@@ -155,6 +155,7 @@ Record exact commands and outcomes as PASSED/FAILED/NOT RUN. Never mark unrun ch
 APP ACCEPTANCE:
 - Complete modular project exists and launches.
 - Approved modules are integrated or their exact blocker/status is disclosed.
+- The actual source-code page/source module numbered 6 is integrated with editor, save, Run, runtime, preview/output, diagnostics and reproducible 2D/3D code execution; do not confuse this page identifier with feature-module item 6 (RUN NEON STUDIO / RUN).
 - Feature parity across profiles is documented; no automatic Lite cuts.
 - ULTRA ~135K particle target has an actual benchmark or measured limitation.
 - Settings/Control Center works.
@@ -191,7 +192,7 @@ CHAPTER I — THE FIRST PULSE & THE CODE (00:00–05:00)
 01:20–01:40 — Life & Evolution: prebiotic chemistry as an active research topic, early life, cells, DNA, evolution and biodiversity. Avoid presenting a disputed origin-of-life pathway as settled fact.
 01:40–01:55 — Life to Humanity: biodiversity, non-avian dinosaur extinction, mammals, humans, tools, language and civilization. Never depict humans living alongside non-avian dinosaurs.
 01:55–02:00 — The Hand of Creation: a hand approaches a luminous bilingual gateway; the selected language symbol merges into a palm-signature and becomes the transition into the code demonstration.
-02:00–02:20 — OPEN THE REAL SOURCE-CODE PAGE / MODULE NUMBER 6: show the actual NEON TRINER page/module numbered 6 in the project's real source/navigation structure, with the real editor and preview/output visible. Inspect the repository's page map and preserve the owner's intended number 6. Do not confuse this source-code page number with item 6 in the separate feature-module list (RUN NEON STUDIO / RUN), and do not invent a substitute page.
+02:00–02:20 — OPEN THE REAL SOURCE-CODE PAGE / MODULE NUMBER 6: show the actual NEON TRINER source-code page/module number 6 in the project's real source/navigation structure, with the real editor and preview/output visible. Inspect the repository's page map and preserve the owner's intended number 6. Do not confuse this source-code page number with feature-module item 6 (RUN NEON STUDIO / RUN), and do not invent a substitute page.
 02:20–03:00 — WRITE A REAL 2D EFFECT: write or edit actual source code that creates a visible 2D effect in the real runtime. Show enough code context to understand the operation.
 03:00–03:40 — RUN THE 2D EFFECT: activate the real Run action and show the effect appearing in the actual preview/output area.
 03:40–04:20 — WRITE A REAL 3D EFFECT: write or edit actual source code that creates a visible 3D object, scene or effect, with real depth and motion/lighting where supported. Show the code and actual preview.
@@ -231,7 +232,7 @@ The application itself must provide the approved language gate: two columns, Ti�
 LIVE-CODING AUTHENTICITY — NON-NEGOTIABLE
 - The editor, page/module 6, Run action, runtime, preview/output, diagnostics and source changes must be real, integrated application functions. They cannot be a mockup or a disconnected code animation.
 - The code visible on screen must be the exact code that produces the displayed 2D/3D output. Capture genuine execution from the application/browser.
-- The source page/module number 6 must be resolved against the actual project page/source map. Preserve that identifier; do not silently reinterpret it as feature module #6 or renumber it.
+- The source-code page/module number 6 must be resolved against the actual project page/source map. Preserve that identifier; do not silently reinterpret it as feature module #6 or renumber it.
 - Typing presentation speed may be adjusted, paused or accelerated to fit the shot, but this is only a presentation/playback control. It must preserve exact source content and must not change runtime speed, code semantics or execution results.
 - The final source must be saved, reproducible and actually executed. A scripted typing playback is acceptable only when it writes the same final source that is then genuinely run.
 - Use a reproducible demo project and clean baseline. Introduce a real, safe, intentional error; show its diagnostic; fix the cause; rerun.
