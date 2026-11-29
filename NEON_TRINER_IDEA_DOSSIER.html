@@ -742,7 +742,8 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
   });
   records.sort((a,b)=>a.id-b.id);
   const unique=new Map(records.map(r=>[r.id,r]));
-  const data=[...unique.values()];\n  const duplicateIds=records.map(r=>r.id).filter((id,i,arr)=>arr.indexOf(id)!==i);\n  const missingIds=Array.from({length:550},(_,i)=>i+1).filter(id=>!unique.has(id));
+  const data=[...unique.values()];
+  const duplicateIds=records.map(r=>r.id).filter((id,i,arr)=>arr.indexOf(id)!==i);\n  const missingIds=Array.from({length:550},(_,i)=>i+1).filter(id=>!unique.has(id));
   const status=byId("proposal-status"), count=byId("proposal-count"), results=byId("proposal-results");
   const search=byId("proposal-search"), large=byId("large-filter"), small=byId("small-filter"), view=byId("view-mode");
   function filtered(){
@@ -789,9 +790,10 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
   try{const saved=JSON.parse(localStorage.getItem("neon-triner-dossier-theme")||"null");applyTheme(saved&&saved.bg? saved:defaults,false);}catch(e){applyTheme(defaults,false);}
 
   byId("landscape-btn").addEventListener("click",async()=>{
-    const out=byId("orientation-status");
-    try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)await document.documentElement.requestFullscreen();}catch(e){}
-    try{if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock("landscape");out.textContent="Đã yêu cầu khóa ngang. Nếu thiết bị từ chối, hãy xoay máy thủ công.";}else{out.textContent="Thiết bị/trình duyệt không hỗ trợ khóa ngang; giao diện vẫn tự thích ứng."}}catch(e){out.textContent="Không thể khóa hướng trên trình duyệt này. Hãy xoay thiết bị ngang; nội dung vẫn dùng được."}
+    const out=byId("orientation-status"),btn=byId("landscape-btn");
+    if(document.fullscreenElement){try{await document.exitFullscreen();if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();btn.textContent="Mở toàn màn hình ngang";out.textContent="Đã thoát toàn màn hình.";}catch(e){out.textContent="Trình duyệt không cho thoát toàn màn hình bằng điều khiển này.";}return;}
+    try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();}catch(e){}
+    try{if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock("landscape");btn.textContent="Thoát toàn màn hình";out.textContent="Đã yêu cầu khóa ngang. Nếu thiết bị từ chối, hãy xoay máy thủ công.";}else{out.textContent="Thiết bị/trình duyệt không hỗ trợ khóa ngang; giao diện vẫn tự thích ứng."}}catch(e){out.textContent="Không thể khóa hướng trên trình duyệt này. Hãy xoay thiết bị ngang; nội dung vẫn dùng được."}
   });
   render();
   if(data.length!==550||duplicateIds.length||missingIds.length){status.textContent="CẢNH BÁO: "+data.length+" ID duy nhất; "+duplicateIds.length+" trùng; "+missingIds.length+" thiếu. Không công bố đủ cho đến khi sửa.";}
