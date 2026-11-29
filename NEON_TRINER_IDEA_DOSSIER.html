@@ -225,4 +225,44 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 <ul><li>Cả ba cấu hình phải giữ cùng danh mục tính năng; chỉ khác chiến lược triển khai, ngân sách tài nguyên và fallback phù hợp thiết bị.</li><li>Gesture camera, điều khiển giọng nói và haptic phải xin quyền/kiểm tra phần cứng, cho phép người dùng chủ động bật và luôn có phương án thay thế bằng chuột, cảm ứng, bàn phím hoặc điều khiển trên màn hình.</li><li>Hồ sơ, bố cục, lịch sử hoạt động và preset phải công khai phạm vi lưu trữ; không tuyên bố đồng bộ đám mây nếu chưa có dịch vụ thực.</li><li>Không gọi tính năng là AI-powered nếu chưa tích hợp mô hình/dịch vụ AI thực; nếu dùng luật cục bộ phải mô tả trung thực.</li><li>Animation, holographic effects, 3D cursor và Developer HUD phải tuân thủ reduced-motion, accessibility và cài đặt hiệu năng.</li><li>Kiểm thử responsive, thao tác bàn phím/cảm ứng, khôi phục trạng thái, undo/redo, phạm vi tìm kiếm, thông báo và hiệu năng trên thiết bị mục tiêu. Ghi PASSED, FAILED hoặc NOT RUN kèm bằng chứng.</li></ul>
 </section>
 
+
+<section id="approved-session-02">
+<h2>Phiên 02 — 50 đề xuất đồ họa 3D, hiệu ứng và mô phỏng (ĐÃ DUYỆT)</h2>
+<p><strong>Trạng thái:</strong> APPROVED → DOCUMENTED; chưa được xem là IMPLEMENTED hoặc VERIFIED. Chủ dự án đã duyệt toàn bộ đề xuất 51–100. Chúng được thêm vào danh mục tính năng chung cho MOBILE, BALANCED và ULTRA; không thay thế bất kỳ yêu cầu cũ nào.</p>
+<h3>A. Vũ trụ và hiệu ứng không gian</h3><ol>
+<li>Hệ thống hạt 3D có mật độ thay đổi theo cảnh.</li><li>Particle Morphing biến hình giữa các vật thể.</li><li>Nebula Generator tạo tinh vân procedural.</li><li>Galaxy Simulator mô phỏng thiên hà.</li><li>Starfield 3D có chiều sâu và chuyển động.</li><li>Black Hole mô phỏng thấu kính hấp dẫn trực quan.</li><li>Wormhole Portal có hiệu ứng không gian cong.</li><li>Supernova Explosion với nhiều giai đoạn.</li><li>Singularity Core phát sáng và biến dạng không gian.</li><li>Aurora Generator tạo cực quang động.</li></ol>
+<h3>B. Ánh sáng và vật liệu</h3><ol start="61">
+<li>Volumetric Lighting với tia sáng thể tích.</li><li>Dynamic Global Illumination khi được hỗ trợ.</li><li>Screen Space Reflections cho bề mặt.</li><li>Depth of Field điều khiển theo camera.</li><li>Bloom nhiều tầng có kiểm soát.</li><li>Chromatic Aberration tùy chỉnh cường độ.</li><li>Motion Blur có thể bật/tắt.</li><li>Real-time Shadow Quality tùy cấu hình.</li><li>Reflection Probe cho vật thể 3D.</li><li>Liquid Glass Shader có độ khúc xạ thực tế.</li><li>Holographic Material với lớp ánh sáng.</li><li>Iridescent Shader đổi màu theo góc nhìn.</li><li>Procedural Texture Generator.</li><li>PBR Material Editor.</li></ol>
+<h3>C. Mô phỏng thế giới 3D</h3><ol start="75">
+<li>Trình tạo địa hình 3D procedural.</li><li>Ocean Simulation với sóng động.</li><li>Cloud Volume Simulation.</li><li>Fire and Smoke Simulation.</li><li>Fluid Simulation cho chất lỏng.</li><li>Cloth Simulation cho vải.</li></ol>
+<h3>D. Vật lý và GPU</h3><ol start="81">
+<li>Soft Body Simulation cho vật thể mềm.</li><li>Rigid Body Physics cho va chạm.</li><li>Particle Collision với vật thể 3D.</li><li>GPU Particle System nếu phần cứng hỗ trợ.</li><li>Compute Shader Pipeline khi nền tảng hỗ trợ.</li><li>Instanced Rendering cho cảnh nhiều vật thể.</li><li>Level of Detail tự động theo khoảng cách.</li><li>Occlusion Culling giảm vật thể không nhìn thấy.</li><li>Frustum Culling theo camera.</li><li>Adaptive Resolution theo tải GPU.</li><li>Dynamic Quality Scaling theo frame time.</li></ol>
+<h3>E. Công cụ dựng cảnh</h3><ol start="92">
+<li>3D Gizmo điều khiển vị trí, xoay, tỷ lệ.</li><li>Camera Rig với các chuyển động điện ảnh.</li><li>Timeline điều khiển animation 3D.</li><li>Keyframe Editor cho đối tượng.</li><li>Spline Path Animation cho camera và vật thể.</li><li>Procedural Animation cho hình học.</li><li>Geometry Nodes dạng trực quan.</li><li>Shader Preview cập nhật trực tiếp.</li><li>3D Scene Capture để lưu ảnh và góc máy.</li></ol>
+<h3>Phân tích tính khả thi và xung đột</h3>
+<ul>
+<li>Khả thi tổng thể theo lộ trình từng giai đoạn; không khả thi nếu bật đồng thời tất cả hiệu ứng nặng ở chất lượng tối đa trên mọi thiết bị.</li>
+<li>Các nền tảng cơ bản gồm particle/starfield, Bloom, DOF, chromatic aberration, shadow controls, PBR/material controls, instancing, LOD/culling, gizmo, camera rig, timeline/keyframes, spline, shader preview và scene capture; vẫn cần đo hiệu năng và tích hợp đúng kiến trúc.</li>
+<li>Dynamic GI, motion blur, volumetric clouds, fluid/soft-body simulation, GPU particles và compute shaders là các hạng mục độ phức tạp cao, phụ thuộc API, trình duyệt, GPU, driver và bộ nhớ. Chỉ dùng WebGPU/compute khi phát hiện hỗ trợ thực tế; cung cấp fallback WebGL/CPU/baked/simplified phù hợp.</li>
+<li>Volumetrics, GI, SSR, DOF, multi-layer Bloom, motion blur, mật độ particle cao, chất lỏng và hình học dày đặc cạnh tranh GPU/VRAM/băng thông, có thể gây tụt frame, nóng máy và hao pin. Không bật tất cả ở mức tối đa mặc định.</li>
+<li>Black-hole lensing, wormhole, singularity, galaxy formation và mô phỏng vật lý là mô hình trực quan/giáo dục trừ khi được kiểm chứng khoa học; không quảng cáo hiệu ứng nghệ thuật là mô phỏng vật lý chính xác. Giữ nguyên nguyên tắc trung thực khoa học của phim.</li>
+<li>Không gọi SSR là ray tracing, CSS blur là volumetric lighting, giả lập khúc xạ là Liquid Glass quang học chính xác, hoặc hiệu ứng dựng sẵn là live simulation. Phải nêu đúng kỹ thuật thực tế.</li>
+<li>Mỗi hiệu ứng phải là render pass/component modular có lifecycle, resize, context-loss recovery và disposal rõ ràng; tránh render loop trùng, post-processing chain xung đột, render target không giới hạn và rò rỉ GPU.</li>
+<li>Gizmo, timeline, keyframe, spline, geometry-node-like workflow và shader preview phải tích hợp state, selection, undo/redo và quyết định import/export; không được chỉ là panel minh họa.</li>
+<li>Scene Capture cần sự đồng ý trước khi xuất dữ liệu dự án riêng tư; nêu định dạng, nơi lưu và metadata. Không tự tải nội dung lên mạng.</li>
+<li>Ưu tiên procedural assets khi phù hợp; ghi nhận license cho model, texture, font, audio và không đóng gói tài sản không có quyền sử dụng.</li>
+<li>Tôn trọng reduced-motion, contrast, bàn phím/cảm ứng và cường độ do người dùng kiểm soát; có nút tạm dừng/tắt flash mạnh, chuyển động nhanh, camera và âm thanh.</li>
+</ul>
+<h3>Quy tắc ba profile và nghiệm thu</h3>
+<ul>
+<li>MOBILE: giữ mọi tính năng có thể khám phá; dùng preview giản lược, baked/precomputed, particle/simulation resolution thấp và ngân sách bảo thủ; bảo vệ nhiệt/pin, không phụ thuộc compute-only.</li>
+<li>BALANCED: adaptive resolution, post-processing chọn lọc, simulation budgets vừa phải, LOD/culling và preset chất lượng.</li>
+<li>ULTRA: hiệu ứng phong phú nhất mà GPU/API/driver thực tế hỗ trợ; theo dõi frame time, VRAM, nhiệt và ổn định. Mốc khoảng 135.000 particle là benchmark cần đo, không phải cam kết chạy đồng thời mọi hiệu ứng.</li>
+<li>Cả ba profile giữ cùng danh mục tính năng, module và ngữ nghĩa dự án; chỉ khác ngân sách chất lượng và fallback. Không tự động cắt tính năng hoặc tạo Lite edition.</li>
+<li>Lập báo cáo capability WebGL/WebGPU/API; mỗi hiệu ứng có mục đích, điều khiển, ngân sách, fallback, lifecycle/disposal và trạng thái.</li>
+<li>Tạo benchmark cho particle, tổ hợp post-processing, geometry/LOD/culling và mô phỏng đại diện. Kiểm thử resize, hidden-tab pause, context loss/restore, thiếu asset, low memory, profile switching, reduced motion, bàn phím/cảm ứng và mount/unmount lặp lại.</li>
+<li>Ghi hardware/browser/API, resolution, frame time và quan sát tài nguyên khi có thể; nếu không truy cập được GPU metrics thì ghi rõ. Mọi kiểm tra phải có trạng thái PASSED, FAILED hoặc NOT RUN kèm bằng chứng.</li>
+<li>Phiên 02 chỉ ở trạng thái APPROVED + DOCUMENTED. Không đánh dấu IMPLEMENTED hoặc VERIFIED khi chưa có mã và kiểm thử thực tế.</li>
+</ul>
+</section>
 </main></body></html>
