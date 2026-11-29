@@ -472,4 +472,106 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 </ul>
 </section>
 
+
+<section id="approved-large-session-02-batch-01">
+<h2>Phiên lớn 02 · Phiên nhỏ 01 — Đề xuất #501–550 (ĐÃ DUYỆT)</h2>
+<p><strong>Trạng thái:</strong> APPROVED + DOCUMENTED. Chủ dự án đã duyệt cả 50 đề xuất #501–550 theo phương án hợp nhất kiến trúc. Việc ghi nhận này không đồng nghĩa IMPLEMENTED hoặc VERIFIED. Không có kết quả triển khai hay kiểm thử nào được suy diễn từ quyết định phê duyệt.</p>
+<h3>A. Danh mục 50 đề xuất</h3>
+<ol start="501">
+<li><strong>#501 Requirements Traceability Matrix.</strong> Liên kết requirement, module, code, tài liệu, test và bằng chứng.</li>
+<li><strong>#502 Change Impact Analyzer.</strong> Mở rộng Change Impact Analyzer #490 bằng impact graph theo file, API, module và test; dùng chung engine, không tạo bản sao.</li>
+<li><strong>#503 Architecture Decision Records.</strong> Mở rộng ADR #491 với trạng thái, bối cảnh, phương án, hệ quả và lịch sử thay đổi; giữ một kho ADR.</li>
+<li><strong>#504 Compatibility Matrix.</strong> Tập hợp compatibility theo browser, OS, thiết bị, runtime và phiên bản; hợp nhất dữ liệu từ #330 và #474.</li>
+<li><strong>#505 Capability Registry.</strong> Đăng ký capability thực tế từ Capability Detection Engine #328; có nguồn, thời điểm, mức tin cậy và fallback.</li>
+<li><strong>#506 Unified Error Taxonomy.</strong> Chuẩn hóa lỗi trong Diagnostics Center #350 và Structured Logging #334/#335.</li>
+<li><strong>#507 Diagnostic Correlation IDs.</strong> Liên kết sự kiện/lỗi xuyên module bằng correlation ID không chứa dữ liệu cá nhân.</li>
+<li><strong>#508 Crash Snapshot Manager.</strong> Mở rộng crash detection/report/recovery #331–#339; snapshot có redaction, giới hạn và quyền xóa.</li>
+<li><strong>#509 Local Session Replay.</strong> Ghi thao tác tái hiện lỗi local-first, opt-in, loại trừ secrets, clipboard và trường nhạy cảm.</li>
+<li><strong>#510 Privacy-safe Bug Report.</strong> Tạo bug report đã lọc dữ liệu, có preview và xác nhận trước khi xuất/chia sẻ.</li>
+<li><strong>#511 System Health Dashboard.</strong> Mở rộng health/metrics #495/#336/#342; chỉ hiển thị số đo thực hoặc đánh dấu unavailable/estimated.</li>
+<li><strong>#512 Module Performance Budgets.</strong> Mở rộng Performance Budget Manager #437 và Memory Budget Monitor #448 theo từng module/profile.</li>
+<li><strong>#513 Regression Budget Guard.</strong> So sánh baseline hiệu năng với ngưỡng có sai số; kết nối quality gate, không cảnh báo theo một lần đo nhiễu.</li>
+<li><strong>#514 Startup Timeline Profiler.</strong> Mở rộng Application Startup Profiler #341 thành timeline từng giai đoạn/module.</li>
+<li><strong>#515 Memory Leak Sentinel.</strong> Mở rộng #337/#338 theo dõi xu hướng bộ nhớ và tài nguyên; không giả vờ có quyền đọc RAM chính xác ở mọi browser.</li>
+<li><strong>#516 GPU Resource Inspector.</strong> Mở rộng #439/#441 kiểm tra geometry, texture, shader và render target theo capability thực tế.</li>
+<li><strong>#517 Asset Integrity Verifier.</strong> Dùng chung asset manifest và Data Integrity Checker #420; hash/size/path và xác minh cập nhật #478.</li>
+<li><strong>#518 Software Bill of Materials.</strong> Tạo SBOM dependency/version/license/provenance; xuất được và kiểm tra định kỳ.</li>
+<li><strong>#519 Dependency Change Auditor.</strong> Phân tích dependency diff, license, vulnerability, breaking change và rollback; kết nối SBOM #518 và #478.</li>
+<li><strong>#520 Plugin Sandbox Conformance.</strong> Mở rộng Plugin Runtime Sandbox #316 bằng kiểm thử ranh giới thực, filesystem/network, resource và escape.</li>
+<li><strong>#521 Extension API Compatibility.</strong> Mở rộng Plugin API Registry #317, Compatibility Checker #319 và API Compatibility Layer #343 bằng versioned contracts.</li>
+<li><strong>#522 Plugin Permission Diff.</strong> Mở rộng Plugin Permission Manager #318; hiển thị quyền tăng/giảm và yêu cầu duyệt trước khi cấp quyền mới.</li>
+<li><strong>#523 Plugin Developer Toolkit.</strong> Công cụ scaffold, validate, debug và package plugin theo API/sandbox chuẩn.</li>
+<li><strong>#524 Extension Test Harness.</strong> Harness cô lập để kiểm tra lifecycle, API, permissions, compatibility và regression của plugin.</li>
+<li><strong>#525 Import Migration Preview.</strong> Mở rộng Schema Migration #400 và Import Wizard #401; preview diff, backup và rollback trước khi áp dụng.</li>
+<li><strong>#526 Project Portability Auditor.</strong> Phát hiện absolute path, thiếu asset/font, toolchain và dependency gắn với máy cụ thể.</li>
+<li><strong>#527 Semantic Project Diff.</strong> Mở rộng Data Diff and Merge #406 bằng adapter ngữ nghĩa cho scene, project settings và cấu trúc.</li>
+<li><strong>#528 Git Workspace Switcher.</strong> Bổ sung luồng chuyển branch/workspace cho Git services hiện có; kiểm tra dirty state, stash/backup và conflict.</li>
+<li><strong>#529 Snapshot Comparison Viewer.</strong> Mở rộng UI State Snapshot #383 và project snapshots để so sánh/chọn phần khôi phục.</li>
+<li><strong>#530 Visual Merge Conflict Resolver.</strong> Mở rộng Data Diff and Merge #406 với resolver trực quan theo định dạng; giữ bản gốc.</li>
+<li><strong>#531 Autosave Checkpoint Timeline.</strong> Mở rộng Session Restore #483 và Application Recovery #339; timeline checkpoint, version và restore an toàn.</li>
+<li><strong>#532 Recovery Drill Simulator.</strong> Mô phỏng crash/interrupted write/quota failure trên bản sao test, tuyệt đối không phá project thật.</li>
+<li><strong>#533 Deterministic Bug Reproducer.</strong> Đóng gói seed, inputs, environment và state tối thiểu; lọc dữ liệu nhạy cảm.</li>
+<li><strong>#534 Seeded Scenario Runner.</strong> Mở rộng test runner #291 với seed/kịch bản tái lập và kết quả so sánh.</li>
+<li><strong>#535 Flaky Test Tracker.</strong> Theo dõi test không ổn định theo history, môi trường, seed và tỉ lệ thất bại.</li>
+<li><strong>#536 Visual Regression Baselines.</strong> Mở rộng Visual Regression Testing #294 và UI Regression Inspector #385; baseline có version và environment.</li>
+<li><strong>#537 Cross-browser Test Matrix.</strong> Mở rộng Browser Compatibility Test Matrix #474; không tạo ma trận/test runner thứ hai.</li>
+<li><strong>#538 Accessibility Audit Runner.</strong> Mở rộng Accessibility Audit Center #421 và tree/ARIA inspectors #389/#423/#424; tự động hóa phần có thể đo.</li>
+<li><strong>#539 Shortcut Conflict Detector.</strong> Kết nối Keyboard Navigation Analyzer #422 và Command Menu #378; phát hiện trùng phím core/module/plugin.</li>
+<li><strong>#540 Localization Completeness.</strong> Mở rộng Localization Manager #429 và Translation Coverage #434; kiểm tra interpolation, fallback và chuỗi thiếu.</li>
+<li><strong>#541 Layout Overflow Inspector.</strong> Mở rộng Responsive Layout #355 và Viewport Simulator #360; phát hiện clipping/overflow theo viewport.</li>
+<li><strong>#542 Theme Contrast Verifier.</strong> Mở rộng Color Contrast Inspector #380 và Accessible Color Palette #426; kiểm tra mọi theme/state.</li>
+<li><strong>#543 Reduced Motion Preview.</strong> Mở rộng Motion Preference #382 và Reduced Motion Support #427; preview CSS/Canvas/WebGL.</li>
+<li><strong>#544 Color Vision Simulation.</strong> Mô phỏng các dạng suy giảm phân biệt màu để hỗ trợ đánh giá giao diện; không thay thế kiểm thử người dùng.</li>
+<li><strong>#545 Offline Readiness Auditor.</strong> Mở rộng Offline Mode #419 và Offline Queue #409; phân loại capability online/offline và asset thiếu.</li>
+<li><strong>#546 Network Failure Simulator.</strong> Mở rộng Network Mocking Proxy #417 và Connectivity Monitor #418; giả lập offline/timeout/retry trong test.</li>
+<li><strong>#547 API Contract Fixture Recorder.</strong> Ghi fixture từ API contract/test traffic đã làm sạch; không lưu token/cookie/PII.</li>
+<li><strong>#548 Latency and Fault Injection Lab.</strong> Mở rộng network test proxy #417 để inject latency/fault có giới hạn trong môi trường test.</li>
+<li><strong>#549 Release Candidate Gate.</strong> Mở rộng Code Quality Gate #300 và release pipeline #451–500; checklist theo requirement/evidence.</li>
+<li><strong>#550 Artifact Manifest Verification.</strong> Mở rộng Build Artifact Explorer #467, Update Integrity #478 và asset manifest; xác minh hash/signature khi có.</li>
+</ol>
+<h3>B. Kiểm tra trùng lặp và hợp nhất liên phiên</h3>
+<ul>
+<li><strong>Trùng tên trực tiếp:</strong> #502 Change Impact Analyzer trùng tên với #490; #503 Architecture Decision Records trùng tên với #491; #537 Cross-browser Test Matrix trùng chức năng cốt lõi với #474 Browser Compatibility Test Matrix. Không tạo bản triển khai thứ hai. Giữ nguyên ID mới như phần mở rộng/nhánh kiểm thử được truy vết về dịch vụ canonical cũ.</li>
+<li><strong>Ma trận tương thích:</strong> #504 là lớp tổng hợp browser/OS/device/runtime/version, tái sử dụng #330 Runtime Compatibility Matrix và #474 Browser Compatibility Test Matrix. #537 bổ sung execution matrix đa trình duyệt cho #474.</li>
+<li><strong>Runtime và diagnostics:</strong> #505 tái sử dụng #328; #506 tích hợp #350/#334/#335; #507 thêm correlation ID; #508 mở rộng #331–#339; #511–#516 mở rộng health, metrics, startup, memory và GPU profiling #336/#337/#338/#341/#342/#437–#448/#495.</li>
+<li><strong>Supply chain và plugin:</strong> #517 dùng chung asset manifest và #420/#478; #518 tạo SBOM; #519 tiêu thụ SBOM và audit dependency. #520–#524 mở rộng sandbox/API/permission #316–#319, không tạo plugin runtime hay registry mới.</li>
+<li><strong>Project data và Git:</strong> #525 mở rộng migration/import #400/#401; #527/#530 mở rộng diff/merge #406; #528 kết nối Git/workspace hiện có, không tạo repository thứ hai; #529/#531 mở rộng snapshot/recovery #339/#383/#483; #532 chỉ chạy trên bản sao thử nghiệm.</li>
+<li><strong>Testing và accessibility:</strong> #534 mở rộng test runner #291; #536 mở rộng visual regression #294/#385; #538–#543 mở rộng accessibility, keyboard, localization, responsive layout, contrast và reduced-motion #355/#360/#378/#380/#382/#389/#421–#434.</li>
+<li><strong>Network và release:</strong> #545–#548 mở rộng offline/network mock/API client #409/#412/#417–#419; #549 mở rộng quality/release gate #300 và pipeline #451–500; #550 mở rộng artifact/update integrity #467/#478.</li>
+<li><strong>Single source of truth:</strong> Chỉ có một requirements ledger, capability registry, diagnostics pipeline, dependency graph/SBOM, asset manifest, plugin permission model, project/snapshot store, test orchestration, network test adapter và release pipeline. Các dashboard/inspector chỉ đọc hoặc điều phối các service dùng chung.</li>
+</ul>
+<h3>C. Bảo mật và quyền riêng tư</h3>
+<ul>
+<li>Crash snapshots, session replay, bug reports, fixtures, project snapshots và test artifacts được xem là dữ liệu nhạy cảm. Local-first mặc định; opt-in trước khi chia sẻ; preview redaction; hỗ trợ retention, export và deletion.</li>
+<li>#509 tắt mặc định, ghi có giới hạn, có chỉ báo, nút dừng và mask password/secrets/clipboard; không ghi toàn bộ phiên người dùng âm thầm.</li>
+<li>#508/#529/#531 dùng version/hash, giới hạn dung lượng và kiểm tra snapshot cũ/mới. Không ghi đè dữ liệu mới hơn; restore vào bản sao hoặc yêu cầu xác nhận sau diff/backup.</li>
+<li>#532 chỉ mô phỏng crash, quota failure và interrupted write trên fixture/bản sao cô lập, không trên project đang làm việc.</li>
+<li>#520 phải kiểm tra ranh giới sandbox thực, least privilege, filesystem scope, network egress, giới hạn tài nguyên/thời gian và cancellation. iframe hoặc UI warning không tự chứng minh sandbox an toàn.</li>
+<li>#522 phải hiển thị permission diff và yêu cầu duyệt trước khi cấp quyền mới. Không tự nâng quyền plugin khi cập nhật.</li>
+<li>#546/#548 chỉ chạy trong test/mock adapter, có chỉ báo rõ ràng và chặn khỏi production/live user data. #547 phải loại bỏ token, cookie, secret và PII; fixture luôn được đánh dấu không phải live response.</li>
+<li>#518/#519 ghi package/version/source/license/provenance và metadata bảo mật có sẵn; không tuyên bố không có lỗ hổng khi nguồn dữ liệu chưa đầy đủ. Kiểm tra license/redistribution trước khi thêm dependency.</li>
+<li>#550 xác minh hash; chữ ký chỉ khi có hạ tầng ký phù hợp. Không đặt private signing key trong browser, repository công khai, log hoặc artifact.</li>
+<li>#511–#516 phải phân biệt measured, estimated và unavailable. Không bịa số liệu CPU/GPU/RAM hoặc độ chính xác mà browser không cung cấp.</li>
+</ul>
+<h3>D. Chi phí và kiến trúc</h3>
+<ul>
+<li>Không phát sinh dịch vụ trả phí bắt buộc. Core hoạt động theo local-first; browser farms, hosted CI, commercial vulnerability feeds, cloud diagnostics, remote storage và signing services chỉ là tùy chọn có công khai quota, tài khoản, mạng, dữ liệu và phương án thay thế.</li>
+<li>Dùng service dùng chung và adapter có version; typed contracts, bounded queues, cancellation, structured diagnostics, deterministic fixtures, atomic/journaled writes khi phù hợp và lifecycle/disposal rõ ràng. Không tạo hệ thống trùng lặp.</li>
+<li>Requirements Traceability #501 liên kết requirement ID, canonical service, module, source, docs, test, profile behavior và evidence; thiếu liên kết phải báo thiếu, không tự bịa.</li>
+</ul>
+<h3>E. Áp dụng cho ba profile</h3>
+<ul>
+<li><strong>MOBILE:</strong> giữ đủ chức năng bằng dashboard gọn, bounded ring buffers, sampled metrics, profiling theo yêu cầu, ít concurrency, visual baseline nhỏ và retention ngắn. Tạm dừng/hủy tác vụ khi pin/nhiệt/RAM hạn chế. Metric không truy cập được phải ghi unavailable; thao tác native cần host được cấp quyền.</li>
+<li><strong>BALANCED:</strong> sampling và concurrency vừa phải, worker-backed analysis, visual/test workflow cục bộ tiêu chuẩn. Git native, browser automation và GPU/system metrics sâu chỉ qua adapter thật và quyền thực tế.</li>
+<li><strong>ULTRA:</strong> tăng độ sâu indexing, phân tích song song, quy mô test/fixture có giới hạn, độ phân giải visual baseline và profiling khi phần cứng/toolchain hỗ trợ. Không bỏ qua giới hạn tài nguyên, cancellation, sandbox, privacy hoặc 0 đồng.</li>
+<li>Cả ba profile có cùng inventory #501–550 và cùng semantics. Chỉ thay chiến lược tài nguyên, độ sâu và fallback; không loại bỏ chức năng theo profile.</li>
+</ul>
+<h3>F. Kiểm thử và trạng thái</h3>
+<ul>
+<li>Kiểm tra traceability, không có duplicate service, profile parity, redaction/consent/retention/deletion, sandbox, permission diff, test-only fault injection, restore không ghi đè, fixture sanitization và hash/signature khi có.</li>
+<li>Kiểm tra capability fallback, measured/estimated/unavailable labeling, bounded resource, cancellation, offline mode và failure handling trên môi trường xác định.</li>
+<li>Mọi kết quả phải ghi PASSED, FAILED hoặc NOT RUN kèm môi trường, lệnh, phiên bản và bằng chứng. Tại thời điểm ghi tài liệu, mọi kiểm thử chưa chạy vẫn là NOT RUN.</li>
+</ul>
+</section>
+
 </main></body></html>
