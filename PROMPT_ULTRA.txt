@@ -1086,3 +1086,93 @@ Acceptance criteria:
 - Test graceful degradation when network access and optional providers are unavailable.
 - Reject any implementation that makes a paid service mandatory for a core feature without explicit user approval to revise this policy.
 - This policy is approved for documentation only; it does not mean any feature is implemented or verified.
+
+
+
+SESSION 02 — BATCH 01 — APPROVED REQUIREMENTS #501–550
+Status: APPROVED + DOCUMENTED. The owner approved all 50 proposals #501–550. This is a documentation and architecture decision only: do not mark any item IMPLEMENTED or VERIFIED without actual source changes and reproducible test evidence. Preserve all existing requirements and the exact same feature inventory across MOBILE, BALANCED and ULTRA.
+
+APPROVED FEATURE REGISTER
+- #501 Requirements Traceability Matrix: Liên kết requirement, module, code, tài liệu, test và bằng chứng.
+- #502 Change Impact Analyzer: Mở rộng Change Impact Analyzer #490 bằng impact graph theo file, API, module và test; dùng chung engine, không tạo bản sao.
+- #503 Architecture Decision Records: Mở rộng ADR #491 với trạng thái, bối cảnh, phương án, hệ quả và lịch sử thay đổi; giữ một kho ADR.
+- #504 Compatibility Matrix: Tập hợp compatibility theo browser, OS, thiết bị, runtime và phiên bản; hợp nhất dữ liệu từ #330 và #474.
+- #505 Capability Registry: Đăng ký capability thực tế từ Capability Detection Engine #328; có nguồn, thời điểm, mức tin cậy và fallback.
+- #506 Unified Error Taxonomy: Chuẩn hóa lỗi trong Diagnostics Center #350 và Structured Logging #334/#335.
+- #507 Diagnostic Correlation IDs: Liên kết sự kiện/lỗi xuyên module bằng correlation ID không chứa dữ liệu cá nhân.
+- #508 Crash Snapshot Manager: Mở rộng crash detection/report/recovery #331–#339; snapshot có redaction, giới hạn và quyền xóa.
+- #509 Local Session Replay: Ghi thao tác tái hiện lỗi local-first, opt-in, loại trừ secrets, clipboard và trường nhạy cảm.
+- #510 Privacy-safe Bug Report: Tạo bug report đã lọc dữ liệu, có preview và xác nhận trước khi xuất/chia sẻ.
+- #511 System Health Dashboard: Mở rộng health/metrics #495/#336/#342; chỉ hiển thị số đo thực hoặc đánh dấu unavailable/estimated.
+- #512 Module Performance Budgets: Mở rộng Performance Budget Manager #437 và Memory Budget Monitor #448 theo từng module/profile.
+- #513 Regression Budget Guard: So sánh baseline hiệu năng với ngưỡng có sai số; kết nối quality gate, không cảnh báo theo một lần đo nhiễu.
+- #514 Startup Timeline Profiler: Mở rộng Application Startup Profiler #341 thành timeline từng giai đoạn/module.
+- #515 Memory Leak Sentinel: Mở rộng #337/#338 theo dõi xu hướng bộ nhớ và tài nguyên; không giả vờ có quyền đọc RAM chính xác ở mọi browser.
+- #516 GPU Resource Inspector: Mở rộng #439/#441 kiểm tra geometry, texture, shader và render target theo capability thực tế.
+- #517 Asset Integrity Verifier: Dùng chung asset manifest và Data Integrity Checker #420; hash/size/path và xác minh cập nhật #478.
+- #518 Software Bill of Materials: Tạo SBOM dependency/version/license/provenance; xuất được và kiểm tra định kỳ.
+- #519 Dependency Change Auditor: Phân tích dependency diff, license, vulnerability, breaking change và rollback; kết nối SBOM #518 và #478.
+- #520 Plugin Sandbox Conformance: Mở rộng Plugin Runtime Sandbox #316 bằng kiểm thử ranh giới thực, filesystem/network, resource và escape.
+- #521 Extension API Compatibility: Mở rộng Plugin API Registry #317, Compatibility Checker #319 và API Compatibility Layer #343 bằng versioned contracts.
+- #522 Plugin Permission Diff: Mở rộng Plugin Permission Manager #318; hiển thị quyền tăng/giảm và yêu cầu duyệt trước khi cấp quyền mới.
+- #523 Plugin Developer Toolkit: Công cụ scaffold, validate, debug và package plugin theo API/sandbox chuẩn.
+- #524 Extension Test Harness: Harness cô lập để kiểm tra lifecycle, API, permissions, compatibility và regression của plugin.
+- #525 Import Migration Preview: Mở rộng Schema Migration #400 và Import Wizard #401; preview diff, backup và rollback trước khi áp dụng.
+- #526 Project Portability Auditor: Phát hiện absolute path, thiếu asset/font, toolchain và dependency gắn với máy cụ thể.
+- #527 Semantic Project Diff: Mở rộng Data Diff and Merge #406 bằng adapter ngữ nghĩa cho scene, project settings và cấu trúc.
+- #528 Git Workspace Switcher: Bổ sung luồng chuyển branch/workspace cho Git services hiện có; kiểm tra dirty state, stash/backup và conflict.
+- #529 Snapshot Comparison Viewer: Mở rộng UI State Snapshot #383 và project snapshots để so sánh/chọn phần khôi phục.
+- #530 Visual Merge Conflict Resolver: Mở rộng Data Diff and Merge #406 với resolver trực quan theo định dạng; giữ bản gốc.
+- #531 Autosave Checkpoint Timeline: Mở rộng Session Restore #483 và Application Recovery #339; timeline checkpoint, version và restore an toàn.
+- #532 Recovery Drill Simulator: Mô phỏng crash/interrupted write/quota failure trên bản sao test, tuyệt đối không phá project thật.
+- #533 Deterministic Bug Reproducer: Đóng gói seed, inputs, environment và state tối thiểu; lọc dữ liệu nhạy cảm.
+- #534 Seeded Scenario Runner: Mở rộng test runner #291 với seed/kịch bản tái lập và kết quả so sánh.
+- #535 Flaky Test Tracker: Theo dõi test không ổn định theo history, môi trường, seed và tỉ lệ thất bại.
+- #536 Visual Regression Baselines: Mở rộng Visual Regression Testing #294 và UI Regression Inspector #385; baseline có version và environment.
+- #537 Cross-browser Test Matrix: Mở rộng Browser Compatibility Test Matrix #474; không tạo ma trận/test runner thứ hai.
+- #538 Accessibility Audit Runner: Mở rộng Accessibility Audit Center #421 và tree/ARIA inspectors #389/#423/#424; tự động hóa phần có thể đo.
+- #539 Shortcut Conflict Detector: Kết nối Keyboard Navigation Analyzer #422 và Command Menu #378; phát hiện trùng phím core/module/plugin.
+- #540 Localization Completeness: Mở rộng Localization Manager #429 và Translation Coverage #434; kiểm tra interpolation, fallback và chuỗi thiếu.
+- #541 Layout Overflow Inspector: Mở rộng Responsive Layout #355 và Viewport Simulator #360; phát hiện clipping/overflow theo viewport.
+- #542 Theme Contrast Verifier: Mở rộng Color Contrast Inspector #380 và Accessible Color Palette #426; kiểm tra mọi theme/state.
+- #543 Reduced Motion Preview: Mở rộng Motion Preference #382 và Reduced Motion Support #427; preview CSS/Canvas/WebGL.
+- #544 Color Vision Simulation: Mô phỏng các dạng suy giảm phân biệt màu để hỗ trợ đánh giá giao diện; không thay thế kiểm thử người dùng.
+- #545 Offline Readiness Auditor: Mở rộng Offline Mode #419 và Offline Queue #409; phân loại capability online/offline và asset thiếu.
+- #546 Network Failure Simulator: Mở rộng Network Mocking Proxy #417 và Connectivity Monitor #418; giả lập offline/timeout/retry trong test.
+- #547 API Contract Fixture Recorder: Ghi fixture từ API contract/test traffic đã làm sạch; không lưu token/cookie/PII.
+- #548 Latency and Fault Injection Lab: Mở rộng network test proxy #417 để inject latency/fault có giới hạn trong môi trường test.
+- #549 Release Candidate Gate: Mở rộng Code Quality Gate #300 và release pipeline #451–500; checklist theo requirement/evidence.
+- #550 Artifact Manifest Verification: Mở rộng Build Artifact Explorer #467, Update Integrity #478 và asset manifest; xác minh hash/signature khi có.
+
+CROSS-SESSION DEDUPLICATION AND SINGLE-SOURCE ARCHITECTURE
+- Keep one requirements ledger, architecture decision store, dependency graph, capability registry, diagnostics/error pipeline, metrics collector, asset/dependency manifest, plugin runtime/API/permission model, project storage/snapshot system, test orchestration layer, accessibility inspection layer, network test adapter and release pipeline. New proposals extend these shared services; do not create parallel registries, duplicate engines, competing sources of truth or duplicate feature screens.
+- Explicit reuse map: #502 extends #490; #503 extends #491; #504 aggregates #330 and #474; #505 extends #328; #506 extends #350/#334/#335; #508 extends #331–#339; #511 extends #495/#336/#342; #512 extends #437/#448; #514 extends #341; #515 extends #337/#338; #516 extends #439/#441; #517 reuses #420, the canonical asset manifest and #478; #519 consumes #518 and existing dependency/update audits; #520 extends #316; #521 extends #317/#319/#343; #522 extends #318; #525 extends #400/#401; #527 and #530 extend #406; #528 integrates with existing Git/workspace services rather than creating a second Git repository; #529 extends #383 and project snapshots; #531 extends #483/#339; #534 extends #291; #536 extends #294/#385; #537 extends #474; #538 extends #421 and #389/#423/#424; #539 extends #422/#378; #540 extends #429/#434; #541 extends #355/#360; #542 extends #380/#426; #543 extends #382/#427; #545 extends #409/#419; #546–#548 extend #417/#418/#412; #549 extends #300 and the existing release pipeline; #550 extends #467/#478 and the canonical manifest.
+- #502, #503, #537 and #504 are not separate duplicate implementations: preserve their approved proposal IDs as documented extensions/aggregations of the existing canonical capabilities. The remaining mapped items likewise reuse the referenced service where applicable. No approved proposal is discarded.
+- Requirements Traceability (#501) is the cross-cutting index connecting requirement ID, canonical service, module, source location, documentation, test case, profile behavior and evidence. It must report missing links rather than invent them.
+
+SECURITY, PRIVACY AND RELIABILITY RULES
+- Diagnostics, crash snapshots, replay, bug reports, fixtures, project snapshots and test artifacts are sensitive by default. Keep processing local by default; require explicit opt-in before sharing or uploading; preview redactions; exclude secrets, tokens, cookies, clipboard contents and unrelated personal/project data; support retention limits and user-controlled deletion/export.
+- Session replay (#509) is disabled by default, bounded, user-started and stoppable. Never capture password/secret fields or raw clipboard content. Provide per-field/per-scope masking and a clear recording indicator.
+- Crash/recovery snapshots (#508/#529/#531) are versioned, bounded and integrity-checked. Never overwrite newer project data silently. Restore to a new copy or require explicit confirmation after a diff/backup. Recovery drills (#532) operate only on disposable fixtures or isolated copies.
+- Plugin isolation (#520) must use a real host-appropriate isolation boundary, least privilege, explicit capability grants, scoped filesystem access, network egress policy, resource/time limits, cancellation and auditable permission changes. An iframe or UI warning alone is not proof of complete sandboxing.
+- Network fault/latency injection (#546/#548) is test-only, visibly enabled, scoped to mock/test adapters and blocked from production/live user data. API fixtures (#547) must be sanitized and clearly labeled as fixtures, never live responses.
+- SBOM/dependency auditing (#518/#519) must record exact package/version/source/license and available provenance/security metadata. Do not claim vulnerability-free status from an incomplete feed. Verify licenses and redistribution terms before adding dependencies.
+- Artifact verification (#550) uses cryptographic hashes; signatures are optional where signing infrastructure exists. Never place private signing keys in browser code, public repositories, logs or build artifacts. State clearly when signature verification is unavailable.
+- Performance, GPU, memory and compatibility metrics (#511–#516) must distinguish measured, estimated and unavailable values. Browser/device APIs may restrict visibility. Never fabricate precision, benchmark scores or support claims.
+- No automatic telemetry, remote upload, provider switch, plugin permission expansion, project overwrite, dependency installation or destructive recovery. Require user consent/confirmation where data leaves the device or state/permissions are materially changed.
+
+ARCHITECTURE, COST AND PROFILE PARITY
+- Implement as shared services plus thin UI views/adapters. Use typed/versioned contracts, bounded queues, cancellation, structured diagnostics, deterministic fixtures, atomic/journaled writes where practical and explicit lifecycle/disposal. Reuse existing module registry, storage, command/event bus, permission gateway and release pipeline.
+- Zero mandatory cost remains binding. Prefer local-first/open-source tools with verified compatible licenses. External browser farms, hosted CI, cloud diagnostics, commercial SBOM feeds, remote storage and signing services are optional only; disclose quotas, account/network requirements, data handling and alternatives. Core workflows must not require paid AI/API/cloud subscriptions.
+- All three profiles retain all 50 approved capabilities and identical semantics. MOBILE uses bounded buffers, low-frequency/sampled metrics, compact dashboards, low-resolution visual baselines, limited concurrency, on-demand profiling and aggressive pause/cancel under battery/thermal/memory pressure. Unsupported browser metrics are labeled unavailable; native/desktop operations require an installed, permissioned host.
+- BALANCED uses moderate sampling/concurrency, worker-backed analysis, standard local test/replay/visual comparison and adaptive budgets based on measured resources. Native Git, multi-browser automation, process control or advanced GPU metrics require real adapters and must not be simulated.
+- ULTRA may increase indexing depth, parallel test/analysis, visual comparison resolution, retention within explicit bounds and profiling detail when hardware/toolchains support them. It must not bypass privacy, sandbox, consent, license or cost rules and must not claim inaccessible metrics.
+
+ACCEPTANCE AND STATUS DISCIPLINE
+- Add traceability links for all #501–550 and cross-reference existing canonical IDs. Validate that no duplicate implementation or conflicting source of truth is introduced.
+- Test privacy redaction, opt-in, retention/deletion, permission diffs, sandbox boundaries, test-only fault injection, recovery on copies, stale snapshot protection, fixture sanitization, hash verification and profile parity.
+- Test browser/device capability fallbacks, metric labeling, bounded resource usage, cancellation, offline operation and failure handling. Record environment, command, version and evidence.
+- Use PASSED / FAILED / NOT RUN only after the corresponding check is actually executed. Approval/documentation does not imply implementation or verification.
+
+PROFILE ADDENDUM — ULTRA
+- Preserve all #501–550 capabilities and allow deeper dependency indexing, parallel analysis, larger but bounded test/fixture workloads, higher-resolution visual baselines and richer profiling when actual hardware/toolchains expose the required data. Resource limits, cancellation, sandboxing, privacy and zero-cost constraints remain mandatory.
