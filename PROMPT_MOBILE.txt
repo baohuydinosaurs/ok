@@ -680,3 +680,34 @@ ACCEPTANCE / VERIFICATION GATES FOR SESSION 04
 - Verify all three profiles open and preserve the same project schema and asset references.
 - Record actual supported formats, library versions/licenses, target environments, benchmark evidence and test outcomes. Mark each test PASSED, FAILED or NOT RUN.
 - Session 04 is APPROVED + DOCUMENTED only. Do not mark any feature IMPLEMENTED or VERIFIED until actual implementation and tests prove it.
+
+
+GLOBAL POLICY — ZERO-COST / NO MANDATORY PAID DEPENDENCIES
+Status: USER-APPROVED POLICY. Applies to the entire NEON TRINER project and all profiles: MOBILE, BALANCED and ULTRA.
+
+Non-negotiable budget target:
+- The project must be buildable, runnable and usable for its core workflows with ZERO mandatory additional monetary spend. Do not require paid subscriptions, paid APIs, paid AI/model access, paid hosting, rented VPS, paid databases, paid storage, paid plugins or paid licenses.
+- Prefer local-first processing, existing user hardware, browser/native platform capabilities, open-source libraries and tools with licenses compatible with the project.
+- AI is optional, never a prerequisite for the creative engine, 2D/3D rendering, effects, animation, programming tools, debugging, video editing or rendering.
+- No core feature may be artificially paywalled or silently depend on a paid third-party service.
+
+Implementation rules:
+- Default to local storage, local project files, local backups, local preview/build servers and user-controlled export/import.
+- Cloud sync, real-time collaboration, remote deployment, hosted databases and external integrations must be optional. Provide a functional local/offline or manual file/Git workflow where practical; clearly label any capability that cannot operate fully without a remote service.
+- Free external tiers may be offered as optional conveniences only. Never promise unlimited free usage, permanent availability, stable quotas or zero limits. Disclose provider limits, account requirements, network requirements, privacy implications and possible future pricing changes.
+- Never make a paid provider, cloud account, API key or remote server necessary for startup or core use. Do not embed secrets or credentials in client-side code, repositories, logs or exported project files.
+- Prefer permissively licensed/open-source dependencies where suitable, but verify each dependency's actual license, attribution, redistribution obligations, maintenance status, security and compatibility before adoption. Do not assume "open source" means unrestricted.
+- Avoid unnecessary dependencies. Document versions, licenses, optional network calls, hardware requirements and replacement paths. Keep core functions usable if optional services are unavailable.
+- For publishing/deployment, prioritize static export and user-controlled deployment. Any free hosting destination is optional and subject to its own terms, limits and availability.
+- For collaboration, provide local/single-user functionality first. Multi-device or real-time collaboration may require network infrastructure; do not misrepresent local file sharing as real-time collaboration.
+- Security, privacy, data ownership, exportability and user consent take priority over convenience. No silent cloud uploads or telemetry.
+- Do not introduce a new mandatory cost to MOBILE, BALANCED or ULTRA. Profiles may differ in performance/quality, not in requiring paid access. ULTRA must not imply paid cloud compute.
+- "Zero cost" means no mandatory additional service/license/subscription spend for the core project; it does not mean hardware, electricity, an existing Internet connection or optional third-party services have no real-world cost.
+
+Acceptance criteria:
+- Verify clean startup and core workflows with no paid credentials, subscriptions, cloud account or AI provider configured.
+- Verify offline/local workflows where the feature is intended to support them.
+- Inventory all dependencies and classify each as required-local, optional-free, optional-external or unsupported; disclose limitations and licenses.
+- Test graceful degradation when network access and optional providers are unavailable.
+- Reject any implementation that makes a paid service mandatory for a core feature without explicit user approval to revise this policy.
+- This policy is approved for documentation only; it does not mean any feature is implemented or verified.
