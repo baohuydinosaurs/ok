@@ -948,6 +948,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
 <li><strong>#647 API Pagination Test Harness.</strong> Kiểm thử cursor/offset pagination, page boundary, duplicate/missing record và total count. <em>Nghiệm thu: fixture tái lập; phát hiện vòng lặp cursor và giới hạn page count.</em></li>
 <li><strong>#648 API Error Response Catalog.</strong> Thu thập error fixture đã redacted, nhóm theo status/code và liên kết contract. <em>Nghiệm thu: không lưu token/PII; lỗi chưa phân loại vẫn giữ raw fixture có kiểm soát.</em></li>
 <li><strong>#649 API Test Report Exporter.</strong> Xuất kết quả API test, environment, collection version và evidence thành HTML/JSON/Markdown. <em>Nghiệm thu: report chứa run ID, timestamp, skipped/failed; không ghi secret và phân biệt mock/live.</em></li>
+<li><strong>#650 API Documentation Example Runner.</strong> Chạy kiểm tra ví dụ request/response trong tài liệu API trên fixture hoặc mock local để phát hiện ví dụ sai contract. <em>Nghiệm thu: ví dụ được validate với OpenAPI/GraphQL schema khi có; external request bị tắt mặc định; kết quả có run ID và không lưu secret.</em></li>
 </ol>
 <h3>B. Quyết định kiến trúc và kiểm soát chất lượng</h3><ul>
 <li>Database access qua adapter có version; read-only mặc định, timeout/cancel, prepared parameters, quyền tối thiểu và không dùng production cho sandbox/test.</li>
