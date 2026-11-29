@@ -61,7 +61,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
   </div>
   <div class="toolbar">
     <label>Tìm đề xuất<input id="proposal-search" type="search" placeholder="Nhập ID, tên hoặc nội dung…"></label>
-    <label>Phiên lớn<select id="large-filter"><option value="all">Tất cả 6 phiên lớn</option><option value="1">Phiên lớn 01 · 500/500</option><option value="2">Phiên lớn 02 · 50/500</option><option value="3">Phiên lớn 03 · 0/500 · kế hoạch</option><option value="4">Phiên lớn 04 · 0/500 · kế hoạch</option><option value="5">Phiên lớn 05 · 0/500 · kế hoạch</option><option value="6">Phiên lớn 06 · 0/500 · kế hoạch</option></select></label>
+    <label>Phiên lớn<select id="large-filter"><option value="all">Tất cả 6 phiên lớn</option><option value="1">Phiên lớn 01 · 500/500</option><option value="2">Phiên lớn 02 · 100/500</option><option value="3">Phiên lớn 03 · 0/500 · kế hoạch</option><option value="4">Phiên lớn 04 · 0/500 · kế hoạch</option><option value="5">Phiên lớn 05 · 0/500 · kế hoạch</option><option value="6">Phiên lớn 06 · 0/500 · kế hoạch</option></select></label>
     <label>Phiên nhỏ<select id="small-filter"><option value="all">Tất cả phiên nhỏ</option><option value="1-1">Phiên nhỏ 01 · Lớn 01</option><option value="1-2">Phiên nhỏ 02 · Lớn 01</option><option value="1-3">Phiên nhỏ 03 · Lớn 01</option><option value="1-4">Phiên nhỏ 04 · Lớn 01</option><option value="1-5">Phiên nhỏ 05 · Lớn 01</option><option value="1-6">Phiên nhỏ 06 · Lớn 01</option><option value="1-7">Phiên nhỏ 07 · Lớn 01</option><option value="1-8">Phiên nhỏ 08 · Lớn 01</option><option value="1-9">Phiên nhỏ 09 · Lớn 01</option><option value="1-10">Phiên nhỏ 10 · Lớn 01</option><option value="2-1">Phiên nhỏ 01 · Lớn 02</option></select></label>
     <label>Chế độ xem<select id="view-mode"><option value="mindmap">Sơ đồ tư duy</option><option value="table">Bảng thành phần</option><option value="list">Danh sách</option></select></label>
   </div>
@@ -722,7 +722,8 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
     {id:"approved-session-04",large:1,small:4,start:151,label:"Creative Workspace & Production"},
     {id:"approved-session-05",large:1,small:5,start:201,label:"Project Management & Collaboration"},
     {id:"approved-large-session-01-continuation",large:1,small:6,start:251,label:"Developer Experience & Runtime"},
-    {id:"approved-large-session-02-batch-01",large:2,small:1,start:501,label:"Observability, Quality & Release"}
+    {id:"approved-large-session-02-batch-01",large:2,small:1,start:501,label:"Observability, Quality & Release"},
+    {id:"approved-large-session-02-batch-02",large:2,small:2,start:551,label:"Workspace, Schema & Automation"}
   ];
   const records=[];
   sections.forEach(meta=>{
@@ -745,7 +746,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
   const unique=new Map(records.map(r=>[r.id,r]));
   const data=[...unique.values()];
   const duplicateIds=records.map(r=>r.id).filter((id,i,arr)=>arr.indexOf(id)!==i);
-  const missingIds=Array.from({length:550},(_,i)=>i+1).filter(id=>!unique.has(id));
+  const missingIds=Array.from({length:600},(_,i)=>i+1).filter(id=>!unique.has(id));
   const status=byId("proposal-status"), count=byId("proposal-count"), results=byId("proposal-results");
   const search=byId("proposal-search"), large=byId("large-filter"), small=byId("small-filter"), view=byId("view-mode");
   function filtered(){
@@ -803,4 +804,71 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
 })();
 </script>
 
+
+<section id="approved-large-session-02-batch-02">
+<h2>Phiên lớn 02 · Phiên nhỏ 02 — Đề xuất #551–600 (TỰ DUYỆT + ĐÃ GHI NHẬN)</h2>
+<p><strong>Trạng thái:</strong> SELF-APPROVED + DOCUMENTED. Được tự tuyển chọn sau rà soát inventory #001–550. Đây là quyết định thiết kế, không phải bằng chứng IMPLEMENTED hoặc VERIFIED. Lô này ưu tiên schema/configuration, code intelligence, test infrastructure, event/job orchestration, workspace/file safety, browser storage và policy governance; các mục phải dùng chung service hiện hữu và không nhân đôi subsystem.</p>
+<h3>A. Danh mục 50 đề xuất</h3>
+<ol start="551">
+<li><strong>#551 Project Schema Migration Engine.</strong> Quản lý nâng cấp cấu trúc project qua migration có phiên bản, bước preflight, backup và rollback; dùng chung project model, không tạo schema song song. <em>Nghiệm thu: migration tuần tự và idempotent; mô phỏng lỗi giữa chừng rồi khôi phục dữ liệu; không ghi khi preflight thất bại.</em></li>
+<li><strong>#552 Typed Settings Schema Registry.</strong> Đăng ký schema có kiểu, default, giới hạn, mô tả và version cho settings của mọi module; tích hợp Settings Store hiện có. <em>Nghiệm thu: phát hiện key sai kiểu, validate theo schema và báo nguồn khai báo; không cho module ghi đè schema của module khác.</em></li>
+<li><strong>#553 Configuration Provenance Viewer.</strong> Hiển thị nguồn cấu hình hiệu lực theo thứ tự mặc định, project, workspace, profile và session; không thay thế Settings UI. <em>Nghiệm thu: giải thích được giá trị cuối cùng và nguồn override; secrets chỉ hiện trạng thái đã đặt, không lộ giá trị.</em></li>
+<li><strong>#554 Environment Profile Switcher.</strong> Chuyển bộ biến môi trường theo project profile với allowlist, preview diff và không lưu secret dạng plaintext. <em>Nghiệm thu: đổi profile có diff, xác nhận và rollback; biến nhạy cảm lấy qua vault adapter hoặc nhập runtime.</em></li>
+<li><strong>#555 Secret Reference Vault Adapter.</strong> Lớp adapter tham chiếu secret từ OS keychain hoặc vault local tùy nền tảng; browser-only dùng session input và không giả vờ có secure vault. <em>Nghiệm thu: secret không xuất hiện trong log/export; adapter thiếu thì hiển thị giới hạn và fallback an toàn.</em></li>
+<li><strong>#556 Workspace Variable Resolver.</strong> Giải quyết biến workspace theo scope và thứ tự ưu tiên, phát hiện vòng tham chiếu và biến chưa khai báo. <em>Nghiệm thu: báo chuỗi phụ thuộc lỗi có vị trí; cấm recursive expansion vô hạn và không tự thực thi shell.</em></li>
+<li><strong>#557 File Watcher Coalescer.</strong> Gộp sự kiện file watcher trùng/lặp theo cửa sổ debounce để giảm rebuild và refresh không cần thiết. <em>Nghiệm thu: burst event cho kết quả ổn định; thao tác rename không biến thành xóa/tạo sai; có giới hạn hàng đợi.</em></li>
+<li><strong>#558 Large Project Index Scheduler.</strong> Lập lịch index theo mức ưu tiên, trạng thái mở file và ngân sách CPU/I/O cho workspace lớn. <em>Nghiệm thu: ưu tiên file đang mở, pause/resume được, không chặn thao tác gõ và có chỉ báo tiến độ thật.</em></li>
+<li><strong>#559 Incremental Index Cache.</strong> Lưu cache index theo content hash, parser version và workspace identity; vô hiệu hóa chính xác khi đầu vào đổi. <em>Nghiệm thu: lần chạy lại chỉ index phần thay đổi; cache hỏng tự rebuild, không trả kết quả stale.</em></li>
+<li><strong>#560 Symbol Graph Snapshot.</strong> Chụp snapshot symbol/reference graph để so sánh thay đổi giữa hai revision; tái sử dụng language adapter và index. <em>Nghiệm thu: diff symbol thêm/xóa/đổi quan hệ có nguồn; đánh dấu rõ phần adapter không hỗ trợ.</em></li>
+<li><strong>#561 Language Adapter Health Monitor.</strong> Theo dõi trạng thái, phiên bản, thời gian phản hồi và lỗi của parser/language adapter. <em>Nghiệm thu: adapter treo có timeout và restart có kiểm soát; không hiển thị capability không được xác nhận.</em></li>
+<li><strong>#562 LSP Lifecycle Supervisor.</strong> Quản lý vòng đời Language Server Protocol: khởi động, handshake, restart, shutdown và giới hạn tiến trình qua local host. <em>Nghiệm thu: không sinh tiến trình mồ côi; browser-only chỉ báo adapter remote/local host không khả dụng, không giả lập LSP.</em></li>
+<li><strong>#563 Formatter Conflict Resolver.</strong> Phát hiện formatter/organizer cùng sửa một file và đề xuất thứ tự hoặc cấu hình thống nhất. <em>Nghiệm thu: preview diff trước ghi; phát hiện vòng lặp format và cho phép tắt rule theo workspace.</em></li>
+<li><strong>#564 Refactor Transaction Journal.</strong> Ghi journal cho refactor nhiều file để có thể hoàn tác toàn bộ nếu một bước thất bại. <em>Nghiệm thu: mô phỏng lỗi ở giữa transaction không để workspace nửa đổi; undo phục hồi đúng nội dung và encoding.</em></li>
+<li><strong>#565 Safe Rename Preview.</strong> Mở rộng rename symbol bằng preview tất cả occurrence, confidence và vùng không chắc chắn từ adapter. <em>Nghiệm thu: không tự sửa occurrence mơ hồ; người dùng xem diff và có thể loại từng kết quả trước commit.</em></li>
+<li><strong>#566 Code Action Explainability.</strong> Giải thích nguồn diagnostic, rule, adapter và thay đổi mà mỗi code action đề xuất. <em>Nghiệm thu: action không có nguồn hoặc diff minh bạch bị đánh dấu; không áp dụng tự động nếu có thay đổi phá hủy.</em></li>
+<li><strong>#567 Diagnostic Suppression Ledger.</strong> Quản lý suppression theo rule, file, phạm vi và lý do, có thời hạn tùy chọn và lịch sử. <em>Nghiệm thu: suppression hết hạn được cảnh báo; không xóa diagnostic gốc và có thể audit ai/nguồn nào tạo.</em></li>
+<li><strong>#568 Test Data Factory.</strong> Tạo fixture dữ liệu xác định bằng schema, seed và template local; không cần dịch vụ sinh dữ liệu trả phí. <em>Nghiệm thu: cùng seed tạo cùng fixture; dữ liệu nhạy cảm mẫu bị cấm hoặc được synthetic hóa rõ ràng.</em></li>
+<li><strong>#569 Test Isolation Manager.</strong> Cấp sandbox thư mục, storage namespace và biến môi trường riêng cho từng test run. <em>Nghiệm thu: test song song không đọc/ghi chéo; cleanup sau pass, fail, cancel và crash.</em></li>
+<li><strong>#570 Contract Drift Dashboard.</strong> So sánh hợp đồng API/event/schema đang dùng với hợp đồng được công bố giữa các module. <em>Nghiệm thu: chỉ ra consumer bị ảnh hưởng và breaking change; dữ liệu lấy từ registry, không quét đoán mù.</em></li>
+<li><strong>#571 API Version Deprecation Tracker.</strong> Theo dõi API nội bộ sắp deprecated, consumer còn dùng và lịch loại bỏ có điều kiện. <em>Nghiệm thu: không xóa API khi còn consumer chưa migrate; có cảnh báo, thời điểm và đường nâng cấp.</em></li>
+<li><strong>#572 OpenAPI Diff &amp; Preview.</strong> So sánh hai OpenAPI spec, phân loại thay đổi tương thích và render endpoint diff. <em>Nghiệm thu: nhận diện breaking change phổ biến; ghi rõ phần schema không thể kết luận tự động.</em></li>
+<li><strong>#573 Schema Fixture Generator.</strong> Sinh request/response fixture từ JSON Schema hoặc OpenAPI schema với seed ổn định. <em>Nghiệm thu: fixture hợp lệ theo schema, có negative cases riêng và không dùng dữ liệu cá nhân thật.</em></li>
+<li><strong>#574 Local Mock Service Composer.</strong> Ghép mock endpoint local từ contract/fixture để frontend test offline, không giả lập backend production. <em>Nghiệm thu: route, status, delay và payload cấu hình được; UI luôn gắn nhãn MOCK và không nhầm dữ liệu thật.</em></li>
+<li><strong>#575 Webhook Delivery Inspector.</strong> Xem lịch sử webhook local/dev, headers đã redacted, retry và kết quả nhận từ endpoint thử nghiệm. <em>Nghiệm thu: secret signature được che; retry có giới hạn và không gửi ra internet nếu chưa được cho phép.</em></li>
+<li><strong>#576 Event Stream Explorer.</strong> Quan sát event bus nội bộ theo topic, schema, timestamp và correlation ID với bộ lọc an toàn. <em>Nghiệm thu: payload nhạy cảm được redacted; giới hạn bộ nhớ và có pause/export có kiểm soát.</em></li>
+<li><strong>#577 Queue Backpressure Monitor.</strong> Đo độ dài hàng đợi, tuổi tác tác vụ và tốc độ tiêu thụ để phát hiện backpressure. <em>Nghiệm thu: cảnh báo khi vượt budget; không tự bỏ tác vụ hoặc tăng tài nguyên ngoài giới hạn.</em></li>
+<li><strong>#578 Background Job Scheduler.</strong> Lập lịch tác vụ nền theo trigger, ưu tiên, retry policy và cửa sổ chạy. <em>Nghiệm thu: job có trạng thái bền vững, retry idempotent và nút pause/cancel hoạt động thật.</em></li>
+<li><strong>#579 Task Cancellation &amp; Cleanup.</strong> Chuẩn hóa cancellation token và cleanup cho build, index, import, export và job nền. <em>Nghiệm thu: cancel giải phóng file handle/temp data; thao tác không hỗ trợ cancel phải báo rõ.</em></li>
+<li><strong>#580 Resource Lease Manager.</strong> Cấp lease có TTL cho tài nguyên dùng chung như workspace lock, port và temp directory. <em>Nghiệm thu: lease hết hạn được thu hồi; không xóa tài nguyên còn owner hợp lệ; xử lý crash owner.</em></li>
+<li><strong>#581 File Operation Transaction Layer.</strong> Lớp transaction cho move/copy/delete/rename nhiều file với preflight và rollback. <em>Nghiệm thu: lỗi quyền hoặc disk-full không để trạng thái nửa vời; không vượt workspace root.</em></li>
+<li><strong>#582 Atomic Batch File Editor.</strong> Áp dụng sửa đổi hàng loạt bằng temp write, validate, atomic replace khi filesystem hỗ trợ. <em>Nghiệm thu: file gốc còn nguyên khi validate fail; fallback được ghi rõ nếu atomic replace không khả dụng.</em></li>
+<li><strong>#583 Workspace Lock Coordinator.</strong> Điều phối lock giữa tab/cửa sổ/local process để tránh ghi đè workspace đồng thời. <em>Nghiệm thu: phát hiện stale lock, owner và thời gian; không tự chiếm lock đang hoạt động.</em></li>
+<li><strong>#584 Cross-tab Coordination Broker.</strong> Truyền thông điệp giữa tab cùng origin qua BroadcastChannel hoặc fallback tương thích. <em>Nghiệm thu: đồng bộ trạng thái không lặp event vô hạn; graceful fallback khi API không hỗ trợ.</em></li>
+<li><strong>#585 Browser Storage Quota Manager.</strong> Theo dõi quota/usage IndexedDB, Cache Storage và cảnh báo trước khi lưu project lớn. <em>Nghiệm thu: ước lượng có nguồn, xử lý quota exceeded và không tự xóa dữ liệu người dùng.</em></li>
+<li><strong>#586 IndexedDB Migration Recovery.</strong> Quản lý version upgrade IndexedDB, phát hiện blocked upgrade và hướng dẫn khôi phục an toàn. <em>Nghiệm thu: upgrade lỗi không âm thầm xóa database; có backup/export trước migration phá vỡ.</em></li>
+<li><strong>#587 Cache Policy Inspector.</strong> Hiển thị cache key, TTL, nguồn, dung lượng và chính sách invalidation cho từng cache service. <em>Nghiệm thu: xóa cache theo scope chính xác; không xóa project data hoặc secret cùng cache.</em></li>
+<li><strong>#588 Export Bundle Composer.</strong> Đóng gói project, metadata, assets và manifest theo profile export có loại trừ rõ ràng. <em>Nghiệm thu: preview nội dung trước export; secrets, cache và file bị loại không lọt vào bundle.</em></li>
+<li><strong>#589 Import Provenance Ledger.</strong> Lưu nguồn import, checksum, thời điểm, phiên bản định dạng và các bước biến đổi. <em>Nghiệm thu: truy ngược file nguồn và phát hiện archive bị thay đổi; không tin metadata không xác thực.</em></li>
+<li><strong>#590 Project Template Composer.</strong> Tạo template từ project hiện tại bằng cách chọn file, placeholder và cấu hình cần giữ. <em>Nghiệm thu: loại secret, personal path và build artifact; template tạo ra có thể khởi tạo project sạch.</em></li>
+<li><strong>#591 Template Parameter Validator.</strong> Validate tham số template theo kiểu, required, pattern và xung đột tên trước khi tạo project. <em>Nghiệm thu: lỗi hiển thị trước khi ghi file; escape nội dung để chống template injection.</em></li>
+<li><strong>#592 Workspace Duplication Wizard.</strong> Nhân bản workspace có chọn lọc, xử lý Git metadata, cache, asset lớn và đường dẫn. <em>Nghiệm thu: preview dung lượng và nội dung; không sao chép secret hoặc ghi đè đích nếu chưa xác nhận.</em></li>
+<li><strong>#593 Multi-root Workspace Manager.</strong> Quản lý nhiều root folder trong cùng workspace với thứ tự, quyền và cấu hình riêng. <em>Nghiệm thu: tìm kiếm/index tôn trọng root boundaries; root ngoài phạm vi không được truy cập ngầm.</em></li>
+<li><strong>#594 Feature Flag Registry.</strong> Đăng ký feature flag nội bộ theo module, trạng thái mặc định, owner và điều kiện hỗ trợ. <em>Nghiệm thu: flag không thể bật capability chưa tồn tại; có trạng thái effective và audit thay đổi.</em></li>
+<li><strong>#595 Feature Rollout Simulator.</strong> Mô phỏng bật/tắt feature flag theo profile và capability để phát hiện cấu hình không tương thích. <em>Nghiệm thu: chạy trên dữ liệu giả lập xác định; không thay đổi flag thật khi chỉ ở chế độ mô phỏng.</em></li>
+<li><strong>#596 Plugin Upgrade Staging.</strong> Tải và kiểm tra plugin phiên bản mới trong vùng staging trước khi thay phiên bản đang dùng. <em>Nghiệm thu: kiểm tra manifest/hash/permission diff; rollback phiên bản trước nếu activation fail.</em></li>
+<li><strong>#597 Plugin Dependency Resolver.</strong> Giải quyết đồ thị phụ thuộc plugin theo version range, conflict và thứ tự khởi tạo. <em>Nghiệm thu: phát hiện cycle/unsatisfied range; không tự tải dependency hoặc gọi network ngoài chính sách.</em></li>
+<li><strong>#598 Extension Conflict Resolver.</strong> Phát hiện hai extension cùng đăng ký command, shortcut, contribution point hoặc file association. <em>Nghiệm thu: xung đột có phương án ưu tiên rõ; người dùng có thể disable từng contribution.</em></li>
+<li><strong>#599 Workspace Policy Pack.</strong> Áp dụng bộ policy versioned cho project như giới hạn file, script, network, plugin và export. <em>Nghiệm thu: policy có preview, scope và nguồn; không âm thầm thay đổi quyền hoặc phá project hiện tại.</em></li>
+<li><strong>#600 Policy Compliance Evidence Exporter.</strong> Xuất báo cáo bằng chứng policy từ audit event, test result và cấu hình đã xác nhận. <em>Nghiệm thu: mỗi claim liên kết artifact/timestamp; mục thiếu bằng chứng ghi NOT VERIFIED, không tự nâng trạng thái.</em></li>
+</ol>
+<h3>B. Quyết định kiến trúc và kiểm soát chất lượng</h3>
+<ul>
+<li>Không tạo project model, settings store, indexer, event bus, job queue, plugin registry, diagnostics hoặc permission engine song song. Các mục mới là capability/adapter/UX mở rộng trên service canonical.</li>
+<li>Browser-only không giả vờ có OS keychain, filesystem transaction, native process hay full LSP. Capability phụ thuộc local host phải được phát hiện và có fallback minh bạch.</li>
+<li>Mọi file operation/import/export/refactor phải có preflight, giới hạn phạm vi, preview, rollback hoặc báo rõ giới hạn rollback.</li>
+<li>Chế độ mặc định offline/local-first; không yêu cầu cloud, API, AI trả phí, license trả phí hoặc telemetry. Network access chỉ bật theo hành động rõ ràng và policy.</li>
+<li>Ba profile MOBILE/BALANCED/ULTRA giữ nguyên inventory và acceptance criteria; chỉ thay budget, concurrency, indexing depth, cache strategy và fallback.</li>
+<li>Trạng thái đề xuất: SELF-APPROVED + DOCUMENTED. IMPLEMENTED và VERIFIED giữ NOT IMPLEMENTED / NOT VERIFIED cho tới khi có code, test run và bằng chứng thật.</li>
+</ul>
+</section>
 </body></html>
