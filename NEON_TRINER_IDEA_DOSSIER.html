@@ -57,7 +57,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
 
 <section id="proposal-explorer" class="panel explorer">
   <div class="explorer-head">
-    <div><div class="kicker">LIVE PROPOSAL INDEX · #001–550</div><h2 style="margin:.2em 0">Bản đồ ý tưởng &amp; thư viện đề xuất</h2><p class="muted">Dữ liệu lấy từ các phiên đã ghi trong dossier. Chọn màu, đổi chế độ xem, tìm kiếm và lọc theo phiên lớn/nhỏ hoặc mã mẫu.</p></div>
+    <div><div class="kicker">LIVE PROPOSAL INDEX · #001–600</div><h2 style="margin:.2em 0">Bản đồ ý tưởng &amp; thư viện đề xuất</h2><p class="muted">Dữ liệu lấy từ các phiên đã ghi trong dossier. Chọn màu, đổi chế độ xem, tìm kiếm và lọc theo phiên lớn/nhỏ hoặc mã mẫu.</p></div>
     <div class="explorer-actions"><button type="button" id="landscape-btn">Mở toàn màn hình ngang</button><span id="orientation-status" class="muted" role="status">Bố cục ngang ưu tiên · tự thích ứng theo thiết bị</span></div>
   </div>
   <div class="session-tabs" role="tablist" aria-label="Sáu phiên lớn">
@@ -776,7 +776,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
     status.textContent=data.length===600&&duplicateIds.length===0&&missingIds.length===0?"Đủ 600 ID · không trùng · các phiên còn lại là kế hoạch":"Cần rà soát: "+data.length+" ID duy nhất, "+duplicateIds.length+" ID trùng, "+missingIds.length+" ID thiếu.";
     const mode=view.value;
     if(mode==="table"){
-      results.innerHTML='<div class="proposal-table-wrap"><table class="proposal-table"><thead><tr><th>ID</th><th>Phiên lớn</th><th>Phiên nhỏ</th><th>Nhóm</th><th>Đề xuất / mô tả</th><th>Trạng thái</th></tr></thead><tbody>'+rows.map(r=>'<tr id="row-'+r.id+'"><td>#'+r.id+'</td><td>'+r.large+'</td><td>'+String(r.small).padStart(2,"0")+'</td><td>'+escapeHtml(r.group)+'</td><td><strong>'+escapeHtml(r.title)+'</strong><br>'+escapeHtml(r.description)+'</td><td>APPROVED · DOCUMENTED<br>'+(r.id>=501?"IMPLEMENTED: NOT IMPLEMENTED<br>VERIFIED: NOT VERIFIED":"IMPLEMENTATION: NOT AUDITED<br>VERIFICATION: NOT AUDITED")+'</td></tr>').join("")+'</tbody></table></div>';
+      results.innerHTML='<div class="proposal-table-wrap"><table class="proposal-table"><thead><tr><th>ID</th><th>Phiên lớn</th><th>Phiên nhỏ</th><th>Nhóm</th><th>Đề xuất / mô tả</th><th>Trạng thái</th></tr></thead><tbody>'+rows.map(r=>'<tr id="row-'+r.id+'"><td>#'+r.id+'</td><td>'+r.large+'</td><td>'+String(r.small).padStart(2,"0")+'</td><td>'+escapeHtml(r.group)+'</td><td><strong>'+escapeHtml(r.title)+'</strong><br>'+escapeHtml(r.description)+'</td><td>'+(r.id>=551?"SELF-APPROVED · DOCUMENTED<br>": "APPROVED · DOCUMENTED<br>")+(r.id>=501?"IMPLEMENTED: NOT IMPLEMENTED<br>VERIFIED: NOT VERIFIED":"IMPLEMENTATION: NOT AUDITED<br>VERIFICATION: NOT AUDITED")+'</td></tr>').join("")+'</tbody></table></div>';
     }else if(mode==="list"){
       results.innerHTML='<div class="proposal-list">'+rows.map(r=>'<article class="proposal-card" data-id="'+r.id+'"><strong>#'+r.id+' · '+escapeHtml(r.title)+'</strong><p>'+escapeHtml(r.description)+'</p><small>Lớn '+String(r.large).padStart(2,"0")+' · Nhỏ '+String(r.small).padStart(2,"0")+'</small></article>').join("")+'</div>';
     }else{
