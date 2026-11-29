@@ -91,14 +91,15 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 </div>
 
 <div class="panel">
-<h3>Biến thể màu nền giao diện trong video — chỉ thay đổi nền theo phạm vi được duyệt</h3>
-<p>Trong video giới thiệu, giao diện website/ứng dụng NEON TRINER xuất hiện xen kẽ tám mức màu nền. Nhóm sáng: <strong>sáng</strong>, <strong>sáng vừa</strong>, <strong>sáng trung bình</strong>, <strong>cực sáng</strong>. Nhóm tối: <strong>tối</strong>, <strong>tối nhẹ</strong>, <strong>tối trung bình</strong>, <strong>cực tối</strong>.</p>
-<p>Trình tự gợi ý: sáng → tối → sáng vừa → tối nhẹ → sáng trung bình → tối trung bình → cực sáng → cực tối; sau đó có thể lặp hoặc đổi thứ tự nhưng vẫn xen kẽ sáng/tối. Dùng cùng một bố cục giao diện để người xem thấy rõ chỉ có màu nền thay đổi.</p>
-<p><strong>Giới hạn tuyệt đối:</strong> chỉ thay đổi màu nền/fill nền của giao diện. Giữ nguyên layout, trang, navigation, nội dung, chữ, font, kích thước, icon, nút, control, trạng thái, khoảng cách, kích thước/vị trí thành phần, asset, animation, góc máy, âm thanh và mọi yếu tố khác. Không đổi cảnh vũ trụ hoặc màu nhận diện NEON.</p>
-<p>Giữ nguyên màu chữ và thành phần tiền cảnh; chọn sắc độ nền đủ tương phản để đọc được. Nếu một mức sáng/tối làm chữ hoặc control khó đọc, không tự đổi màu chữ/icon/viền; hãy chọn sắc độ khác vẫn thuộc mức đó hoặc hỏi chủ dự án.</p>
-<p>Không thay đổi theme đã lưu, setting, source code, nội dung hay dữ liệu người dùng chỉ để quay video. Chỉ dùng bộ điều khiển nền có sẵn hoặc xử lý hậu kỳ cô lập chính xác lớp nền. Nếu không thể cô lập mà không ảnh hưởng thành phần khác, dừng và xin phép. Không tuyên bố ứng dụng có tám theme chọn được nếu tính năng đó chưa tồn tại; nếu chỉ là xử lý riêng cho phim, ghi rõ đó là hiệu ứng trình bày hậu kỳ.</p>
-<p>Mọi chỉnh sửa khác ngoài màu nền giao diện đều cần được người dùng cho phép trước. Yêu cầu này không thay đổi thời lượng 20 phút, bốn chương, phong cách Hybrid hay đoạn live coding đã duyệt.</p>
-</div>
+<h3>Biến thể màu nền giao diện trong video — chỉ thay đổi nền theo phạm vi được duyệt
+<p>Trong video giới thiệu, giao diện website/ứng dụng NEON TRINER xuất hiện xen kẽ nhiều màu và nhiều tông, không giới hạn ở đen/trắng hoặc thang xám. Tám mức sáng/tối là các mức cường độ, không phải tám màu cố định: sáng, sáng vừa, sáng trung bình, cực sáng; tối, tối nhẹ, tối trung bình, cực tối.</p>
+<p><strong>Bảng màu đa sắc:</strong> tông lạnh gồm cyan băng, aqua, turquoise, teal, xanh trời, cobalt, xanh dương đậm, indigo, violet và tím; tông ấm gồm hồng phấn, rose, magenta, coral, đào, hổ phách, cam, vàng ánh kim và kem ấm; tông cực quang/tự nhiên gồm mint, emerald, jade và lime; tông trung tính gồm pearl, ivory, bạc, khói, graphite, charcoal và gần đen.</p>
+<p>Có thể phối từ hai màu trở lên trong cùng nền bằng gradient chuyển sắc, vùng màu hòa trộn, radial wash mềm hoặc các lớp fill nền tinh tế; một số cảnh có thể dùng một màu chủ đạo với nhiều sắc độ. Không bắt buộc nhồi tất cả màu vào mọi cảnh. Áp dụng cả mức sáng lẫn tối trên nhiều họ màu: ví dụ nền sáng cyan/blue, tím, hồng, đào, amber, mint, pearl; nền tối navy, indigo, plum, burgundy, forest, teal, graphite.</p>
+<p>Trình tự gợi ý xen kẽ cả màu lẫn cường độ: cyan/xanh lam phát sáng → violet/navy sâu → peach/rose ấm → teal/emerald tối → pearl/amber → plum/magenta → mint/aqua → graphite/indigo. Có thể sáng tạo thêm phối màu hài hòa, tránh lặp đi lặp lại một cặp màu.</p>
+<p><strong>Giới hạn tuyệt đối:</strong> gradient, màu pha và mọi chuyển sắc chỉ được nằm trong vùng nền giao diện website. Không phủ màu lên toàn khung hình/video. Chỉ thay đổi màu nền/fill nền giao diện. Giữ nguyên layout, trang, navigation, nội dung, chữ, font, kích thước, icon, nút, control, trạng thái, khoảng cách, kích thước/vị trí thành phần, asset, animation, góc máy, âm thanh và mọi yếu tố khác. Không đổi cảnh vũ trụ hoặc màu nhận diện NEON.</p>
+<p>Giữ nguyên màu chữ và thành phần tiền cảnh; phối màu phải đủ tương phản để đọc được. Nếu một phối màu không phù hợp, chọn sắc độ/gradient khác; tuyệt đối không tự đổi màu chữ, icon, viền hay control để bù tương phản.</p>
+<p>Không thay đổi theme đã lưu, setting, source code, nội dung hay dữ liệu người dùng chỉ để quay video. Chỉ dùng bộ điều khiển nền có sẵn hoặc xử lý hậu kỳ cô lập chính xác lớp nền. Nếu không thể cô lập mà không ảnh hưởng thành phần khác, dừng và xin phép. Không tuyên bố ứng dụng có các theme chọn được nếu tính năng đó chưa tồn tại; nếu chỉ là xử lý riêng cho phim, ghi rõ đó là hiệu ứng trình bày hậu kỳ.</p>
+<p>Mọi chỉnh sửa khác ngoài màu nền giao diện đều cần được người dùng cho phép trước. Yêu cầu này không thay đổi thời lượng 20 phút, bốn chương, phong cách Hybrid hay đoạn live coding đã duyệt.</p></div>
 
 <h2>04 · Ý tưởng trải nghiệm và mô-đun NEON</h2>
 <div class="grid">
@@ -182,7 +183,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 <li>[ ] Video thực sự tồn tại, phát/giải mã được; không thay bằng HTML demo, ảnh tĩnh hay storyboard.</li>
 <li>[ ] Thời lượng chính xác 20:00, bốn chương đúng 05:00, không có khoảng trống/chồng lấn timecode.</li>
 <li>[ ] Phong cách Hybrid thể hiện rõ: mở đầu Hollywood cinematic, showcase sản phẩm kiểu Apple Keynote, finale AAA technology trailer.</li>
-<li>[ ] Video hiển thị đủ tám mức màu nền giao diện sáng/tối xen kẽ; chỉ màu nền UI thay đổi, mọi thành phần khác giữ nguyên và không có thay đổi ngoài phạm vi được cho phép.</li>
+<li>[ ] Video dùng bảng màu nền UI đa sắc (tông lạnh, ấm, cực quang, trung tính và gradient phối nhiều màu) trải trên đủ tám mức sáng/tối; màu/gradient chỉ nằm trong vùng nền giao diện, mọi thành phần khác giữ nguyên.</li>
 <li>[ ] Đoạn 02:00–05:00 quay trang/source số 6 thật; code tạo hiệu ứng 2D và 3D thật; Run, preview, diagnostic, lỗi có chủ đích, sửa và chạy lại đều xác thực.</li>
 <li>[ ] Tốc độ gõ có thể điều chỉnh nhưng không làm thay đổi source, runtime hoặc kết quả thực thi.</li>
 <li>[ ] Trang/source số 6 được đối chiếu với page map/repository thực tế, không nhầm với feature module #6 (RUN NEON STUDIO / RUN).</li>
