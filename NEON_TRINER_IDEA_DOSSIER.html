@@ -180,4 +180,36 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 <p><strong>Ghi chú về tính đầy đủ:</strong> tài liệu này tổng hợp các ý tưởng và thông số đã xuất hiện trong ngữ cảnh dự án được cung cấp cho phiên làm việc hiện tại. Những chi tiết được ghi là “ý tưởng”, “mục tiêu” hoặc “cần xác minh” không được tự động nâng thành tính năng đã triển khai. Nếu có thêm ghi chú hoặc cuộc trò chuyện ngoài phạm vi ngữ cảnh hiện có, cần đối chiếu bổ sung trước khi coi đây là bản kiểm kê tuyệt đối.</p>
 <p>NEON TRINER · THE INFINITE REALITY PROJECT</p>
 </footer>
+
+<section class="panel" id="application-architecture">
+<h2>14 · Kiến trúc ứng dụng NEON TRINER — quyết định đã thống nhất</h2>
+<p><strong>Quyết định:</strong> không xây dựng sản phẩm dưới dạng một HTML độc lập khổng lồ. Ứng dụng phải là dự án nguồn nhiều tệp, chia module có thể kiểm thử và tích hợp. Video giới thiệu 20 phút là đầu ra riêng.</p>
+<h3>Hai hình thức bàn giao nguồn bắt buộc</h3>
+<ul>
+<li><strong>Nguồn chính — Modular Source Project:</strong> dự án hoàn chỉnh gồm core, engine, graphics, modules, styles, shaders, assets, config, tests, scripts và docs; cấu trúc thực tế phải phù hợp framework/repository sau khi kiểm tra.</li>
+<li><strong>Nguồn tổng hợp — NEON_TRINER_ALL_SOURCES.txt:</strong> một tệp văn bản được sinh tự động từ nguồn chính, chứa toàn bộ mã nguồn dạng văn bản cần thiết, đường dẫn tương đối, ranh giới từng tệp và manifest. Tài nguyên nhị phân được ghi trong asset manifest kèm đường dẫn/kích thước/hash, không nhồi byte nhị phân vào tệp văn bản.</li>
+</ul>
+<p>Nguồn modular là nguồn chuẩn duy nhất. Tệp tổng hợp là snapshot có thể tái tạo, không được chỉnh sửa độc lập và không thay thế dự án modular. Không được có hai bản code lệch nhau.</p>
+<h3>Module và tính năng đã thống nhất</h3>
+<ul>
+<li>NEON STUDIO và trải nghiệm cổng ngôn ngữ Tiếng Việt / English với hai mũi tên 3D, khoảnh khắc chạm bàn tay, dấu ấn lòng bàn tay phát sáng và portal transition.</li>
+<li>Creator’s Journey; Design Studio; AI Workflow; Gallery / 118 Elements; Code Symphony; RUN NEON STUDIO / RUN; Singularity; Portals; Wormholes; Supernova; AI Core; Multiverse; Code DNA; Shader Lab; Git Time Machine; Debugging Chamber; Render Pipeline; Settings / Control Center; Easter Eggs.</li>
+<li>Ba chế độ Deep Programmer, Cinematic Code và Hybrid.</li>
+<li>Three.js, GLSL, Liquid Glass, particles, Bloom, Volumetric Lighting, Depth of Field và hiệu ứng 3D theo khả năng thiết bị.</li>
+<li>ULTRA có mục tiêu benchmark khoảng 135.000 particles; phải đo thực tế GPU/VRAM/frame time, không hứa FPS phổ quát.</li>
+<li>MOBILE / BALANCED / ULTRA dùng chung danh mục tính năng; chỉ thay đổi ngân sách tài nguyên, cách dựng, chất lượng hiệu ứng và fallback. Không tự động cắt tính năng hoặc âm thầm chuyển sang bản Lite.</li>
+<li>Dreamina Supernova/outro là hạng mục trong quy trình/ý tưởng sản xuất hình ảnh kết thúc; chỉ báo đã tạo khi thực sự có asset hoặc footage tương ứng.</li>
+</ul>
+<h3>Kiểm soát tính đầy đủ</h3>
+<p>Mọi ý tưởng đã được hai bên thống nhất phải được ghi vào dossier và cả ba prompt trước khi chuyển sang đề xuất ý tưởng khác. Theo dõi trạng thái DISCUSSED → APPROVED → DOCUMENTED → IMPLEMENTED/VERIFIED. Không xóa, rút gọn hoặc đổi nghĩa yêu cầu đã chốt nếu chưa được chủ dự án đồng ý. Nếu yêu cầu xung đột, phải báo và hỏi trước.</p>
+<h3>Kiểm thử và bàn giao</h3>
+<ul>
+<li>Kiểm tra module, hợp đồng module, tích hợp, khởi động, điều hướng, profile, Settings / Control Center, camera/touch fallback và độ ổn định đồ họa.</li>
+<li>Kiểm tra rò rỉ tài nguyên GPU/audio, WebGL context loss, resize, tab visibility, permission denial, touch/keyboard và reduced motion.</li>
+<li>Sinh lại NEON_TRINER_ALL_SOURCES.txt sau thay đổi và xác minh manifest/hash khớp nguồn chính.</li>
+<li>Báo cáo chính xác build/test đã chạy; ghi rõ PASSED, FAILED hoặc NOT RUN. Không giả mạo kết quả.</li>
+</ul>
+<p class="muted">Phần này mô tả yêu cầu ứng dụng. Nó không biến tài liệu dossier HTML thành ứng dụng và không thay thế dự án nguồn modular.</p>
+</section>
+
 </main></body></html>
