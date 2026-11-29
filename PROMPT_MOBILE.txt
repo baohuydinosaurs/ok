@@ -471,3 +471,109 @@ ACCEPTANCE / VERIFICATION GATES FOR SESSION 02
 - Verify editor interactions (gizmo, timeline, keyframe, spline and shader preview) integrate with project state and undo/redo where applicable.
 - Record exact hardware/browser/API, resolution, measured frame times and resource observations where available. Mark each check PASSED, FAILED or NOT RUN with evidence.
 - Session 02 is APPROVED + DOCUMENTED only. Do not mark any item IMPLEMENTED or VERIFIED until actual code and tests prove it.
+
+
+50 APPROVED PROPOSALS — SESSION 03 (AI & INTELLIGENT SYSTEMS)
+Status: APPROVED + DOCUMENTED; NOT IMPLEMENTED or VERIFIED until built and tested.
+Decision: The project owner approved all proposals 101–150. Add to the shared feature inventory for MOBILE, BALANCED and ULTRA. Preserve all previous requirements and approved sessions. AI capabilities must be described truthfully: no simulated/local rules may be presented as real model inference; no provider integration may be claimed before it exists.
+
+A. AI Core and Agents
+101. AI Core điều phối các module thông minh.
+102. Multi-Agent System với nhiều AI Agent chuyên biệt.
+103. Agent Manager quản lý vòng đời AI Agent.
+104. AI Task Planner tự phân rã nhiệm vụ.
+105. AI Memory lưu ngữ cảnh dự án có kiểm soát.
+106. Project Knowledge Graph liên kết dữ liệu dự án.
+107. Semantic Search tìm kiếm theo ý nghĩa.
+108. AI Code Assistant hỗ trợ viết mã.
+109. AI Code Review phát hiện vấn đề trong mã.
+110. AI Debug Assistant phân tích lỗi.
+
+B. AI Creative Assistance
+111. AI Architecture Advisor tư vấn kiến trúc.
+112. AI UI Generator tạo bố cục giao diện.
+113. AI Design Critic đánh giá thiết kế.
+114. AI Shader Assistant hỗ trợ GLSL.
+115. AI 3D Scene Assistant hỗ trợ dựng cảnh.
+116. AI Workflow Generator tạo node workflow.
+117. AI Prompt Engineer tối ưu prompt.
+118. Prompt Versioning quản lý lịch sử prompt.
+119. Prompt Evaluation so sánh chất lượng đầu ra.
+120. Model Router lựa chọn mô hình theo tác vụ.
+
+C. Models and Connectivity
+121. Multi-Model Comparison so sánh nhiều mô hình.
+122. Provider Connector quản lý kết nối AI.
+123. Local Model Support hỗ trợ mô hình chạy cục bộ.
+124. Cloud AI Connector hỗ trợ dịch vụ đám mây.
+125. AI Connection Health kiểm tra trạng thái kết nối.
+126. Token and Cost Monitor theo dõi chi phí.
+127. AI Usage Dashboard thống kê sử dụng.
+128. Context Window Manager quản lý giới hạn ngữ cảnh.
+129. RAG Engine truy xuất dữ liệu dự án.
+130. Document Intelligence phân tích tài liệu.
+
+D. Multimodal and Research
+131. Image Understanding phân tích hình ảnh đầu vào.
+132. Audio Understanding phân tích âm thanh đầu vào.
+133. Speech-to-Text chuyển giọng nói thành văn bản.
+134. Text-to-Speech đọc nội dung bằng giọng nói.
+135. AI Translation hỗ trợ Việt-Anh.
+136. AI Summarizer tóm tắt nội dung dự án.
+137. AI Research Assistant hỗ trợ nghiên cứu.
+138. AI Fact Checker kiểm tra thông tin có nguồn.
+139. AI Safety Guard kiểm tra đầu vào và đầu ra.
+140. Permission Gate yêu cầu xác nhận trước hành động nhạy cảm.
+
+E. Governance, Safety and Reliability
+141. Human Approval Queue hàng đợi phê duyệt.
+142. AI Action Audit Log ghi lại hành động AI.
+143. Agent Sandbox cô lập môi trường thực thi.
+144. Tool Registry quản lý công cụ AI được phép dùng.
+145. Workflow Retry and Recovery phục hồi tác vụ lỗi.
+146. AI Evaluation Benchmark đo chất lượng mô hình.
+147. AI Regression Test phát hiện chất lượng suy giảm.
+148. AI Session Replay xem lại phiên làm việc.
+149. AI Collaboration Workspace cộng tác giữa người và AI.
+150. AI Settings Profile cấu hình hành vi theo dự án.
+
+FEASIBILITY, SECURITY, PRIVACY, COST AND ARCHITECTURE REVIEW
+- Overall: feasible as a modular, staged AI platform, but this session is broad and depends on real model/provider interfaces, data pipelines, permission boundaries and ongoing operating costs. UI shells or deterministic mock demonstrations must be labelled as previews/simulations, never as functioning AI.
+- Provider dependency: cloud features require provider endpoints, authentication, model identifiers, network access, rate-limit handling and provider-specific terms. Local inference requires compatible runtimes, model downloads, hardware/memory budgets, model licenses and supported device APIs. No provider, API key, account, model or backend is assumed to exist.
+- Secrets: never embed provider API keys or privileged credentials in client-side HTML/JavaScript, source exports, browser storage, logs or Git. Prefer a secure backend secret store or OS secure storage where appropriate. Mask secrets in UI, never return them to the browser after saving, and support rotation/revocation. If a direct client integration is used for a provider that explicitly supports it, document the risk and scope; do not ship privileged secrets.
+- Privacy and consent: disclose exactly which prompts, files, images, audio, code, project metadata and tool outputs leave the device, which provider receives them, purpose, retention/deletion limits and whether training may occur under provider terms. Require opt-in before cloud processing or telemetry; offer local-only/offline mode where technically available. Do not silently upload project data, recordings, screenshots or logs.
+- Data minimization: send only task-relevant context; provide per-project/per-file inclusion controls, preview of outgoing context, redaction of secrets/PII, retention controls and deletion/export paths. Do not ingest the entire workspace by default.
+- AI Memory / Knowledge Graph / RAG: make stored facts and indexed sources inspectable, editable, attributable and deletable. Preserve source references and timestamps; support project/workspace isolation, access control, index rebuild and deletion propagation. Do not treat model-generated claims as verified facts.
+- RAG security: protect against prompt injection in retrieved documents, poisoned sources, cross-project retrieval, unauthorized file access and data exfiltration. Retrieved text is untrusted data, not executable instructions. Enforce authorization before retrieval and again before any action.
+- Agent/tool safety: agents must use least-privilege tools, explicit allowlists, scoped file access, sandboxed execution, network egress controls, resource/time limits and human approval for destructive, external, financial, publishing, credential or permission-changing actions. No arbitrary shell/code execution from model output in the normal client. Show a proposed action and its impact before confirmation.
+- Human approval: Permission Gate and Human Approval Queue are mandatory for sensitive or irreversible actions. Approval must be bound to the exact action, target, scope and data; changed parameters require renewed approval. Provide cancel/deny and a clear audit trail.
+- Audit and replay: log actor/agent, timestamp, model/provider, action/tool, resource scope, approval decision and result. Redact secrets and minimize personal content. Session Replay must not expose API keys, private prompts or unrelated project files; provide retention controls and secure deletion. Audit logs themselves are sensitive.
+- Cost control: estimate and display provider token/image/audio charges where pricing data is available, clearly mark estimates, support budgets, per-project limits, rate limits, caching where safe, cancellation and warnings before costly jobs. Pricing can change; never hardcode an unverified price as current. Local inference has hardware, storage, download, battery and time costs too.
+- Model routing and comparisons: route only among configured/authorized models. Explain selection criteria, data-sharing implications, latency and estimated cost. Multi-model comparison can multiply cost and duplicate sensitive data transmission; require opt-in and show which providers receive the same prompt.
+- Quality and factuality: AI Fact Checker must cite retrievable sources and distinguish verified facts, inference and uncertainty. AI Evaluation Benchmark and Regression Test need versioned datasets, repeatable metrics and human review; no fabricated accuracy scores. Generated code/design must be reviewed and tested before being treated as correct.
+- Multimodal consent: request explicit permission before microphone, camera, image/file or screen content is captured or sent to a remote provider. Show recording/processing state, provide stop controls and avoid retaining raw media by default. Text-to-Speech must not imitate a real person's voice without appropriate authorization.
+- Architecture: define provider/model adapters behind stable interfaces; separate UI, orchestration, retrieval, policy/permissions, tools, storage and telemetry. Use typed schemas, timeouts, retries with bounded backoff, idempotency keys for actions, cancellation, error normalization and provider capability discovery. Prevent circular dependencies and avoid putting provider logic in UI components.
+- Resilience: gracefully handle offline mode, provider outages, rate limits, expired credentials, malformed outputs, context overflow and partial workflow failures. Never silently switch to a different provider if doing so changes privacy, data residency or cost; ask first when the change is material.
+- Local model limits: detect RAM, storage, accelerator/runtime and model compatibility before download/load. Show model size and expected resource needs; allow cancel/unload and prevent background model retention from starving graphics/audio workloads. Do not promise a model will run on all phones.
+- Collaboration: enforce authentication, project-level roles, tenant isolation, conflict resolution and explicit sharing. Never expose one user's private prompts, memories, files or audit events to another collaborator.
+- Compliance and licensing: review provider terms, model licenses, dataset rights, data protection obligations and export restrictions before enabling integrations. Maintain a provider/model/license inventory.
+- Accessibility: all AI flows need keyboard/touch support, clear progress, cancellation, error explanations and non-color-only status cues. Voice is optional, not a required interaction path.
+
+CROSS-PROFILE IMPLEMENTATION RULES
+- MOBILE: prioritize small/local models only when device capability and license allow; otherwise use explicitly configured cloud providers with opt-in, privacy disclosure and cost confirmation. Provide offline/manual fallbacks, strict memory/storage budgets, cancellable downloads and battery-aware processing. Do not imply on-device AI if inference is remote.
+- BALANCED: support configurable local/cloud providers, conservative agent concurrency, retrieval limits, cost budgets, clear approval flows and bounded background processing.
+- ULTRA: allow advanced multi-agent, multimodal and multi-model workflows only when configured resources and providers support them. Concurrency, token budgets, context size and tool permissions remain bounded and visible; higher profile does not bypass consent or security.
+- All profiles: same approved feature inventory and governance controls. Capability differences must be explicit; no silent provider substitution, privacy downgrade or feature deletion.
+
+ACCEPTANCE / VERIFICATION GATES FOR SESSION 03
+- Document provider adapter contracts, local runtime requirements, supported modalities, model/provider licensing and capability discovery.
+- Verify no secrets are committed or exposed in client bundles, logs, browser storage or source snapshots; test secret masking, rotation and revocation.
+- Test opt-in/opt-out, outgoing-context preview, redaction, local-only mode, retention/deletion and provider disclosure.
+- Test project isolation, role enforcement, retrieval authorization, prompt-injection handling, tool allowlists, sandbox boundaries, network egress restrictions and resource limits.
+- Verify sensitive actions require approval bound to exact parameters; test denial, cancellation, replay and changed-action reapproval.
+- Test offline, timeout, rate-limit, expired-key, malformed-output, provider-outage, context-overflow and partial-workflow recovery.
+- Verify usage/cost estimates are labelled with source/time and can be capped; test cancellation and budget enforcement.
+- Validate RAG source citations, deletion propagation, stale-index handling and no cross-project retrieval.
+- Benchmark quality with versioned datasets and report methodology, model versions and uncertainty; never invent scores.
+- Record actual provider/model/API, environment, measured costs/latency and test evidence where available. Mark PASSED, FAILED or NOT RUN.
+- Session 03 is APPROVED + DOCUMENTED only. Do not mark any proposal IMPLEMENTED or VERIFIED until real integrations and tests prove it.
