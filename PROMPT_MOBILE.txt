@@ -375,3 +375,99 @@ Cross-profile acceptance rules:
 
 PROFILE FINAL GATE
 Use this as the active profile while preserving support for the other two. Verify the same approved feature inventory, profile settings, test evidence and generated consolidated source snapshot. Do not claim completion while any approved requirement is missing or silently downgraded.
+
+
+50 APPROVED PROPOSALS — SESSION 02 (3D GRAPHICS / EFFECTS / SIMULATION)
+Status: APPROVED + DOCUMENTED; NOT IMPLEMENTED or VERIFIED until built and tested.
+Decision: The project owner approved all 50 proposals in Session 02 (items 51–100). Add these to the shared feature inventory for MOBILE, BALANCED and ULTRA. Preserve every existing requirement, including Session 01, the original module inventory, three-profile feature parity, modular-source architecture and separate 20-minute film. Implement progressively after capability detection, architecture, accessibility, performance, licensing and compatibility review. Approval is not a claim of implementation.
+
+A. Vũ trụ và hiệu ứng không gian
+51. Hệ thống hạt 3D có mật độ thay đổi theo cảnh.
+52. Particle Morphing biến hình giữa các vật thể.
+53. Nebula Generator tạo tinh vân procedural.
+54. Galaxy Simulator mô phỏng thiên hà.
+55. Starfield 3D có chiều sâu và chuyển động.
+56. Black Hole mô phỏng thấu kính hấp dẫn trực quan.
+57. Wormhole Portal có hiệu ứng không gian cong.
+58. Supernova Explosion với nhiều giai đoạn.
+59. Singularity Core phát sáng và biến dạng không gian.
+60. Aurora Generator tạo cực quang động.
+
+B. Ánh sáng và vật liệu
+61. Volumetric Lighting với tia sáng thể tích.
+62. Dynamic Global Illumination khi được hỗ trợ.
+63. Screen Space Reflections cho bề mặt.
+64. Depth of Field điều khiển theo camera.
+65. Bloom nhiều tầng có kiểm soát.
+66. Chromatic Aberration tùy chỉnh cường độ.
+67. Motion Blur có thể bật/tắt.
+68. Real-time Shadow Quality tùy cấu hình.
+69. Reflection Probe cho vật thể 3D.
+70. Liquid Glass Shader có độ khúc xạ thực tế.
+71. Holographic Material với lớp ánh sáng.
+72. Iridescent Shader đổi màu theo góc nhìn.
+73. Procedural Texture Generator.
+74. PBR Material Editor.
+
+C. Mô phỏng thế giới 3D
+75. Trình tạo địa hình 3D procedural.
+76. Ocean Simulation với sóng động.
+77. Cloud Volume Simulation.
+78. Fire and Smoke Simulation.
+79. Fluid Simulation cho chất lỏng.
+80. Cloth Simulation cho vải.
+
+D. Vật lý và GPU
+81. Soft Body Simulation cho vật thể mềm.
+82. Rigid Body Physics cho va chạm.
+83. Particle Collision với vật thể 3D.
+84. GPU Particle System nếu phần cứng hỗ trợ.
+85. Compute Shader Pipeline khi nền tảng hỗ trợ.
+86. Instanced Rendering cho cảnh nhiều vật thể.
+87. Level of Detail tự động theo khoảng cách.
+88. Occlusion Culling giảm vật thể không nhìn thấy.
+89. Frustum Culling theo camera.
+90. Adaptive Resolution theo tải GPU.
+91. Dynamic Quality Scaling theo frame time.
+
+E. Công cụ dựng cảnh
+92. 3D Gizmo điều khiển vị trí, xoay, tỷ lệ.
+93. Camera Rig với các chuyển động điện ảnh.
+94. Timeline điều khiển animation 3D.
+95. Keyframe Editor cho đối tượng.
+96. Spline Path Animation cho camera và vật thể.
+97. Procedural Animation cho hình học.
+98. Geometry Nodes dạng trực quan.
+99. Shader Preview cập nhật trực tiếp.
+100. 3D Scene Capture để lưu ảnh và góc máy.
+
+FEASIBILITY AND CONFLICT REVIEW
+- Overall: feasible as a phased graphics/tooling roadmap, but not as 50 simultaneous always-on real-time effects. Several items are advanced, hardware-dependent or require substantial engineering. Approval records product intent; it does not promise identical rendering fidelity on every device.
+- High feasibility / foundational: 51, 55, 64–66, 68, 71–74, 86–91, 92–96, 99–100, using suitable libraries and measured budgets.
+- Medium-to-high complexity: 52–54, 56–60, 61, 63, 69–70, 75–80, 82–83, 87–89, 97–98. These need dedicated modules, scene/material controls, simulation limits, asset budgets and validation.
+- High complexity / conditional: 62 dynamic global illumination, 67 motion blur, 77 volumetric clouds, 79 fluid simulation, 81 soft-body simulation, 84 GPU particles and 85 compute shaders. Actual support depends on browser, graphics API, GPU, driver, renderer and memory. Use WebGPU/compute only behind capability detection; provide WebGL/CPU/baked or simplified fallbacks where appropriate.
+- Visual/scientific honesty: black-hole lensing, wormholes, singularity, galaxy formation, fluid/cloth/fire/cloud simulations are visual or educational approximations unless explicitly validated against a scientific model. Do not label artistic effects as physically accurate science. The Big Bang/science-honesty requirements in the film brief remain unchanged.
+- Performance conflicts: volumetrics, dynamic GI, SSR, DOF, multi-layer Bloom, motion blur, high particle counts, fluids and dense geometry can compete for GPU/VRAM/bandwidth and cause thermal throttling, battery drain or frame instability. Never enable every expensive effect at maximum quality simultaneously by default.
+- Profile parity: all three profiles retain access to the same approved feature inventory and controls. MOBILE may use lower live particle counts, baked/precomputed animation, lower simulation resolution, simplified shaders or static previews; BALANCED uses adaptive quality; ULTRA enables the richest supported live implementation. A fallback is not a removed feature and must be clearly labelled.
+- Rendering terminology: do not describe screen-space reflections as ray tracing, CSS blur as volumetric lighting, a fake refraction as physically accurate Liquid Glass, or a pre-rendered effect as live simulation. Explain the actual technique used.
+- Architecture: implement effects as modular render passes/components with explicit initialization, resize, context-loss recovery and disposal. Avoid duplicate render loops, conflicting post-processing chains, uncontrolled render-target allocation and hidden GPU resource leaks. The modular project remains canonical; do not turn the app into a monolithic HTML file.
+- Editor tools: Gizmo, timeline, keyframes, spline paths, geometry-node-like workflows and shader preview need undo/redo integration, input-mode consistency, selection/state ownership and import/export decisions. They must not become isolated mock panels.
+- Scene Capture: obtain user consent before capturing or exporting scenes that may contain private project data; disclose file format, destination and any metadata. Do not silently upload captures.
+- Asset and licensing: procedural generation is preferred where useful. Track licenses for external textures, models, fonts and audio. Never bundle unlicensed assets.
+- Accessibility: respect reduced motion, contrast, keyboard/touch operation and user-controlled intensity. Offer pause/disable controls for intense flashes, rapid motion, camera movement and audio.
+- Quality assurance: measure frame time, frame pacing, memory/VRAM where observable, particle count, simulation resolution, context-loss recovery, resize behavior, thermal/battery impact on mobile, and profile switching. If GPU metrics are unavailable, state that limitation rather than inventing measurements.
+
+CROSS-PROFILE IMPLEMENTATION RULES
+- MOBILE: keep every feature discoverable; use capability-aware simplified/live/baked previews, lower simulation resolution and conservative budgets. Avoid expensive always-on GI, volumetric clouds, fluid solvers and compute-only dependencies. Preserve touch controls and thermal safeguards.
+- BALANCED: use adaptive resolution, selective post-processing, moderate simulation budgets, LOD/culling and quality presets. Expensive effects remain individually controllable.
+- ULTRA: enable the richest practical effects supported by the actual GPU/API/driver and monitor frame time, VRAM, thermals and stability. The approximately 135,000-particle target remains a benchmark to measure, not a guarantee that all effects run concurrently at that count.
+- All profiles: same feature inventory, module navigation and project semantics. Differences are quality budgets and implementation/fallback strategy only. No automatic Lite edition or silent feature cuts.
+
+ACCEPTANCE / VERIFICATION GATES FOR SESSION 02
+- Create a graphics capability report identifying WebGL/WebGPU/API support and renderer limitations; do not infer support from user-agent strings alone.
+- Each effect/simulation has a documented purpose, controls, resource budget, fallback, lifecycle/disposal behavior and status.
+- Add benchmark scenes for particle load, post-processing combinations, geometry/LOD, culling and representative simulations.
+- Test resize, hidden-tab pause, context loss/restoration, missing assets, low-memory behavior, profile switching, reduced motion, keyboard/touch controls and repeated mount/unmount.
+- Verify editor interactions (gizmo, timeline, keyframe, spline and shader preview) integrate with project state and undo/redo where applicable.
+- Record exact hardware/browser/API, resolution, measured frame times and resource observations where available. Mark each check PASSED, FAILED or NOT RUN with evidence.
+- Session 02 is APPROVED + DOCUMENTED only. Do not mark any item IMPLEMENTED or VERIFIED until actual code and tests prove it.
