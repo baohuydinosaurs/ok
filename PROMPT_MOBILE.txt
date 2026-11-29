@@ -1454,3 +1454,156 @@ Integration constraints for #651–700:
 - MOBILE/BALANCED/ULTRA share the same capabilities and acceptance criteria. MOBILE uses compact reports, bounded fixture sets and on-demand screenshot tests; BALANCED runs standard locale matrices; ULTRA expands parallel locale/viewport matrices only within measured resource limits.
 - No feature may infer a user's identity, country or preferred language from sensitive content. Locale selection remains user-controllable and transparent.
 - Record SELF-APPROVED + DOCUMENTED only. IMPLEMENTED/VERIFIED require actual code and reproducible evidence.
+
+
+## AUTONOMOUS PROPOSAL INVENTORY · LARGE SESSION 02 · BATCHES 05–07 · #701–850
+701. Semantic Code Index — Lập chỉ mục symbol, module, type và quan hệ tham chiếu để điều hướng code; index có thể tái tạo và cập nhật gia tăng.
+702. Cross-language Symbol Graph — Liên kết symbol qua TypeScript, JavaScript, CSS, HTML và định dạng được adapter hỗ trợ; đánh dấu cạnh không chắc chắn.
+703. Workspace Code Map — Bản đồ phụ thuộc giữa file, package, module và entry point; lọc theo phạm vi để tránh đồ thị quá lớn.
+704. Definition and Reference Navigator — Điều hướng tới định nghĩa và mọi tham chiếu đã lập chỉ mục; cung cấp fallback tìm kiếm văn bản khi parser không hỗ trợ.
+705. Safe Symbol Rename Planner — Lập kế hoạch rename symbol xuyên file với preview diff, collision check và rollback; không sửa chuỗi không xác định là symbol.
+706. Dead Code Evidence Scanner — Phát hiện code có vẻ không được sử dụng dựa trên entry point và dynamic reference đã biết; báo mức độ tin cậy thay vì tự xóa.
+707. API Surface Extractor — Trích xuất public exports, signatures và visibility từ module; tạo snapshot để so sánh thay đổi API.
+708. API Breaking Change Detector — Phân loại thay đổi public API có khả năng breaking dựa trên signature và usage graph; cho phép waiver có lý do.
+709. Type Coverage Dashboard — Tổng hợp vùng có type annotation, implicit any và type-check failures theo package; không coi tỷ lệ cao là đảm bảo đúng logic.
+710. Type Error Clustering — Gom nhóm lỗi type theo nguyên nhân và vùng code liên quan; giữ liên kết tới diagnostic gốc.
+711. Import Boundary Auditor — Phát hiện module vượt qua boundary kiến trúc hoặc import ngược chiều; rule có thể cấu hình theo workspace.
+712. Circular Dependency Explorer — Phát hiện và trực quan hóa chu trình phụ thuộc ở file/package/module; đưa ra đường phá vòng lặp, không tự refactor.
+713. Layering Rule Engine — Khai báo layer và luật phụ thuộc được phép; kiểm tra trong CI hoặc local với kết quả tái lập.
+714. Module Ownership Registry — Gắn owner/team hoặc maintainer label cho module; hỗ trợ dự án cá nhân bằng owner local mặc định.
+715. Code Hotspot Analyzer — Xác định file có churn, complexity và lỗi tập trung cao từ lịch sử Git cục bộ; cho phép tắt phân tích lịch sử.
+716. Complexity Trend Tracker — Theo dõi complexity theo commit hoặc snapshot; không dùng một ngưỡng chung cho mọi ngôn ngữ.
+717. Function Complexity Inspector — Đo cyclomatic/cognitive complexity qua parser hỗ trợ và giải thích công thức được dùng.
+718. Duplicate Logic Candidate Finder — Tìm đoạn logic tương tự bằng AST/token fingerprint; hiển thị false-positive và không tự hợp nhất.
+719. Refactoring Opportunity Queue — Gom ứng viên refactor từ diagnostics, complexity và dependency; mỗi đề xuất có rủi ro, lợi ích và bằng chứng.
+720. Refactor Preview Sandbox — Áp dụng refactor trong bản sao tạm để xem diff và chạy test trước khi ghi workspace chính.
+721. Code Action Conflict Resolver — Phát hiện nhiều code action cùng sửa một vùng; cho phép xem patch và chọn thứ tự áp dụng.
+722. Quick Fix Safety Classifier — Phân loại quick fix theo độ chắc chắn và phạm vi tác động; destructive fix luôn cần xác nhận.
+723. Formatting Configuration Auditor — Phát hiện xung đột formatter/editorconfig theo file type; giữ cấu hình hiện có và đề xuất thống nhất.
+724. Lint Rule Provenance Viewer — Hiển thị rule, plugin, phiên bản và cấu hình gây diagnostic; giúp truy nguyên lỗi lint.
+725. Diagnostic Suppression Registry — Theo dõi suppression comment, lý do, owner và thời hạn review; cảnh báo suppression hết hạn.
+726. Suppression Scope Minimizer — Đề xuất thu hẹp phạm vi suppression từ file xuống dòng hoặc biểu thức khi an toàn; không tự đổi source.
+727. Compiler Configuration Matrix — Quản lý nhiều compiler target/config cho workspace; phân biệt lỗi cấu hình với lỗi source.
+728. Build Configuration Drift Detector — So sánh config giữa local, CI và release profile; báo giá trị khác nhau và nguồn cấu hình.
+729. Environment Variable Schema — Khai báo tên, kiểu, mô tả và required/optional cho env var; giá trị bí mật không được lưu vào schema.
+730. Secret Reference Scanner — Phát hiện secret có khả năng bị hardcode hoặc commit; chỉ báo vị trí đã che nội dung và không gửi dữ liệu ra ngoài.
+731. Secret Rotation Checklist — Tạo checklist xoay vòng credential theo loại dịch vụ; không tự revoke, tạo hoặc thay secret.
+732. Configuration Schema Validator — Validate config theo schema version, hiển thị lỗi theo path và hỗ trợ migration preview.
+733. Configuration Migration Planner — Lập kế hoạch chuyển config cũ sang schema mới với diff và rollback; giữ bản gốc.
+734. Feature Flag Registry — Quản lý flag, owner, trạng thái và expiry trong workspace; flag không được bật từ xa ngoài quyền người dùng.
+735. Feature Flag Evaluation Trace — Giải thích vì sao một flag bật/tắt theo context fixture; không thu thập context người dùng thật mặc định.
+736. Runtime Capability Probe Catalog — Catalog các phép probe API/runtime theo môi trường; probe an toàn, không gọi quyền nhạy cảm khi chưa được cấp.
+737. Browser API Compatibility Diff — So sánh API được hỗ trợ giữa browser/version mục tiêu bằng dữ liệu compatibility có nguồn.
+738. Polyfill Necessity Analyzer — Đánh giá API thiếu và polyfill phù hợp; hiển thị kích thước, license và rủi ro thay vì tự tải.
+739. Bundle Module Attribution — Liên kết byte trong bundle với package/module khi sourcemap có sẵn; không công khai source map chứa secret.
+740. Bundle Duplication Detector — Phát hiện dependency hoặc module bị bundle lặp giữa chunks; đề xuất tối ưu theo bằng chứng.
+741. Tree-shaking Effectiveness Report — So sánh export được giữ/loại sau build; phân biệt side effect hợp lệ với code không dùng.
+742. Dynamic Import Boundary Auditor — Kiểm tra lazy-loaded module, fallback và boundary chunk; cảnh báo import động không xác định.
+743. Asset Reference Graph — Liên kết asset với component, route và build output; phát hiện asset orphan có độ tin cậy rõ.
+744. Asset Variant Budgeter — Theo dõi biến thể ảnh/font/video và ngân sách dung lượng theo route; không tự xóa asset gốc.
+745. Image Pipeline Preview — Preview resize, format và compression trước khi tạo asset; bảo toàn file nguồn và metadata cần thiết.
+746. Font Loading Strategy Inspector — Phân tích preload, subset, fallback và font-display; báo tác động tiềm năng lên layout.
+747. CSS Cascade Trace — Truy vết rule thắng trong cascade theo selector, specificity, layer và source location.
+748. CSS Specificity Hotspot Finder — Tìm selector specificity cao hoặc override chồng chéo; đưa ra gợi ý có preview.
+749. CSS Token Usage Auditor — Đối chiếu màu, spacing, typography với design tokens; phân loại hard-coded value và ngoại lệ được phép.
+750. Design Token Migration Preview — Preview chuyển token cũ sang token mới trên CSS/theme/config; diff có thể hoàn tác.
+751. Component Contract Registry — Ghi nhận props, events, slots, states và accessibility contract của component; sinh tài liệu từ source khi có thể.
+752. Component Usage Explorer — Tìm nơi component được dùng và prop patterns; chỉ số liệu trong phạm vi workspace được lập chỉ mục.
+753. Component Deprecation Workflow — Quản lý deprecated component, replacement, migration note và removal target; không xóa trước khi kiểm tra usage.
+754. UI State Transition Validator — Khai báo state machine cho UI quan trọng và kiểm tra transition không hợp lệ bằng test.
+755. UI Event Flow Tracer — Truy vết event từ input tới handler/state/render trong môi trường debug; không ghi nội dung nhạy cảm mặc định.
+756. Form Schema and Validation Mapper — Liên kết field, schema, validation rule và error message; logic validation tách khỏi presentation.
+757. Form Accessibility Contract Tester — Kiểm tra label, description, error association, focus order và keyboard operation cho form.
+758. Focus Trap and Restoration Tester — Kiểm tra modal/dialog focus trap, escape behavior và restore focus; cần chạy trên DOM thực để kết luận.
+759. Pointer and Touch Target Inspector — Đo kích thước vùng tương tác và khoảng cách theo guideline cấu hình; không tự phóng to gây lệch layout.
+760. Gesture Conflict Analyzer — Phát hiện gesture cạnh tranh giữa scroll, drag, swipe và canvas; cung cấp test scenario tái lập.
+761. Responsive Breakpoint Coverage — Kiểm thử layout tại breakpoint, vùng chuyển tiếp và kích thước tùy chỉnh; dùng viewport fixture nhất quán.
+762. Container Query Compatibility Tester — Kiểm tra container query và fallback trên browser target; ghi rõ browser matrix được test.
+763. Viewport Safe-area Inspector — Kiểm tra safe-area inset, notch và vùng system UI trên thiết bị/viewport hỗ trợ.
+764. Virtualized List Correctness Tester — Kiểm tra item identity, scroll anchoring, keyboard navigation và dynamic height trong list ảo.
+765. Infinite Scroll Boundary Tester — Kiểm tra duplicate fetch, pagination boundary, cancellation và end-of-list state.
+766. Drag-and-drop Keyboard Alternative Auditor — Đảm bảo thao tác drag có phương án keyboard hoặc non-drag; báo từng component.
+767. Clipboard Permission Flow Tester — Kiểm tra permission denied, unavailable API và user gesture requirement; không đọc clipboard thật ngoài test có chủ đích.
+768. File Picker and Dropzone Test Harness — Test file type, size, cancellation, duplicate và malicious filename bằng fixture.
+769. Upload Resilience Simulator — Mô phỏng upload pause, retry, timeout và resume; dùng mock endpoint, không gửi file thật.
+770. Download Integrity and Filename Tester — Kiểm tra checksum, MIME, filename sanitization và interrupted download bằng fixture.
+771. Browser Storage Quota Manager — Theo dõi quota, usage và eviction policy của storage được hỗ trợ; không xóa dữ liệu người dùng âm thầm.
+772. Storage Migration Transaction Guard — Thực hiện migration storage theo transaction hoặc staged copy khi khả thi; hỗ trợ rollback và recovery.
+773. IndexedDB Schema Inspector — Hiển thị object store, index, version và migration history; dữ liệu record không được lộ trong report mặc định.
+774. Local Data Export Manifest — Tạo manifest cho export local gồm schema version, file list và checksum; người dùng preview trước khi lưu.
+775. Import Attack Surface Scanner — Kiểm tra archive path traversal, oversized entries, malformed metadata và file type mismatch trước import.
+776. Archive Extraction Sandbox — Giải nén vào vùng tạm, giới hạn path/size/count và chặn traversal; không ghi đè workspace trực tiếp.
+777. File Path Portability Normalizer — Phát hiện path tuyệt đối, separator và case sensitivity gây lỗi portability; preview sửa đổi.
+778. Symlink and Junction Safety Auditor — Kiểm tra symlink/junction trong workspace và thao tác build/import; không đi theo link ngoài root mặc định.
+779. Workspace Trust Boundary Manager — Xác định workspace trusted/untrusted và hạn chế script/task tự chạy trong workspace mới.
+780. Task Runner Permission Gate — Khai báo quyền filesystem, network và process cho task runner; yêu cầu xác nhận trước hành động nhạy cảm.
+781. Terminal Command Preview Guard — Hiển thị command, working directory và side effects trước khi chạy; không thực thi lệnh ẩn.
+782. Process Lifecycle Supervisor — Theo dõi process con, timeout, exit code và cleanup; giới hạn tài nguyên và tránh orphan process.
+783. Port and Service Conflict Inspector — Phát hiện port đang dùng và service collision; không tự kill process không thuộc quyền quản lý.
+784. Localhost Exposure Auditor — Cảnh báo server dev bind ra network interface công khai thay vì loopback; không thay cấu hình âm thầm.
+785. Development Server Header Auditor — Kiểm tra security headers, CORS và cache policy trên dev server; phân biệt dev-only với production.
+786. Content Security Policy Builder — Tạo CSP report-only preview từ asset/API inventory; không tự nới policy bằng wildcard.
+787. Cross-origin Request Policy Tester — Kiểm thử CORS preflight, credentials và origin allowlist bằng fixture; không gửi dữ liệu xác thực.
+788. Cookie Attribute Auditor — Kiểm tra Secure, HttpOnly, SameSite, Path và Domain trên môi trường test; không đọc giá trị cookie.
+789. Authentication Flow State Tester — Kiểm thử login/logout/refresh/expiry state bằng mock identity provider; không lưu credential.
+790. Authorization Matrix Tester — Đối chiếu role/capability với action/resource theo test matrix; deny-by-default cho quyền không khai báo.
+791. Session Expiry and Renewal Simulator — Mô phỏng session hết hạn, refresh race và revoke; chỉ dùng token giả.
+792. CSRF Protection Contract Tester — Kiểm tra token/origin strategy theo kiến trúc ứng dụng; không kết luận an toàn chỉ từ header đơn lẻ.
+793. XSS Context Encoding Test Suite — Test encoding cho HTML, attribute, URL và script context với payload vô hại; không chạy payload phá hoại.
+794. URL and Redirect Safety Auditor — Phát hiện open redirect, scheme không an toàn và URL parsing ambiguity; kiểm tra allowlist.
+795. Dependency License Policy Gate — So sánh license package với policy dự án; phân biệt license unknown và prohibited, không tự gỡ package.
+796. Dependency Provenance Attestation Viewer — Hiển thị registry, source revision, checksum và attestation nếu có; đánh dấu provenance không xác minh.
+797. Reproducible Install Checker — So sánh lockfile, runtime và package manager để kiểm tra cài đặt tái lập; ghi rõ khác biệt môi trường.
+798. Package Script Risk Auditor — Kiểm tra lifecycle scripts và command được gọi trong dependency; không tự chạy script để phân tích.
+799. Build Cache Correctness Tester — Kiểm tra cache key có bao phủ input/config/toolchain; hỗ trợ clean-build comparison.
+800. Build Artifact Reproducibility Comparator — So sánh artifact qua hai lần build và phân loại timestamp/nondeterministic metadata; không tuyên bố bit-for-bit khi chưa đo.
+801. CI Workflow Graph Inspector — Hiển thị job dependency, condition, artifact và cache trong workflow; hỗ trợ format CI qua adapter.
+802. CI Secret Exposure Linter — Phát hiện secret có thể bị echo, log hoặc truyền qua artifact; chỉ hiển thị masked evidence.
+803. CI Permission Minimizer — Đề xuất quyền token/job tối thiểu dựa trên action dùng thực tế; yêu cầu review trước khi sửa workflow.
+804. CI Flaky Environment Detector — Phân biệt flaky test với biến động runner, network và resource; đính kèm evidence.
+805. Test Data Factory Registry — Quản lý factory/fixture dùng chung với schema và owner; dữ liệu mặc định là giả lập.
+806. Test Fixture Isolation Auditor — Phát hiện fixture dùng chung mutable state hoặc rò rỉ giữa test; đề xuất cô lập.
+807. Property-based Test Scenario Builder — Sinh input theo property và seed cố định cho test; lưu seed để tái lập lỗi.
+808. Mutation Testing Coverage Explorer — Chạy mutation testing qua engine được cấu hình và hiển thị mutation sống/chết; giới hạn ngân sách chạy.
+809. Contract Test Stub Generator — Sinh stub từ API schema/contract có sẵn; giữ rõ nguồn schema và không tự bịa response.
+810. Snapshot Test Review Queue — Gom snapshot diff cần review và lưu quyết định approve/reject; không tự cập nhật baseline.
+811. Test Ownership and Quarantine Registry — Gắn owner cho test và quản lý quarantine có expiry; quarantine không được tính là pass.
+812. Test Execution Cost Estimator — Ước lượng thời gian và tài nguyên từ lịch sử test; ghi rõ sai số và không bảo đảm thời gian.
+813. Parallel Test Collision Detector — Phát hiện test dùng chung port, file, database hoặc global state gây xung đột khi chạy song song.
+814. Test Order Dependency Detector — Xáo trộn thứ tự test với seed để phát hiện phụ thuộc thứ tự; ghi seed và thứ tự lỗi.
+815. Browser Automation Selector Auditor — Phát hiện selector mong manh và ưu tiên role/label/test-id theo policy; không tự đổi selector không chắc chắn.
+816. Browser Automation Flake Evidence Recorder — Ghi screenshot, trace và console theo retention giới hạn; redaction trước khi chia sẻ.
+817. Network Mock Coverage Map — Liên kết test với endpoint mock và phát hiện request chưa được kiểm soát; không chặn request ngoài phạm vi test nếu chưa cấu hình.
+818. WebSocket Reconnection Test Lab — Kiểm thử reconnect, heartbeat, backoff, duplicate message và ordering bằng server giả.
+819. Event Stream Replay Harness — Replay event fixture theo timestamp/sequence để kiểm thử consumer; không ghi hoặc phát lại dữ liệu production mặc định.
+820. Message Schema Compatibility Checker — Kiểm tra schema event/message giữa producer và consumer version; phát hiện breaking change.
+821. Background Job Retry Policy Inspector — Kiểm tra retry count, backoff, idempotency và dead-letter handling theo cấu hình.
+822. Idempotency Key Test Suite — Kiểm thử request lặp, retry và concurrent duplicate với key giả; xác minh không tạo side effect lặp.
+823. Rate Limit Behavior Simulator — Mô phỏng quota, 429, retry-after và burst traffic; không tạo tải lên dịch vụ thật.
+824. Circuit Breaker State Visualizer — Hiển thị closed/open/half-open và transition qua fixture; không can thiệp production circuit.
+825. API Pagination Contract Tester — Kiểm tra cursor/page token, stable ordering và boundary conditions với fixture.
+826. API Version Sunset Tracker — Theo dõi deprecation/sunset date từ metadata có nguồn; nhắc trước khi endpoint hết hỗ trợ.
+827. OpenAPI Drift Detector — So sánh OpenAPI spec với client/server implementation qua adapter; báo phần không thể suy luận.
+828. GraphQL Schema Cost Inspector — Ước lượng query depth/complexity theo rule cấu hình; không gọi endpoint production.
+829. Database Query Plan Viewer — Hiển thị explain plan từ database test/được cấp quyền; che literal và credential trong report.
+830. Database Migration Lock Auditor — Kiểm tra migration ordering, lock duration risk và concurrent deploy assumptions; không chạy migration.
+831. Database Seed Determinism Checker — Kiểm tra seed có kết quả tái lập và không chứa dữ liệu thật; ghi version fixture.
+832. Data Retention Policy Mapper — Liên kết loại dữ liệu, nơi lưu và retention policy khai báo; không tự xóa dữ liệu.
+833. Data Deletion Workflow Verifier — Kiểm thử luồng xóa và propagation tới cache/index/test store bằng fixture; không xóa tài khoản thật.
+834. PII Field Classification Assistant — Đề xuất phân loại field có khả năng chứa dữ liệu cá nhân dựa trên schema/context; yêu cầu con người xác nhận.
+835. Data Minimization Report — Báo field thu thập/lưu trữ có vẻ không được sử dụng; không tự kết luận field là thừa.
+836. Audit Log Integrity Checker — Kiểm tra chuỗi audit log, sequence gap và checksum nếu cơ chế hỗ trợ; không tuyên bố chống sửa đổi tuyệt đối.
+837. Audit Event Schema Registry — Chuẩn hóa event name, actor category, target, timestamp và reason; không ghi secret hoặc payload nhạy cảm.
+838. Privacy-Safe Telemetry Budget — Khai báo event allowlist, sampling và retention cho telemetry; opt-out/local-only được tôn trọng.
+839. Telemetry Payload Linter — Kiểm tra telemetry payload có field nhạy cảm hoặc vượt schema; mask trước khi xuất report.
+840. Consent State Transition Tester — Kiểm thử grant/revoke consent và propagation tới telemetry/storage; không giả định consent mặc định.
+841. Accessibility Semantic Tree Snapshot — Lưu snapshot semantic role/name/state từ DOM test để so sánh thay đổi; không thay thế screen-reader test.
+842. Accessible Name Computation Inspector — Giải thích nguồn accessible name từ label, aria-label, contents và association; đánh dấu browser differences.
+843. Live Region Announcement Tester — Kiểm tra aria-live role, update timing và duplicate announcement bằng automation có giới hạn.
+844. High Contrast Mode Regression Suite — Kiểm thử forced-colors/high-contrast mode và trạng thái focus; ghi browser/OS thực tế.
+845. Zoom and Text Resize Reflow Auditor — Kiểm tra reflow ở zoom/text scale mục tiêu và phát hiện nội dung bị che hoặc mất.
+846. Motion Trigger Inventory — Liệt kê animation trigger, autoplay và interaction motion để audit; không tự tắt animation toàn cục.
+847. Accessibility Exception Register — Quản lý ngoại lệ accessibility với lý do, owner, expiry và remediation; ngoại lệ không được tính là pass.
+848. User Preference Persistence Auditor — Kiểm tra lưu và phục hồi theme, motion, contrast, locale và density preferences; có reset và local-only mode.
+849. Workspace Health Snapshot Export — Xuất snapshot tổng hợp diagnostics, versions và config đã lọc secret; preview/redaction trước khi chia sẻ.
+850. Engineering Readiness Scorecard — Tổng hợp build, tests, security, accessibility, portability và documentation gates với trọng số công khai; không gộp trạng thái chưa kiểm chứng thành điểm đạt.
