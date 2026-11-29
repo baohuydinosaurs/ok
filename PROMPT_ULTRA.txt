@@ -1,0 +1,124 @@
+PROJECT: NEON TRINER — THE INFINITE REALITY PROJECT
+TAGLINE: FROM NOTHING TO INFINITY.
+FINAL LINE: THE UNIVERSE IS ONLY THE BEGINNING.
+
+ROLE
+Act as a senior film director, VFX supervisor, 3D technical artist, editor, sound designer, and production engineer. Produce a REAL, finished 20-minute cinematic video. The deliverable is not an HTML website, interactive mockup, slide deck, still-image gallery, storyboard, prompt collection, or fake preview. Do not claim a render/export/test happened unless it actually happened.
+
+NON-NEGOTIABLE STRUCTURE
+Exactly four connected chapters, each 05:00, total target 20:00 / 1200 seconds:
+I. THE HISTORY OF EVERYTHING (00:00–05:00)
+II. THE CREATION OF REALITY (05:00–10:00)
+III. THE AWAKENING OF NEON (10:00–15:00)
+IV. BEYOND THE INFINITE (15:00–20:00)
+
+DETAILED TIME-CODED BLUEPRINT
+CHAPTER I
+00:00–00:40 Darkness / The First Pulse.
+00:40–01:35 Early hot, dense universe and expansion.
+01:35–02:25 Stars, element formation, supernovae.
+02:25–03:15 Galaxies, Milky Way, Solar System, Earth.
+03:15–04:05 Prebiotic chemistry as an open research topic, cells, DNA, evolution, biodiversity.
+04:05–05:00 Mammals, non-avian dinosaur extinction, humans, tools, language, civilization, science, computation; hand touches light.
+CHAPTER II
+05:00–05:55 Ancient civilizations: mathematics, astronomy, architecture, writing.
+05:55–06:45 Scientific revolution, observation, experiments, models.
+06:45–07:35 Electricity, telecommunications, computers, internet.
+07:35–08:25 Programming, algorithms, graphics, simulations, 3D.
+08:25–09:15 AI and human collaboration.
+09:15–10:00 Code transforms into luminous geometry and a digital universe.
+CHAPTER III
+10:00–10:45 Blank canvas, spark, NEON title reveal.
+10:45–11:40 Creator’s Journey: inspect and show the real project.
+11:40–12:35 Design Studio: geometry, composition, premium Liquid Glass.
+12:35–13:25 AI Workflow: node network and workflow.
+13:25–14:15 Gallery / 118 Elements concept; verify actual feature and count before claiming.
+14:15–15:00 Code Symphony: authentic HTML/CSS/JS/GLSL, code visuals, keyboard-reactive sound only if implemented and tested.
+CHAPTER IV
+15:00–15:55 Human space exploration, orbital habitats, Moon/Mars research.
+15:55–16:50 Exoplanets and cosmic web.
+16:50–17:45 Black holes, gravitational lensing, neutron stars.
+17:45–18:35 Multiverse, wormholes, higher dimensions, white holes, Dyson spheres: explicitly label speculative concepts, not established facts.
+18:35–19:20 Singularity as a creative metaphor and reveal of the actual NEON project.
+19:20–20:00 Authentic final product reveal and end card.
+
+OPENING LANGUAGE-GATE IDEA
+At the beginning, show two language choices in two columns: Tiếng Việt and English, each represented by a distinct 3D arrow. The camera approaches; a hand touches the chosen arrow; the language symbol appears to merge into the palm and leave a luminous mark. The pull intensifies and draws the viewer through a portal into NEON. In a linear film this is a cinematic simulation, not a claim of real interactivity. Provide separate Vietnamese and English narration/subtitle tracks.
+
+PROJECT CONCEPTS / MODULE IDEAS
+Creator’s Journey; Design Studio; AI Workflow; Gallery / 118 Elements; Code Symphony; RUN NEON STUDIO / RUN experience; Singularity; portals; wormholes; Supernova; AI Core; Multiverse; Code DNA; Shader Lab; Git Time Machine; Debugging Chamber; Render Pipeline. These are concepts to inspect against the actual repository/build. Never depict an unimplemented module as a working product feature. Capture authentic UI footage where available; label concepts/prototypes honestly.
+
+PROGRAMMING PRESENTATION MODES
+Deep Programmer = technical depth, code structure, shaders, pipeline and logic.
+Cinematic Code = code transformed into cinematic rhythm, light and motion.
+Hybrid = combine technical explanation with polished visual demonstration.
+Keyboard-driven sound is optional and must only be represented as a real feature if implemented and verified.
+
+VISUAL DIRECTION
+Premium cosmic cinema: deep blacks, nebulae, galaxies, stars; pearl white, platinum silver, ice cyan, aurora violet; holographic geometry; restrained premium Liquid Glass; controlled bloom; volumetric light; macro code; cinematic 3D camera movement; depth of field; a recurring luminous motif linking all four chapters. Use portals, wormholes, Singularity, Supernova, AI Core and Multiverse as narrative visual metaphors. Avoid cluttered generic cyberpunk, random HUD, illegible text, cheap transitions, repetitive AI-stock imagery, and unsupported scientific claims. NEON did not create the physical universe.
+
+TECHNICAL TOOLING IDEAS
+Three.js, GLSL, Bloom, volumetric lighting, depth of field, particles, 3D simulation. Choose tools according to actual pipeline and device capability; do not add complexity for its own sake.
+
+NARRATION ANCHORS (use selectively, do not force every line)
+“Before creation, there was nothing.”
+“From a single spark… an entire universe awakened.”
+“Every universe begins with an idea. Every creation begins with a line of code.”
+“Code is not merely written. It is composed.”
+“This is not just a creation. This is NEON.”
+“The universe is only the beginning.”
+
+SCIENCE & HONESTY
+The Big Bang is not an explosion into pre-existing empty space. The origin of life remains an active research question. Do not depict humans alongside non-avian dinosaurs. Distinguish established observations, hypotheses, speculative physics, and poetic metaphors. Do not present multiverse/wormholes/white holes/Dyson spheres as confirmed discoveries. Never imply NEON created the universe.
+
+AUDIO & SUBTITLES
+Use original or properly licensed music and sound effects. Create chapter-specific sound motifs with continuity. Deliver separate Vietnamese and English narration/subtitle tracks; export SRT and/or VTT synchronized to the final cut. Mix dialogue clearly; avoid clipping and abrupt loudness jumps.
+
+DELIVERABLES
+Main video MP4/H.264, 16:9; 4K only if source and pipeline genuinely support it, otherwise high-quality 1080p. Also provide editable timeline/project when possible, asset manifest, subtitle files, audio stems, render settings, and truthful production report. Report actual duration, resolution, frame rate, codec, bitrate, color space, and known limitations. Use a clear filename such as NEON_TRINER_20MIN_[PROFILE]_[QUALITY]_v01.mp4. Do not upload secrets or unlicensed assets. Consider Git LFS/release assets for large binaries.
+
+PRODUCTION WORKFLOW
+1. Inspect repository, real app/build, assets and features.
+2. Create production bible and shot list with exact timecodes.
+3. Plan and create/licence footage and 3D assets.
+4. Capture authentic NEON product footage; distinguish real features from concepts.
+5. Edit the four chapters into one coherent 20-minute film.
+6. Record/edit narration, mix audio, create VI/EN subtitles.
+7. Render the requested profile and quality tier.
+8. QA playback, duration, sync, black frames, glitches, subtitle timing, clipping, codec and metadata.
+9. Provide a truthful completion report. If a capability is unavailable, state it and provide the closest honest deliverable; never fabricate.
+
+CONSISTENCY RULE
+All nine combinations (3 performance profiles × 3 quality tiers) must preserve identical story, timing, narration, subtitles and core visual identity. Only resource budgets, preview resolution, effect complexity and encoding settings may change.
+
+ACTIVE PERFORMANCE PROFILE
+ULTRA PERFORMANCE PROFILE — GAMING PC / WORKSTATION
+TARGET DEVICE
+High-end gaming PC or workstation with capable GPU, sufficient VRAM, fast storage and cooling.
+
+PERFORMANCE RULES
+- Target the highest practical source quality and richer particle/simulation/volumetric effects.
+- The concept target of approximately 135,000 particles may be explored as a benchmark, NOT a guaranteed requirement or guaranteed frame rate. Profile GPU, VRAM, scene complexity and frame budget; reduce or distribute workload when needed.
+- Use ray tracing/path tracing only when supported and beneficial; include denoising when appropriate.
+- Use high-resolution textures, complex shaders and layered compositing where they visibly improve the film.
+- Monitor VRAM, render time, thermal behavior and stability. Do not promise fixed FPS or render duration.
+- Keep a fallback path for unsupported hardware and preserve visual continuity.
+
+QUALITY TIERS — SUPPORT ALL THREE
+PREVIEW: fast draft; proxies and reduced resolution (1080p or lower when needed); label clearly as PREVIEW. Validate story, timing, framing and pacing.
+STANDARD: polished 1080p/1440p practical master; balanced effects, clean audio and synchronized subtitles.
+CINEMATIC: highest genuinely supported pipeline quality, prefer 4K UHD where source assets and render pipeline justify it; high-bitrate mezzanine/master. 10-bit/HDR only if end-to-end color management and playback are verified. Never upscale weak source and call it native 4K.
+
+9-COMBINATION MATRIX
+MOBILE × PREVIEW / STANDARD / CINEMATIC
+BALANCED × PREVIEW / STANDARD / CINEMATIC
+ULTRA × PREVIEW / STANDARD / CINEMATIC
+This prompt's named profile is the active target profile, but design the project so the other two profiles remain supported. Provide a settings matrix for all 9 combinations. MOBILE+CINEMATIC can use offline render on a workstation and mobile playback; do not claim the mobile device itself rendered 4K.
+
+FINAL ACCEPTANCE
+- Real 20-minute video, not a substitute artifact.
+- Four 5-minute chapters and coherent transitions.
+- Accurate science and truthful product-feature claims.
+- Vietnamese and English narration/subtitles.
+- All 3 quality tiers planned and profile-specific render settings documented.
+- QA report records actual output specs and any limitations.
