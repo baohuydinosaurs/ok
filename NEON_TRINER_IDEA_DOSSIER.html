@@ -62,7 +62,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
   <div class="toolbar">
     <label>Tìm đề xuất<input id="proposal-search" type="search" placeholder="Nhập ID, tên hoặc nội dung…"></label>
     <label>Phiên lớn<select id="large-filter"><option value="all">Tất cả phiên lớn</option><option value="1">Phiên lớn 01</option><option value="2">Phiên lớn 02</option></select></label>
-    <label>Phiên nhỏ<select id="small-filter"><option value="all">Tất cả phiên nhỏ</option><option value="1">Phiên nhỏ 01</option><option value="2">Phiên nhỏ 02</option><option value="3">Phiên nhỏ 03</option><option value="4">Phiên nhỏ 04</option><option value="5">Phiên nhỏ 05</option><option value="6">Phiên nhỏ 06</option><option value="7">Phiên nhỏ 07</option><option value="8">Phiên nhỏ 08</option><option value="9">Phiên nhỏ 09</option><option value="10">Phiên nhỏ 10</option><option value="11">Phiên nhỏ 01 · Lớn 02</option></select></label>
+    <label>Phiên nhỏ<select id="small-filter"><option value="all">Tất cả phiên nhỏ</option><option value="1-1">Phiên nhỏ 01 · Lớn 01</option><option value="1-2">Phiên nhỏ 02 · Lớn 01</option><option value="1-3">Phiên nhỏ 03 · Lớn 01</option><option value="1-4">Phiên nhỏ 04 · Lớn 01</option><option value="1-5">Phiên nhỏ 05 · Lớn 01</option><option value="1-6">Phiên nhỏ 06 · Lớn 01</option><option value="1-7">Phiên nhỏ 07 · Lớn 01</option><option value="1-8">Phiên nhỏ 08 · Lớn 01</option><option value="1-9">Phiên nhỏ 09 · Lớn 01</option><option value="1-10">Phiên nhỏ 10 · Lớn 01</option><option value="2-1">Phiên nhỏ 01 · Lớn 02</option></select></label>
     <label>Chế độ xem<select id="view-mode"><option value="mindmap">Sơ đồ tư duy</option><option value="table">Bảng thành phần</option><option value="list">Danh sách</option></select></label>
   </div>
   <div class="theme-controls">
@@ -721,7 +721,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
     {id:"approved-session-04",large:1,small:4,start:151,label:"Creative Workspace & Production"},
     {id:"approved-session-05",large:1,small:5,start:201,label:"Project Management & Collaboration"},
     {id:"approved-large-session-01-continuation",large:1,small:6,start:251,label:"Developer Experience & Runtime"},
-    {id:"approved-large-session-02-batch-01",large:2,small:11,start:501,label:"Observability, Quality & Release"}
+    {id:"approved-large-session-02-batch-01",large:2,small:1,start:501,label:"Observability, Quality & Release"}
   ];
   const records=[];
   sections.forEach(meta=>{
@@ -742,20 +742,20 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
   });
   records.sort((a,b)=>a.id-b.id);
   const unique=new Map(records.map(r=>[r.id,r]));
-  const data=[...unique.values()];
+  const data=[...unique.values()];\n  const duplicateIds=records.map(r=>r.id).filter((id,i,arr)=>arr.indexOf(id)!==i);\n  const missingIds=Array.from({length:550},(_,i)=>i+1).filter(id=>!unique.has(id));
   const status=byId("proposal-status"), count=byId("proposal-count"), results=byId("proposal-results");
   const search=byId("proposal-search"), large=byId("large-filter"), small=byId("small-filter"), view=byId("view-mode");
   function filtered(){
     const q=(search.value||"").toLocaleLowerCase("vi").trim();
-    return data.filter(r=>(large.value==="all"||String(r.large)===large.value)&&(small.value==="all"||String(r.small)===small.value)&&(!q||String(r.id).includes(q)||r.title.toLocaleLowerCase("vi").includes(q)||r.description.toLocaleLowerCase("vi").includes(q)));
+    return data.filter(r=>(large.value==="all"||String(r.large)===large.value)&&(small.value==="all"||(r.large+"-"+r.small)===small.value)&&(!q||String(r.id).includes(q)||r.title.toLocaleLowerCase("vi").includes(q)||r.description.toLocaleLowerCase("vi").includes(q)));
   }
   function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function render(){
     const rows=filtered();count.textContent=rows.length+" / "+data.length+" đề xuất trong chỉ mục";
-    status.textContent=data.length===550?"Đủ 550 ID · không tự tạo mẫu tương lai":"Chỉ mục hiện có "+data.length+" ID; kiểm tra khoảng trống trước khi kết luận đầy đủ.";
+    status.textContent=data.length===550&&duplicateIds.length===0&&missingIds.length===0?"Đủ 550 ID · không trùng · không tự tạo mẫu tương lai":"Cần rà soát: "+data.length+" ID duy nhất, "+duplicateIds.length+" ID trùng, "+missingIds.length+" ID thiếu.";
     const mode=view.value;
     if(mode==="table"){
-      results.innerHTML='<div class="proposal-table-wrap"><table class="proposal-table"><thead><tr><th>ID</th><th>Phiên lớn</th><th>Phiên nhỏ</th><th>Nhóm</th><th>Đề xuất / mô tả</th></tr></thead><tbody>'+rows.map(r=>'<tr id="row-'+r.id+'"><td>#'+r.id+'</td><td>'+r.large+'</td><td>'+String(r.small).padStart(2,"0")+'</td><td>'+escapeHtml(r.group)+'</td><td><strong>'+escapeHtml(r.title)+'</strong><br>'+escapeHtml(r.description)+'</td></tr>').join("")+'</tbody></table></div>';
+      results.innerHTML='<div class="proposal-table-wrap"><table class="proposal-table"><thead><tr><th>ID</th><th>Phiên lớn</th><th>Phiên nhỏ</th><th>Nhóm</th><th>Đề xuất / mô tả</th><th>Trạng thái</th></tr></thead><tbody>'+rows.map(r=>'<tr id="row-'+r.id+'"><td>#'+r.id+'</td><td>'+r.large+'</td><td>'+String(r.small).padStart(2,"0")+'</td><td>'+escapeHtml(r.group)+'</td><td><strong>'+escapeHtml(r.title)+'</strong><br>'+escapeHtml(r.description)+'</td><td>APPROVED · DOCUMENTED<br>IMPLEMENTED: NOT IMPLEMENTED<br>VERIFIED: NOT VERIFIED</td></tr>').join("")+'</tbody></table></div>';
     }else if(mode==="list"){
       results.innerHTML='<div class="proposal-list">'+rows.map(r=>'<article class="proposal-card" data-id="'+r.id+'"><strong>#'+r.id+' · '+escapeHtml(r.title)+'</strong><p>'+escapeHtml(r.description)+'</p><small>Lớn '+String(r.large).padStart(2,"0")+' · Nhỏ '+String(r.small).padStart(2,"0")+'</small></article>').join("")+'</div>';
     }else{
@@ -783,7 +783,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
     if(save){try{localStorage.setItem("neon-triner-dossier-theme",JSON.stringify(t));byId("theme-status").textContent="Đã lưu màu cục bộ trên trình duyệt.";}catch(e){byId("theme-status").textContent="Trình duyệt không cho lưu cục bộ; màu vẫn áp dụng trong phiên này.";}}
   }
   function currentTheme(){return{bg:byId("theme-bg").value,a:byId("theme-a").value,b:byId("theme-b").value,panel:byId("theme-panel").value,brightness:Number(byId("theme-brightness").value)};}
-  ["theme-bg","theme-a","theme-b","theme-panel","theme-brightness"].forEach(id=>byId(id).addEventListener("input",()=>applyTheme(currentTheme(),true)));
+  ["theme-bg","theme-a","theme-b","theme-panel","theme-brightness"].forEach(id=>byId(id).addEventListener("input",()=>{byId("palette-preset").value="custom";applyTheme(currentTheme(),true);}));
   byId("palette-preset").addEventListener("change",e=>{if(presets[e.target.value])applyTheme({...presets[e.target.value],brightness:Number(byId("theme-brightness").value)},true);});
   byId("theme-reset").addEventListener("click",()=>{byId("palette-preset").value="custom";applyTheme(defaults,true);});
   try{const saved=JSON.parse(localStorage.getItem("neon-triner-dossier-theme")||"null");applyTheme(saved&&saved.bg? saved:defaults,false);}catch(e){applyTheme(defaults,false);}
@@ -794,7 +794,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
     try{if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock("landscape");out.textContent="Đã yêu cầu khóa ngang. Nếu thiết bị từ chối, hãy xoay máy thủ công.";}else{out.textContent="Thiết bị/trình duyệt không hỗ trợ khóa ngang; giao diện vẫn tự thích ứng."}}catch(e){out.textContent="Không thể khóa hướng trên trình duyệt này. Hãy xoay thiết bị ngang; nội dung vẫn dùng được."}
   });
   render();
-  if(data.length!==550){status.textContent="CẢNH BÁO: chỉ mục có "+data.length+" ID. Cần đối chiếu khoảng trống trước khi công bố đầy đủ.";}
+  if(data.length!==550||duplicateIds.length||missingIds.length){status.textContent="CẢNH BÁO: "+data.length+" ID duy nhất; "+duplicateIds.length+" trùng; "+missingIds.length+" thiếu. Không công bố đủ cho đến khi sửa.";}
 })();
 </script>
 
