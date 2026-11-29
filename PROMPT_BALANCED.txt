@@ -1390,3 +1390,5 @@ Integration constraints for #601–650:
 - Prefer SQLite/local/open formats and compatible free dependencies. No mandatory hosted database, API SaaS, paid AI or telemetry.
 - MOBILE/BALANCED/ULTRA share features and acceptance criteria; only concurrency, chunk size, cache and resource limits differ.
 - Record SELF-APPROVED + DOCUMENTED; do not upgrade IMPLEMENTED/VERIFIED without real code and evidence.
+
+650. API Documentation Example Runner — Chạy kiểm tra ví dụ request/response trong tài liệu API trên fixture hoặc mock local để phát hiện ví dụ sai contract. Acceptance: ví dụ được validate với OpenAPI/GraphQL schema khi có; external request bị tắt mặc định; kết quả có run ID và không lưu secret.
