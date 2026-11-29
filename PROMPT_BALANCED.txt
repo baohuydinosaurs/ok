@@ -769,9 +769,9 @@ ACCEPTANCE / VERIFICATION GATES FOR SESSION 04
 
 
 
-250 APPROVED PROPOSALS — SESSION 05 (DEVELOPER EXPERIENCE, RUNTIME, UI FRAMEWORK AND TOOLING)
+250 APPROVED PROPOSALS — LARGE SESSION 01 CONTINUATION (SMALL SESSIONS 06–10; ITEMS 251–500)
 Status: APPROVED + DOCUMENTED; NOT IMPLEMENTED or VERIFIED until built and tested.
-Decision: The project owner approved all 250 proposals, IDs 251–500, as the complete Session 05 inventory. Include the same feature inventory and project semantics in MOBILE, BALANCED and ULTRA; only implementation strategy, capability adapters, resource budgets and fallbacks may differ.
+Decision: The project owner approved all 250 proposals, IDs 251–500, covering the remaining five small sessions 06–10 of Large Session 01. Include the same feature inventory and project semantics in MOBILE, BALANCED and ULTRA; only implementation strategy, capability adapters, resource budgets and fallbacks may differ.
 
 A. DEVELOPER EXPERIENCE & CODE INTELLIGENCE
 251. Advanced Code Editor — Trình soạn thảo mã nguồn nâng cao.
