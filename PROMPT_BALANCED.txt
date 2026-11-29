@@ -849,6 +849,59 @@ Status: APPROVED + DOCUMENTED; NOT IMPLEMENTED or VERIFIED until built and teste
 Decision: The project owner approved all 250 proposals, IDs 251–500, covering the remaining five small sessions 06–10 of Large Session 01. Include the same feature inventory and project semantics in MOBILE, BALANCED and ULTRA; only implementation strategy, capability adapters, resource budgets and fallbacks may differ.
 
 A. DEVELOPER EXPERIENCE & CODE INTELLIGENCE
+## NEON TRINER Proposal Inventory #201–250 (Restored from the approved session)
+Status: APPROVED + DOCUMENTED. These are restored from the previously approved proposal inventory; documentation is not implementation or verification evidence.
+201. Project Dashboard — Tổng hợp trạng thái dự án, tiến độ, hoạt động gần đây và các lối tắt tới công việc quan trọng.
+202. Task Management System — Tạo, phân công, ưu tiên và theo dõi task với trạng thái, hạn hoàn thành và liên kết tới module liên quan.
+203. Milestone Tracker — Quản lý milestone, tiêu chí hoàn thành, phụ thuộc và tiến độ so với kế hoạch.
+204. Kanban Board — Hiển thị công việc theo cột trạng thái, hỗ trợ kéo thả có kiểm soát và lọc theo dự án/người phụ trách.
+205. Project Notes — Lưu ghi chú theo dự án, hỗ trợ liên kết task, file và phiên bản; có autosave và khôi phục.
+206. Git Integration — Kết nối Git qua adapter, hiển thị trạng thái repository và chỉ thực hiện thao tác khi người dùng cấp quyền.
+207. Repository Browser — Duyệt cây thư mục, file và metadata repository; tôn trọng ignore rules và quyền truy cập.
+208. Branch Management — Tạo, đổi, theo dõi và xóa branch có kiểm tra trạng thái working tree và xác nhận thao tác phá hủy.
+209. Code and Asset Diff Viewer — So sánh mã nguồn và asset theo định dạng phù hợp, có chế độ văn bản, metadata và preview khi hỗ trợ.
+210. Merge Conflict Resolver — Hiển thị vùng xung đột, lựa chọn hunk và kiểm tra kết quả trước khi ghi merge.
+211. Project Snapshot System — Chụp trạng thái project gồm source, cấu hình và manifest asset; loại trừ secret và dữ liệu không được phép.
+212. Autosave Manager — Tự lưu theo lịch và sự kiện, có debounce, trạng thái lưu rõ ràng và giới hạn dung lượng.
+213. Crash Recovery System — Khôi phục phiên làm việc sau crash từ checkpoint an toàn, có preview và không ghi đè dữ liệu mới hơn.
+214. Cloud Project Sync — Đồng bộ qua provider tùy chọn, có mã hóa, consent, xử lý conflict và không bắt buộc dịch vụ trả phí.
+215. Local Backup Manager — Quản lý backup cục bộ, lịch lưu, retention và xác minh tính toàn vẹn.
+216. Backup Restore Center — Xem nội dung backup, chọn phạm vi khôi phục và tạo điểm quay lui trước khi restore.
+217. Workspace Management — Tạo và chuyển workspace, quản lý layout, project context và trạng thái phiên làm việc.
+218. Team Member Management — Quản lý thành viên, lời mời và trạng thái tham gia khi có backend cộng tác thực sự.
+219. Role-Based Access Control — Áp dụng quyền theo role và resource ở lớp thực thi; UI chỉ phản ánh quyền, không thay thế authorization.
+220. Real-Time Collaboration — Hỗ trợ chỉnh sửa đồng thời qua transport/backend được cấu hình, có presence và xử lý mất kết nối.
+221. Live Presence Indicators — Hiển thị thành viên đang hoạt động, vị trí hoặc trạng thái chia sẻ khi dữ liệu presence thực sự có sẵn.
+222. Shared Editing Sessions — Tạo phiên chỉnh sửa chung, quản lý participant, quyền và phục hồi phiên.
+223. Comment and Discussion Threads — Gắn comment vào project, task hoặc vùng nội dung với reply, resolve và lịch sử.
+224. Review and Approval Workflow — Thiết lập bước review, người duyệt, trạng thái và audit trail trước khi chấp nhận thay đổi.
+225. Project Activity Feed — Tổng hợp sự kiện dự án theo thời gian, lọc theo actor và loại hoạt động.
+226. Notification Center — Nhóm, ưu tiên và đánh dấu thông báo; cung cấp cấu hình tắt/giảm thông báo.
+227. Shareable Project Links — Tạo liên kết chia sẻ có scope và quyền rõ ràng; chỉ hoạt động khi có dịch vụ chia sẻ thực tế.
+228. Expiring Share Permissions — Đặt thời hạn cho quyền chia sẻ, tự hết hiệu lực và hiển thị thời điểm thu hồi.
+229. Project Publishing — Đóng gói và xuất bản project theo target được hỗ trợ, có preview, validation và xác nhận.
+230. Static Website Export — Xuất website tĩnh gồm asset đã tối ưu, đường dẫn tương đối và báo cáo file đầu ra.
+231. PWA Packaging — Tạo manifest, service worker và asset PWA; kiểm tra offline behavior và giới hạn trình duyệt.
+232. Deployment Profile Manager — Lưu cấu hình target triển khai tách biệt khỏi secrets; hỗ trợ profile Development, Preview và Production.
+233. Local Preview Server — Chạy preview server cục bộ, quản lý port, quyền truy cập, log và dừng server an toàn.
+234. Build Pipeline Manager — Quản lý các bước build, dependency, log, tiến trình, hủy tác vụ và phục hồi khi lỗi.
+235. Deployment Automation — Tự động hóa deploy theo pipeline có kiểm tra điều kiện, xác nhận và nhật ký thao tác.
+236. Environment Configuration Manager — Tách cấu hình theo môi trường, phát hiện key thiếu/sai và không ghi lộ dữ liệu nhạy cảm.
+237. Secrets and Credentials Vault — Lưu secret qua cơ chế bảo vệ của nền tảng hoặc vault được cấu hình; không hardcode vào client/repository.
+238. Environment Variable Editor — Chỉnh sửa biến môi trường có kiểu, validation, masking và phân biệt biến bí mật.
+239. Release Management — Quản lý release candidate, trạng thái, artifact, lịch phát hành và rollback plan.
+240. Changelog Generator — Tạo changelog từ commit/issue đã xác thực, cho phép review và không tự bịa thay đổi.
+241. Semantic Versioning Manager — Đề xuất tăng major/minor/patch dựa trên loại thay đổi và quy tắc versioning của dự án.
+242. Release Notes Editor — Soạn release notes có phân nhóm, liên kết issue và kiểm tra nội dung trước khi phát hành.
+243. Compatibility Checker — Kiểm tra tương thích runtime, browser, plugin, schema và dependency theo ma trận hỗ trợ.
+244. Dependency Update Manager — Theo dõi cập nhật dependency, hiển thị changelog/rủi ro và yêu cầu kiểm thử trước khi áp dụng.
+245. License Compliance Checker — Quét license dependency và asset, cảnh báo nghĩa vụ hoặc xung đột; không tự đưa ra kết luận pháp lý.
+246. Project Health Monitor — Tổng hợp trạng thái build, test, dependency, bảo mật và dung lượng từ nguồn đo được.
+247. Build Error Dashboard — Nhóm lỗi build theo nguyên nhân, file và lần xuất hiện; liên kết tới log và hướng dẫn tái hiện.
+248. Performance Regression Tracker — So sánh benchmark theo baseline, môi trường và độ biến thiên để phát hiện suy giảm.
+249. Deployment Rollback — Khôi phục bản deploy trước khi có artifact và nền tảng hỗ trợ; kiểm tra health sau rollback.
+250. Project Lifecycle Manager — Quản lý vòng đời tạo, active, archive, restore và retire project với chính sách dữ liệu rõ ràng.
+
 251. Advanced Code Editor — Trình soạn thảo mã nguồn nâng cao.
 252. Syntax Highlighting Engine — Tô màu cú pháp đa ngôn ngữ.
 253. Code Folding — Thu gọn khối mã.
@@ -1270,6 +1323,59 @@ GLOBAL APPROVED-INVENTORY, COLOR AND STATUS GOVERNANCE (APPLIES TO ALL SESSIONS)
 
 ## LARGE SESSION 02 · SMALL SESSION 02 · PROPOSALS #551–600 (SELF-APPROVED)
 Status: SELF-APPROVED + DOCUMENTED. This batch is curated against the canonical inventory #001–550, with overlap screened and shared-service reuse required. Approval is a design decision only; it is not implementation or verification evidence.
+## NEON TRINER Proposal Inventory #501–550 (Restored from the approved session)
+Status: APPROVED + DOCUMENTED. These are restored from the previously approved proposal inventory; overlapping capabilities must reuse shared services rather than create parallel subsystems. Documentation is not implementation or verification evidence.
+501. Requirements Traceability Matrix — Liên kết requirement với proposal, module, test, artifact và trạng thái APPROVED/DOCUMENTED/IMPLEMENTED/VERIFIED.
+502. Change Impact Analyzer — Phân tích module, API, dữ liệu, profile và test bị ảnh hưởng trước khi thay đổi.
+503. Architecture Decision Records — Lưu quyết định kiến trúc, bối cảnh, phương án, hệ quả và trạng thái superseded.
+504. Compatibility Matrix — Theo dõi tương thích giữa browser, OS, GPU/API, runtime, plugin và project schema.
+505. Capability Registry — Đăng ký capability có nguồn, version, điều kiện, permission và fallback; dùng làm nguồn chuẩn chung.
+506. Unified Error Taxonomy — Chuẩn hóa nhóm lỗi, severity, nguồn phát sinh và hành động khôi phục.
+507. Diagnostic Correlation IDs — Gắn correlation ID xuyên module, worker và job để liên kết log mà không lộ dữ liệu.
+508. Crash Snapshot Manager — Lưu snapshot crash an toàn, có giới hạn dung lượng, redaction và consent trước export.
+509. Local Session Replay — Ghi và phát lại sự kiện phiên cục bộ để tái hiện lỗi; loại trừ secret và dữ liệu nhạy cảm.
+510. Privacy-safe Bug Report — Tạo báo cáo lỗi đã lọc PII/secret, cho người dùng xem trước và xác nhận trước khi chia sẻ.
+511. System Health Dashboard — Theo dõi CPU, RAM, GPU, storage và worker; chỉ hiển thị chỉ số browser/nền tảng thực sự cung cấp.
+512. Module Performance Budgets — Đặt ngân sách tài nguyên theo module và profile dựa trên baseline đo được.
+513. Regression Budget Guard — Cảnh báo suy giảm so baseline, xét sai số, môi trường và độ ổn định của phép đo.
+514. Startup Timeline Profiler — Đo từng giai đoạn khởi động, phát hiện module/asset gây chậm bằng API đo thời gian khả dụng.
+515. Memory Leak Sentinel — Theo dõi xu hướng tăng bộ nhớ/tài nguyên qua phiên; phân biệt số đo trực tiếp và ước lượng.
+516. GPU Resource Inspector — Kiểm tra geometry, texture, shader và render target với fallback khi API không cung cấp số liệu.
+517. Asset Integrity Verifier — Xác minh hash và metadata asset theo manifest dùng chung.
+518. Software Bill of Materials — Xuất danh mục dependency, phiên bản, license và nguồn gốc cho từng build.
+519. Dependency Change Auditor — Audit thay đổi dependency, breaking changes, lỗ hổng và rủi ro license trước khi cập nhật.
+520. Plugin Sandbox Conformance — Kiểm tra plugin tuân thủ sandbox, capability và giới hạn truy cập đã khai báo.
+521. Extension API Compatibility — Kiểm thử extension API theo version host và phát hiện breaking changes.
+522. Plugin Permission Diff — So sánh quyền plugin giữa các phiên bản và yêu cầu review khi quyền tăng.
+523. Plugin Developer Toolkit — Cung cấp scaffold, type/contracts, tài liệu, sample và công cụ debug cho plugin.
+524. Extension Test Harness — Chạy test lifecycle, permission, compatibility và resource limits của extension trong sandbox.
+525. Import Migration Preview — Preview thay đổi schema, asset và cấu hình trước khi import/migrate project.
+526. Project Portability Auditor — Phát hiện đường dẫn tuyệt đối, dependency cục bộ và asset thiếu làm giảm khả năng chuyển máy.
+527. Semantic Project Diff — So sánh cấu trúc project theo ngữ nghĩa thay vì chỉ diff văn bản.
+528. Git Workspace Switcher — Chuyển branch/worktree an toàn, kiểm tra thay đổi chưa commit và trạng thái đồng bộ.
+529. Snapshot Comparison Viewer — So sánh snapshot theo file, cấu hình, asset và metadata, hỗ trợ restore có chọn lọc.
+530. Visual Merge Conflict Resolver — Hiển thị xung đột dạng trực quan cho file/asset được hỗ trợ, có preview và xác nhận kết quả.
+531. Autosave Checkpoint Timeline — Hiển thị timeline checkpoint, so sánh và khôi phục phiên bản autosave cụ thể.
+532. Recovery Drill Simulator — Mô phỏng mất dữ liệu, gián đoạn ghi và crash trên bản sao thử nghiệm, không chạm dữ liệu thật.
+533. Deterministic Bug Reproducer — Lưu input, seed và trạng thái cần thiết để tái hiện lỗi trong giới hạn môi trường hỗ trợ.
+534. Seeded Scenario Runner — Chạy lại kịch bản với seed cố định, tích hợp test runner và báo cáo sai khác.
+535. Flaky Test Tracker — Theo dõi test không ổn định cùng môi trường, seed, thời gian và lịch sử chạy.
+536. Visual Regression Baselines — So sánh ảnh UI giữa các build, kiểm soát độ phân giải, font, GPU và sai số rendering.
+537. Cross-browser Test Matrix — Tổ chức kiểm thử browser theo ma trận hỗ trợ; không cam kết kiểm thử mọi nền tảng từ một máy.
+538. Accessibility Audit Runner — Chạy kiểm tra accessibility tự động, ghi rõ giới hạn và yêu cầu kiểm thử thủ công bổ sung.
+539. Shortcut Conflict Detector — Phát hiện phím tắt trùng giữa host, editor và plugin; đề xuất mapping thay thế.
+540. Localization Completeness — Kiểm tra chuỗi dịch, biến nội suy và nội dung thiếu; hỗ trợ trực tiếp tiếng Việt và tiếng Anh.
+541. Layout Overflow Inspector — Phát hiện tràn giao diện, phần tử bị che và vượt viewport trên nhiều kích thước màn hình.
+542. Theme Contrast Verifier — Kiểm tra độ tương phản của nhiều palette và tám mức độ sáng, báo vị trí không đạt.
+543. Reduced Motion Preview — Xem trước trải nghiệm giảm chuyển động và kiểm tra CSS, Canvas, WebGL theo preference.
+544. Color Vision Simulation — Mô phỏng một số dạng suy giảm phân biệt màu để hỗ trợ đánh giá thiết kế, không thay thế audit accessibility.
+545. Offline Readiness Auditor — Phân loại chức năng offline/online và tài nguyên còn thiếu theo kiến trúc local-first.
+546. Network Failure Simulator — Mô phỏng timeout, mất mạng, retry và gián đoạn trong môi trường kiểm thử cô lập.
+547. API Contract Fixture Recorder — Ghi fixture theo hợp đồng API để test offline; loại bỏ token, cookie và dữ liệu thật nhạy cảm.
+548. Latency and Fault Injection Lab — Tạo độ trễ và lỗi giả lập trong môi trường thử nghiệm cô lập; không cho áp dụng nhầm lên production.
+549. Release Candidate Gate — Kiểm tra điều kiện phát hành và bằng chứng, liên kết release pipeline với requirements ledger.
+550. Artifact Manifest Verification — Kiểm tra hash, manifest và chữ ký nếu hỗ trợ; tuyệt đối không lưu private key trong frontend/repository công khai.
+
 551. Project Schema Migration Engine — Quản lý nâng cấp cấu trúc project qua migration có phiên bản, bước preflight, backup và rollback; dùng chung project model, không tạo schema song song. Acceptance: Nghiệm thu: migration tuần tự và idempotent; mô phỏng lỗi giữa chừng rồi khôi phục dữ liệu; không ghi khi preflight thất bại.
 552. Typed Settings Schema Registry — Đăng ký schema có kiểu, default, giới hạn, mô tả và version cho settings của mọi module; tích hợp Settings Store hiện có. Acceptance: Nghiệm thu: phát hiện key sai kiểu, validate theo schema và báo nguồn khai báo; không cho module ghi đè schema của module khác.
 553. Configuration Provenance Viewer — Hiển thị nguồn cấu hình hiệu lực theo thứ tự mặc định, project, workspace, profile và session; không thay thế Settings UI. Acceptance: Nghiệm thu: giải thích được giá trị cuối cùng và nguồn override; secrets chỉ hiện trạng thái đã đặt, không lộ giá trị.
@@ -1764,9 +1870,10 @@ All 150 proposals below are selected for inclusion in the shared feature invento
 999. Graceful Shutdown Coordinator — Dừng task, flush dữ liệu và đóng worker theo thứ tự để tránh mất dữ liệu.
 1000. Platform Capability and Policy Registry — Tập trung khai báo capability, permission, fallback và giới hạn theo nền tảng; làm nguồn chuẩn cho UI và kiểm thử.
 
-6. AUTONOMOUSLY APPROVED PROPOSAL EXPANSION — #1001–3000
+APPENDIX A — AUTONOMOUSLY APPROVED PROPOSAL EXPANSION — #1001–3000
 Trạng thái: APPROVED theo chỉ thị thường trực của chủ dự án; DOCUMENTED trong prompt; chưa đồng nghĩa IMPLEMENTED hoặc VERIFIED.
 Các yêu cầu dưới đây mở rộng feature inventory, phải được tích hợp vào kiến trúc thực tế theo dependency và acceptance criteria; không tạo module rỗng, mockup hoặc tính năng giả.
+Nguyên tắc chống trùng kiến trúc: các năng lực dùng chung (capability registry, inspector framework, preview, replay, profiling, permissions, diagnostics, migration, test harness...) phải được triển khai thành primitive/service dùng chung một lần rồi tích hợp bằng adapter theo từng domain; không tạo 2.000 module hoặc bản sao service độc lập. Mỗi mục là một ứng dụng/ngữ cảnh domain có acceptance criteria riêng. Nếu trùng với service đã có, liên kết và mở rộng service canonical thay vì nhân đôi.
 1001. Scene Graph Intelligence Capability Matrix — lập ma trận capability theo nền tảng, thiết bị và phiên bản; đánh dấu unsupported thay vì giả lập thành công; áp dụng riêng cho scene graph intelligence, có kiểm soát dependency, dữ liệu và điều kiện vận hành thực tế.
 1002. Scene Graph Intelligence Interactive Inspector — cung cấp inspector có thể lọc, drill-down và liên kết ngược tới object hoặc nguồn tạo dữ liệu; áp dụng riêng cho scene graph intelligence, có kiểm soát dependency, dữ liệu và điều kiện vận hành thực tế.
 1003. Scene Graph Intelligence Non-Destructive Preview — cho xem trước thay đổi trên bản tạm, giữ nguyên dữ liệu gốc cho đến khi người dùng xác nhận; áp dụng riêng cho scene graph intelligence, có kiểm soát dependency, dữ liệu và điều kiện vận hành thực tế.
