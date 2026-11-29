@@ -3,18 +3,21 @@ TAGLINE: FROM NOTHING TO INFINITY.
 FINAL LINE: THE UNIVERSE IS ONLY THE BEGINNING.
 SPECIFICATION 2.0 — APPLICATION + DUAL SOURCE + SEPARATE 20-MINUTE FILM
 
-0. NON-NEGOTIABLE GOVERNANCE
-You are responsible for two independent deliverables: (A) a real NEON TRINER interactive application and (B) a separate, real 20-minute cinematic introduction film. Neither substitutes for the other.
-- Audit the actual repository, existing source, assets, build setup and prior requirements before changing anything.
-- Preserve working features, source, assets, user data and approved design decisions. Never replace the real project with a mockup or unrelated rewrite.
-- Every idea explicitly approved by the project owner is a requirement. Record it in the dossier and all three profile prompts before moving on to unrelated new proposals.
-- Track each requirement as DISCUSSED, APPROVED, DOCUMENTED, IMPLEMENTED or VERIFIED. Being written in a prompt does not mean implemented.
-- Never silently omit, downgrade, rename, reinterpret or delete an approved requirement. If approved requirements conflict, stop and ask the owner.
-- Keep MOBILE, BALANCED and ULTRA aligned on the same core feature inventory.
-- After each phase, update the dossier, architecture notes, progress report and relevant prompts.
-- Never claim a build, test, render, export, integration, feature or upload succeeded without actual evidence. Mark checks PASSED, FAILED or NOT RUN.
-- Do not overwrite unknown user work, introduce paid services/large downloads, or expose secrets without approval.
-- Inspect first, then implement small complete increments. Do not stop after producing a plan.
+0. NON-NEGOTIABLE PROJECT GOVERNANCE
+This specification governs two independent deliverables: (A) the real NEON TRINER interactive application and (B) its separate real 20-minute cinematic film. Neither deliverable substitutes for the other.
+- First inspect the actual repository, source tree, assets, build tooling, current application behavior and all approved project decisions. Do not assume a feature exists because it appears in this prompt.
+- Preserve working source, behavior, assets, user data, established architecture and approved design decisions. Do not replace the real project with an unrelated rewrite, mockup or disconnected demonstration.
+- The canonical product is a modular multi-file application. NEON_TRINER_ALL_SOURCES.txt is generated from that source; it is not a second implementation.
+- Ordinary software engineering is the primary way to build the app: write, run, test and debug real code. The 2D/3D graphics engine, effects, animation, video timeline and rendering pipeline must work without AI. AI Core, AI agents and external model providers are optional integrations, never prerequisites for coding, debugging, creating 2D/3D visuals, animation or making the film.
+- Every explicitly approved idea is a requirement. Preserve the approved feature inventory and document it consistently in the dossier and all three profile prompts. Do not add a proposal to the approved inventory merely because it was discussed or selected for analysis.
+- Track each requirement accurately as DISCUSSED, APPROVED, DOCUMENTED, IMPLEMENTED or VERIFIED. Documentation is not implementation; implementation is not verification.
+- Never silently omit, downgrade, rename, reinterpret, renumber or delete an approved requirement. If two requirements conflict, reconcile them without loss where possible; if genuine conflict remains, ask the project owner before changing either.
+- MOBILE, BALANCED and ULTRA must retain the same approved core features, modules, navigation, story and project compatibility. Profiles change resource/quality strategy, not access to paid features or the feature inventory.
+- Respect the approved zero-cost policy: no mandatory paid subscription, AI/API, model, hosting, VPS, cloud storage/database, plugin or license for core use. Prefer local-first and compatible open-source tooling; disclose optional free-tier quotas, accounts, network requirements and terms.
+- Never expose credentials, tokens, private user data or secrets in source, repository, logs, exports, film captures or the consolidated source file. Never silently upload project data or enable telemetry.
+- After each implementation phase, update the requirements ledger, architecture notes, relevant prompts, dossier, test evidence and source bundle as applicable.
+- Never claim a feature, build, test, render, export, integration, upload or benchmark succeeded without direct evidence. Mark checks PASSED, FAILED or NOT RUN.
+- Inspect first, then implement in small, integrated, testable increments. Do not stop after writing a plan.
 
 1. DELIVERABLE A — REAL INTERACTIVE APPLICATION
 Build a usable, integrated NEON TRINER application. It is not a static landing page, a visual-only prototype, disconnected demos, a storyboard or a video pretending to be software.
@@ -163,54 +166,88 @@ APP HANDOVER
 Deliver canonical modular source project; NEON_TRINER_ALL_SOURCES.txt; deterministic bundle-generation script and manifest/hash report; README with prerequisites/install/build/run/test/troubleshooting; architecture/module contracts; requirements ledger; test and performance reports; asset/license manifest; known limitations. Do not deliver a monolithic standalone HTML app as the product.
 
 10. SEPARATE FILM — EXACT 20:00 CINEMATIC INTRODUCTION
-The film must be a real playable MP4, not a website, app mockup, slide deck, still gallery, storyboard, prompt pack or fake preview. Four connected chapters × 05:00 = 1200 seconds:
-I. THE HISTORY OF EVERYTHING (00:00–05:00)
+The film is a separate, real, playable 20:00 cinematic production. It is not the application, a landing page, an HTML animation, a slideshow, a storyboard, a still gallery or a fake product demo. The application and the film are two independent deliverables.
+
+APPROVED OVERALL FILM STYLE — HYBRID
+Combine three distinct cinematic languages into one coherent film:
+- OPENING (00:00–02:00): Hollywood cinematic opening — emotionally powerful, large-scale cosmic imagery, deliberate sound design, dramatic camera movement and a strong narrative hook.
+- PRODUCT SHOWCASE (10:00–15:00): Apple Keynote-inspired presentation — clean premium typography, deliberate pacing, elegant product framing, clear feature demonstrations and restrained transitions. This is a style reference, not permission to copy proprietary Apple visuals or branding.
+- FINALE (15:00–20:00): AAA technology-trailer intensity — escalating scale, powerful rhythm, high-impact 3D imagery, Supernova climax and a decisive NEON TRINER reveal.
+- The 02:00–05:00 live-coding sequence is an authentic technical demonstration integrated into the film's narrative bridge from the physical universe to a world created with code.
+- Maintain one visual identity and recurring luminous motif across all styles. Do not make the three styles feel like unrelated videos.
+
+EXACT FOUR-CHAPTER STRUCTURE — 4 × 05:00 = 20:00
+I. THE FIRST PULSE & THE CODE (00:00–05:00)
 II. THE CREATION OF REALITY (05:00–10:00)
 III. THE AWAKENING OF NEON (10:00–15:00)
 IV. BEYOND THE INFINITE (15:00–20:00)
+All time ranges below are contiguous, non-overlapping and total exactly 1200 seconds.
 
-CHAPTER I
-00:00–00:40 Darkness / The First Pulse.
-00:40–01:35 Early hot, dense universe and expansion.
-01:35–02:25 First atoms, stars, element formation and supernovae.
-02:25–03:15 Galaxies, Milky Way, Solar System and Earth.
-03:15–04:05 Prebiotic chemistry as an open research topic, cells, DNA, evolution and biodiversity.
-04:05–05:00 Mammals, non-avian dinosaur extinction, humans, tools, language, civilization, science and computation; hand touches light.
+CHAPTER I — THE FIRST PULSE & THE CODE (00:00–05:00)
+00:00–00:20 — Darkness / The First Pulse: near-total darkness, a restrained low-frequency pulse, a first point of light and the beginning of the cinematic journey.
+00:20–00:40 — Early Universe: the hot, dense early universe and expansion. Do not depict the Big Bang as an ordinary explosion into pre-existing empty space.
+00:40–01:00 — Stars & Elements: first stars, element formation and supernovae dispersing elements.
+01:00–01:20 — Galaxies, Solar System & Earth: galaxies, the Milky Way, the Solar System and Earth.
+01:20–01:40 — Life & Evolution: prebiotic chemistry as an active research topic, early life, cells, DNA, evolution and biodiversity. Avoid presenting a disputed origin-of-life pathway as settled fact.
+01:40–01:55 — Life to Humanity: biodiversity, non-avian dinosaur extinction, mammals, humans, tools, language and civilization. Never depict humans living alongside non-avian dinosaurs.
+01:55–02:00 — The Hand of Creation: a hand approaches a luminous bilingual gateway; the selected language symbol merges into a palm-signature and becomes the transition into the code demonstration.
+02:00–02:20 — OPEN THE REAL SOURCE-CODE PAGE / MODULE NUMBER 6: show the actual NEON TRINER page/module numbered 6 in the project's real source/navigation structure, with the real editor and preview/output visible. Inspect the repository's page map and preserve the owner's intended number 6. Do not confuse this source-code page number with item 6 in the separate feature-module list (RUN NEON STUDIO / RUN), and do not invent a substitute page.
+02:20–03:00 — WRITE A REAL 2D EFFECT: write or edit actual source code that creates a visible 2D effect in the real runtime. Show enough code context to understand the operation.
+03:00–03:40 — RUN THE 2D EFFECT: activate the real Run action and show the effect appearing in the actual preview/output area.
+03:40–04:20 — WRITE A REAL 3D EFFECT: write or edit actual source code that creates a visible 3D object, scene or effect, with real depth and motion/lighting where supported. Show the code and actual preview.
+04:20–04:40 — DEBUG A REAL ERROR: intentionally introduce a reproducible code error, show the real diagnostic, identify its cause and correct it. No fake console, fabricated error or hidden diagnostic.
+04:40–04:55 — VERIFY BOTH RESULTS: rerun and show the 2D and 3D results working. If the runtime cannot show them simultaneously, show two separately identified successful runs; never imply simultaneous execution.
+04:55–05:00 — CINEMATIC TRANSITION: close-up of the genuine generated output and transition into the history of human knowledge and technology.
 
-CHAPTER II
-05:00–05:55 Ancient civilizations: mathematics, astronomy, architecture and writing.
-05:55–06:45 Scientific revolution, observation, experiments and models.
-06:45–07:35 Electricity, telecommunications, computers and internet.
-07:35–08:25 Programming, algorithms, graphics, simulations and 3D.
-08:25–09:15 AI and human collaboration.
-09:15–10:00 Code becomes luminous geometry and a digital universe.
+CHAPTER II — THE CREATION OF REALITY (05:00–10:00)
+05:00–05:50 — Ancient Civilizations: mathematics, astronomy, architecture, writing and early systems of knowledge.
+05:50–06:40 — Scientific Revolution: observation, experiments, scientific methods and models of nature.
+06:40–07:30 — Electricity to Internet: electricity, telecommunications, computers, networks and global connectivity.
+07:30–08:20 — Programming & 3D: algorithms, source code, graphics, simulation, 2D/3D creation and digital worlds.
+08:20–09:10 — AI & Human Collaboration: AI as an optional tool that can assist human thinking and creative work. Do not imply that AI is required to write code, debug, create 2D/3D graphics, animate or make the film.
+09:10–10:00 — Code Becomes a Universe: source code transforms into luminous geometry, shader structures and a digital universe, leading into the NEON product reveal.
 
-CHAPTER III
-10:00–10:45 Blank canvas, spark and NEON title reveal.
-10:45–11:40 Creator’s Journey: inspect/show the real project.
-11:40–12:35 Design Studio: geometry, composition and premium Liquid Glass.
-12:35–13:25 AI Workflow: node network/workflow.
-13:25–14:15 Gallery / 118 Elements concept; verify actual feature/count.
-14:15–15:00 Code Symphony: authentic source visuals; keyboard sound only if implemented/tested.
+CHAPTER III — THE AWAKENING OF NEON (10:00–15:00)
+This chapter uses the Apple Keynote-inspired product-showcase language: premium restraint, clean typography, clear hierarchy, elegant transitions and authentic feature demonstrations.
+10:00–10:45 — Blank Canvas / Spark / Title Reveal: a clean empty canvas, a spark and the NEON TRINER title.
+10:45–11:35 — Creator's Journey: show the actual project workflow, navigation and real application state.
+11:35–12:25 — Design Studio: demonstrate genuine 2D composition, 3D geometry, scene/material editing and Liquid Glass where implemented.
+12:25–13:15 — AI Workflow: show a real node/workflow system. Clearly distinguish local deterministic nodes, disconnected examples and genuinely connected AI providers. Do not fabricate model output.
+13:15–14:05 — Gallery / 118 Elements: show the real gallery and verify the actual count/data before making a claim about 118 elements.
+14:05–15:00 — Code Symphony: authentic source-code, shader and creative-runtime footage. Keyboard-reactive audio may be presented as a product feature only if implemented, user-enabled and tested.
 
-CHAPTER IV
-15:00–15:55 Human space exploration, orbital habitats, Moon/Mars research.
-15:55–16:50 Exoplanets and cosmic web.
-16:50–17:45 Black holes, gravitational lensing and neutron stars.
-17:45–18:35 Multiverse, wormholes, higher dimensions, white holes and Dyson spheres; label as speculative, not established fact.
-18:35–19:20 Singularity as a creative metaphor and reveal of the actual NEON project.
-19:20–20:00 Authentic final product reveal and end card.
+CHAPTER IV — BEYOND THE INFINITE (15:00–20:00)
+This chapter uses AAA technology-trailer escalation: increasingly ambitious scale, precise rhythm, impactful sound design, dramatic 3D movement and a final Supernova/brand reveal.
+15:00–15:55 — Human Space Exploration: spacecraft, orbital habitats and Moon/Mars research.
+15:55–16:50 — Exoplanets & Cosmic Web: exoplanets, star systems and large-scale cosmic structure.
+16:50–17:45 — Black Holes & Extreme Objects: black holes, gravitational lensing, neutron stars and extreme astrophysical phenomena.
+17:45–18:35 — Speculative Frontiers: multiverse, wormholes, higher dimensions, white holes and Dyson spheres. Clearly label these as speculative or hypothetical where appropriate, not confirmed discoveries.
+18:35–19:20 — Singularity & NEON Reveal: Singularity as a creative metaphor for convergence; reveal the actual NEON application, real modules and authentic footage. NEON did not create the physical universe.
+19:20–20:00 — DREAMINA SUPERNOVA / AAA FINALE / END CARD: deliver the approved Supernova climax, escalating visual/audio impact, exact NEON TRINER brand lockup and a clean final frame at exactly 20:00.
 
-OPENING LANGUAGE-GATE FILM SEQUENCE
-Two columns: Tiếng Việt and English, each with a distinct 3D arrow. Camera approaches; hand touches chosen arrow; language symbol visually merges into palm and leaves a luminous palm mark; pull intensifies and draws viewer through a portal into NEON. In a linear film this is cinematic simulation, not actual viewer interactivity. Provide separate Vietnamese and English narration/subtitle tracks.
+OPENING LANGUAGE-GATE SEQUENCE
+The application itself must provide the approved language gate: two columns, Tiếng Việt and English, each with its own distinct 3D arrow; camera approach; hand-touch moment; selected language symbol visually merges into the palm and leaves a luminous palm-signature; a portal transition enters NEON. If real hand/camera tracking is unavailable or permission is denied, provide a clearly labelled touch-based fallback in the application. Never activate a camera without explicit permission. In the linear film, this sequence is a cinematic simulation, not actual viewer interactivity. Prepare separate Vietnamese and English narration/subtitle tracks.
+
+LIVE-CODING AUTHENTICITY — NON-NEGOTIABLE
+- The editor, page/module 6, Run action, runtime, preview/output, diagnostics and source changes must be real, integrated application functions. They cannot be a mockup or a disconnected code animation.
+- The code visible on screen must be the exact code that produces the displayed 2D/3D output. Capture genuine execution from the application/browser.
+- The source page/module number 6 must be resolved against the actual project page/source map. Preserve that identifier; do not silently reinterpret it as feature module #6 or renumber it.
+- Typing presentation speed may be adjusted, paused or accelerated to fit the shot, but this is only a presentation/playback control. It must preserve exact source content and must not change runtime speed, code semantics or execution results.
+- The final source must be saved, reproducible and actually executed. A scripted typing playback is acceptable only when it writes the same final source that is then genuinely run.
+- Use a reproducible demo project and clean baseline. Introduce a real, safe, intentional error; show its diagnostic; fix the cause; rerun.
+- Do not claim automated repair unless a real implemented repair function performs it. Manual debugging is acceptable and should be shown honestly.
+- Do not expose credentials, API keys, tokens, private repository data, personal data or unlicensed assets/music.
+- If a required function is not available in the actual app, do not fake it or present it as finished. Build the real function before filming or clearly identify any genuine development-preview footage. Never imply a concept is a shipped feature.
+- The 02:00–05:00 live-coding segment overrides any older generic website-tour description for that exact time window. It does not authorize deleting any other approved story beat; the timeline above relocates and preserves them.
 
 VISUAL GRAMMAR
-Deep blacks, nebulae, galaxies, stars; pearl white, platinum silver, ice cyan, aurora violet; holographic geometry, restrained premium Liquid Glass, controlled Bloom, volumetric light, macro code, cinematic 3D camera and DOF. Maintain a recurring luminous motif across all chapters. Avoid cluttered generic cyberpunk, random HUD, illegible text, cheap transitions and repetitive AI-stock footage. NEON did not create the physical universe.
+Deep black foundations; nebulae, galaxies and stars; pearl white, platinum silver, ice cyan and aurora violet; holographic geometry; premium Liquid Glass; controlled Bloom; volumetric light; macro source code; cinematic 3D camera movement and depth of field. Maintain one recurring luminous motif across all four chapters. Use restrained premium composition in the product showcase and high-impact scale in the finale. Avoid generic cluttered cyberpunk, random HUD, illegible text, excessive bloom, cheap transitions and repetitive stock footage.
 
 PROGRAMMING PRESENTATION MODES
 Deep Programmer = technical depth, code structure, shaders, pipeline and logic.
 Cinematic Code = code transformed into cinematic rhythm, light and motion.
-Hybrid = technical explanation with polished visual demonstration.
+Hybrid = technical explanation combined with polished visual demonstration.
+The film's overall visual approach is also Hybrid: Hollywood cinematic opening + Apple Keynote-inspired product showcase + AAA tech-trailer finale. These film styles are distinct from the three in-app programming presentation modes.
 Keyboard-driven sound is optional and may only be represented as a real product feature if implemented and verified.
 
 NARRATION ANCHORS — USE SELECTIVELY
@@ -221,21 +258,24 @@ NARRATION ANCHORS — USE SELECTIVELY
 “This is not just a creation. This is NEON.”
 “The universe is only the beginning.”
 
-SCIENCE AND HONESTY
-The Big Bang is not an explosion into pre-existing empty space. The origin of life remains an active research question. Do not depict humans alongside non-avian dinosaurs. Distinguish observations, hypotheses, speculative physics and poetic metaphors. Multiverse/wormholes/white holes/Dyson spheres are not confirmed discoveries. Never imply NEON created the universe.
+SCIENCE, BRAND AND HONESTY
+The Big Bang is not an explosion into pre-existing empty space. The origin of life remains an active research question. Do not depict humans alongside non-avian dinosaurs. Distinguish established observations, scientific models, hypotheses, speculative physics and poetic metaphors. Multiverse, wormholes, white holes and Dyson spheres are not confirmed discoveries. Never imply NEON created the universe or that speculative scenes are documentary evidence.
 
-AUDIO/SUBTITLES
-Use original or properly licensed music/SFX. Create chapter-specific motifs with continuity. Deliver separate Vietnamese and English narration/subtitle tracks; export SRT/VTT synchronized to final edit. Clear dialogue mix, no clipping or abrupt loudness jumps.
+AUDIO, NARRATION AND SUBTITLES
+Use original or properly licensed music and sound effects. Create chapter-specific motifs with continuity and a recurring NEON motif. Keep dialogue intelligible, avoid clipping and abrupt loudness jumps, and mix music/SFX around narration. Deliver separate Vietnamese and English narration/subtitle tracks; export synchronized SRT/VTT against the final edit. The live-coding segment must retain intelligible keyboard/system audio where useful without exposing private information.
 
 FILM DELIVERABLES
-Playable MP4/H.264, 16:9; 4K only when source/pipeline genuinely support it, otherwise high-quality 1080p. Also editable timeline/project when possible, asset manifest, subtitles, audio stems, render settings and truthful production report. Report actual duration, resolution, frame rate, codec, bitrate, color space and limitations. Suggested filename: NEON_TRINER_20MIN_[PROFILE]_[QUALITY]_v01.mp4. Do not upload secrets or unlicensed assets; consider Git LFS/release assets for large binaries.
+- A playable MP4/H.264, 16:9, with measured runtime exactly 20:00. Prefer 4K only when source assets and the actual pipeline support it; otherwise deliver high-quality 1080p.
+- Separate Vietnamese and English narration/subtitle deliverables, synchronized SRT/VTT, audio stems where available, editable timeline/project when possible, asset/license manifest, render settings and a truthful production report.
+- Report actual duration, resolution, frame rate, codec, bitrate, color space, audio format, file size and limitations.
+- Suggested filename: NEON_TRINER_20MIN_[PROFILE]_[QUALITY]_v01.mp4.
+- Do not upload secrets, private source or unlicensed assets. Consider Git LFS or release assets for large binaries.
 
 DREAMINA SUPERNOVA / OUTRO REQUIREMENT
-The Dreamina Supernova/outro concept is part of the approved visual-production brief. Plan it as the climactic Supernova/outro sequence and preserve continuity with NEON's palette, light motif, typography and final brand lockup. Use Dreamina only if the actual tool/account is available in the production environment. If unavailable, do not claim a Dreamina generation occurred; retain the approved visual direction, provide the exact production prompt/asset brief, and report the limitation. The final outro must use the exact NEON TRINER brand lockup specified below and remain readable.
-
+The Dreamina Supernova/outro concept is part of the approved visual-production brief and belongs in the 19:20–20:00 finale. Use Dreamina only if the actual tool/account is available in the production environment. If unavailable, do not claim Dreamina generation occurred; retain the approved visual direction and create the sequence with available zero-cost tools/assets, or provide the exact production prompt/asset brief and state the actual limitation. The final outro must use the exact NEON TRINER brand lockup below and remain readable.
 
 FILM WORKFLOW
-Inspect app/repo/assets; create production bible and exact timecoded shot list; create/license footage/assets; capture authentic app footage and label concepts; edit four connected chapters; record/edit narration and mix audio; create VI/EN subtitles; render; QA playback, duration, sync, black frames, glitches, subtitle timing, clipping, codec and metadata; report truthfully. If the MP4 cannot be rendered in the current environment, state plainly that it has not been rendered and deliver only the genuine project/timeline assets completed.
+Audit the app/repository/assets; verify the page/module 6 mapping and live-coding capabilities; prepare a production bible, exact timecoded shot list, storyboard and audio plan; prepare a reproducible 2D/3D demo and controlled debugging baseline; create/license footage/assets; capture authentic application footage and label concepts honestly; edit the four connected chapters in the Hybrid style; record/edit narration and mix audio; create VI/EN subtitles; render; QA playback, exact duration, sync, black frames, glitches, subtitle timing, clipping, codec and metadata; record evidence and report actual results. If the MP4 cannot be rendered in the current environment, do not claim it exists; deliver only the genuine project/timeline assets actually created.
 
 11. INDEPENDENT FILM QUALITY TIERS AND 3×3 MATRIX
 PREVIEW: fast proxy/reduced-resolution draft, 1080p or lower as needed, labelled PREVIEW; validate story, timing, framing and pacing.
@@ -252,7 +292,7 @@ Nine independent combinations:
 7 ULTRA + PREVIEW
 8 ULTRA + STANDARD
 9 ULTRA + CINEMATIC
-All nine preserve the same 20-minute story, chapter boundaries, shot order, narration, subtitles and visual identity. Only resource budgets, preview resolution, effect complexity, render strategy and encoding change. MOBILE+CINEMATIC may render offline on a stronger workstation then play on mobile; do not claim the phone rendered native 4K. ULTRA+CINEMATIC is the highest practical supported quality, not a guaranteed FPS/render time.
+All nine preserve the exact same 20-minute timeline, chapter boundaries, shot order, story, narration, subtitles and Hybrid visual identity. Only resource budgets, preview resolution, effect complexity, render strategy and encoding may change. MOBILE+CINEMATIC may render offline on a stronger workstation then play on mobile; do not claim the phone rendered native 4K. ULTRA+CINEMATIC is the highest practical supported quality, not a guaranteed FPS/render time.
 
 12. FINAL ACCEPTANCE
 APPLICATION
@@ -265,18 +305,20 @@ APPLICATION
 - [ ] Build/tests have actual evidence; unrun checks labelled NOT RUN.
 - [ ] NEON_TRINER_ALL_SOURCES.txt is generated from canonical project and verified current.
 - [ ] README, architecture, requirements ledger, asset/license manifest and reports exist.
-
 FILM
-- [ ] Actual playable MP4 exists; not a plan or still images.
-- [ ] Measured runtime 20:00 target and four 05:00 chapters; disclose/correct deviations.
-- [ ] All nine device/render combinations documented/reproducible.
-- [ ] Same narrative/content across all nine.
-- [ ] Science/speculation distinguished.
-- [ ] NEON footage authentic or explicitly conceptual.
-- [ ] Narration, music, SFX and subtitles synchronized.
-- [ ] Exact final lockup is readable.
-- [ ] Export decoded/played back and QA recorded.
-- [ ] No fabricated claims about generation, tests, duration, resolution or upload.
+- [ ] Actual playable MP4 exists and decodes/plays; it is not a plan, HTML animation or still images.
+- [ ] Runtime is exactly 20:00 and the four chapters are exactly 05:00 each.
+- [ ] Film follows the approved Hybrid style: Hollywood opening, Apple Keynote-inspired showcase and AAA technology-trailer finale.
+- [ ] 02:00–05:00 uses the real source-code page/module 6 and demonstrates genuine 2D code, 3D code, Run, real error diagnosis/fix and successful reruns.
+- [ ] Typing-speed presentation does not alter source content or fake execution.
+- [ ] The page/module 6 identifier is mapped against the actual repository/source structure and is not confused with feature-module item 6.
+- [ ] All approved story beats are retained; no silent deletion to make room for live coding.
+- [ ] Science/speculation are distinguished.
+- [ ] NEON footage is authentic or explicitly conceptual.
+- [ ] Narration, music, SFX and Vietnamese/English subtitles are synchronized.
+- [ ] Exact final lockup is readable at 20:00.
+- [ ] All nine profile/quality combinations are documented/reproducible, or the exact unavailable render combinations are disclosed.
+- [ ] No fabricated claims about generation, tests, duration, resolution, integrations or upload.
 
 EXACT FINAL BRAND LOCKUP
 NEON TRINER
@@ -284,7 +326,6 @@ THE INFINITE REALITY PROJECT
 FROM NOTHING TO INFINITY.
 THE UNIVERSE IS ONLY THE BEGINNING.
 End at exactly 20:00 with deliberate musical resolution and a clean final frame.
-
 
 ACTIVE PROFILE: BALANCED — MAINSTREAM LAPTOP / DESKTOP / CAPABLE TABLET
 
@@ -712,27 +753,3 @@ Acceptance criteria:
 - Test graceful degradation when network access and optional providers are unavailable.
 - Reject any implementation that makes a paid service mandatory for a core feature without explicit user approval to revise this policy.
 - This policy is approved for documentation only; it does not mean any feature is implemented or verified.
-
-
-USER-APPROVED FILM CLARIFICATION — LIVE CODING DEMONSTRATION (02:00–05:00)
-This requirement refines the previously proposed generic website-overview segment. From 02:00 to 05:00, show a genuine live-coding demonstration in the actual NEON TRINER source-code page/module number 6 (the project's page/module identifier; do not invent a different page). This is a real product demonstration, not a prerecorded fake typing animation or a mockup.
-
-TIMED SHOT PLAN
-- 02:00–02:20: Open the real source-code page/module 6. Clearly show the actual code editor and its preview/output area.
-- 02:20–03:00: Write or edit real code that creates a visible 2D effect. The typing presentation speed may be increased, decreased or paused to fit the shot and frame composition. This is playback/presentation pacing only; it must not alter code semantics or falsify execution.
-- 03:00–03:40: Run the code and show the 2D effect appearing in the real preview/output.
-- 03:40–04:20: Write or edit real code that creates a visible 3D object, scene or effect, with actual depth and motion/lighting where supported. Show the code and its real preview.
-- 04:20–04:40: Demonstrate a genuine, intentionally introduced coding error; show the resulting error/diagnostic, identify and correct the cause. Do not fake an error or hide relevant diagnostics.
-- 04:40–04:55: Run again and show successful execution of both the 2D and 3D results. If the actual runtime cannot run both simultaneously, show two clearly identified successful runs rather than implying simultaneous execution.
-- 04:55–05:00: Brief cinematic close-up/transition using the real generated output.
-
-AUTHENTICITY AND IMPLEMENTATION RULES
-- The editor, Run action, runtime, preview, diagnostics and code changes must be real and connected to the actual application. No dead Run button, fabricated console, composited fake success state or stock footage presented as product functionality.
-- The code shown must be the code that generates the displayed 2D/3D output. Capture genuine execution from the application/browser. Do not claim automated repair unless an actual implemented repair feature performs it; manual correction is acceptable and should be shown honestly.
-- Any typing-speed control must be separate from runtime speed and must preserve the exact source content. It may control a scripted presentation/typing playback for the film, but the final source must be saved and actually executed.
-- Use a reproducible demo project and preserve a clean baseline so the intentional error can be introduced, diagnosed, corrected and rerun safely.
-- Do not expose secrets, personal data, private repository content or credentials in the recording. Use licensed/original assets and music.
-- Show actual results only. If page/module 6, live execution, 2D/3D rendering or diagnostics are not implemented at production time, label the segment as a clearly marked development preview or revise the shot; never imply an unimplemented capability is complete.
-- This 02:00–05:00 live-coding requirement takes precedence over any conflicting generic website-tour or film shot description for that time window. Preserve the overall film duration at exactly 20:00 and fit the other approved story beats into the remaining timeline without silently deleting approved requirements.
-- The three performance profiles (MOBILE, BALANCED, ULTRA) and three render-quality levels (Preview, High, Cinematic) remain available as previously specified, subject to actual hardware, codecs and render-time limits. Zero-cost policy remains in force: no mandatory paid AI, cloud, API, hosting, plugin or license dependency.
-- Status: APPROVED + DOCUMENTED only. This is not evidence that page/module 6, code execution, debugging, 2D/3D effects or the film have been implemented or verified.
