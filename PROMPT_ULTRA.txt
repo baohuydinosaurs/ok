@@ -299,5 +299,79 @@ Apply ULTRA to the application runtime and the film production profile.
 - Keep the same feature inventory available in MOBILE and BALANCED; only resource budgets/rendering strategies differ.
 - For ULTRA+CINEMATIC, use the highest practical source quality and render pipeline supported by the actual workstation; no fabricated native 4K/HDR claims.
 
+
+
+50 APPROVED PROPOSALS — SESSION 01 (UI / UX)
+Status: APPROVED + DOCUMENTED; NOT IMPLEMENTED or VERIFIED until built and tested.
+Decision: The project owner approved all 50 proposals in Session 01. Add these to the shared feature inventory for MOBILE, BALANCED and ULTRA. Preserve every existing requirement. Implement progressively after architecture, permissions, accessibility, performance and compatibility review. Where a proposal is not feasible on a device/browser, retain the feature intent with a transparent fallback; do not silently remove it.
+
+A. Giao diện tổng thể
+01. Adaptive UI tự điều chỉnh theo kích thước màn hình.
+02. Giao diện kính holographic nhiều lớp.
+03. Hệ thống cửa sổ nổi có thể kéo thả.
+04. Không gian làm việc đa màn hình.
+05. Thanh điều hướng dạng quỹ đạo hành tinh.
+06. Dashboard có thể tùy chỉnh từng widget.
+07. Chuyển cảnh giữa các trang bằng hiệu ứng không gian 3D.
+08. Hệ thống theme động theo thời gian.
+09. Giao diện tự thay đổi theo Deep Programmer, Cinematic Code và Hybrid.
+10. Chế độ Focus loại bỏ các thành phần gây xao nhãng.
+
+B. Điều khiển và tương tác
+11. Command Palette điều khiển toàn bộ ứng dụng.
+12. Phím tắt tùy chỉnh cho mọi công cụ.
+13. Điều khiển bằng chuột 3D.
+14. Gesture điều khiển bằng camera khi được cấp quyền.
+15. Hệ thống điều khiển bằng giọng nói.
+16. Context Menu thay đổi theo đối tượng.
+17. Quick Actions xuất hiện khi chọn một thành phần.
+18. Undo/Redo nhiều cấp.
+19. Hệ thống thao tác kéo thả giữa các module.
+20. Interactive Tutorial hướng dẫn ngay trong không gian 3D.
+
+C. Trải nghiệm cá nhân hóa
+21. Hồ sơ người dùng với cấu hình riêng.
+22. Lưu bố cục workspace.
+23. Tự động khôi phục phiên làm việc.
+24. Hệ thống màu sắc tùy chỉnh.
+25. Tùy chỉnh độ sâu holographic.
+26. Điều chỉnh tốc độ animation.
+27. Chế độ giảm chuyển động.
+28. Chế độ tương phản cao.
+29. Tùy chỉnh kích thước chữ toàn hệ thống.
+30. Hệ thống preset giao diện có thể chia sẻ.
+
+D. Trải nghiệm thông minh
+31. Dashboard tự đề xuất công cụ phù hợp.
+32. Recent Projects hiển thị dự án gần nhất.
+33. Smart Search tìm kiếm xuyên toàn bộ module.
+34. Universal Command nhận lệnh bằng ngôn ngữ tự nhiên.
+35. Contextual Help giải thích tính năng theo ngữ cảnh.
+36. Hệ thống thông báo thông minh.
+37. Activity Timeline ghi lại hoạt động.
+38. Workspace tự sắp xếp theo thói quen sử dụng.
+39. Smart Onboarding cá nhân hóa quá trình làm quen.
+40. Hệ thống cảnh báo khi workspace quá tải.
+
+E. Chi tiết cao cấp
+41. Micro-interactions cho mọi nút bấm.
+42. Haptic Feedback trên thiết bị hỗ trợ.
+43. Hiệu ứng ánh sáng phản hồi theo tương tác.
+44. Con trỏ chuột có hiệu ứng năng lượng.
+45. Loading Screen dạng khởi động hệ thống AI.
+46. Splash Screen có cinematic intro.
+47. Chuyển trang có hiệu ứng camera dolly.
+48. Notification Center dạng hologram.
+49. Easter Egg tương tác trong giao diện.
+50. Chế độ Developer HUD hiển thị thông tin hệ thống trực tiếp.
+
+Cross-profile acceptance rules:
+- All three profiles expose the same approved feature inventory; only implementation strategy, resource budgets and graceful fallbacks may differ.
+- Camera gestures, voice control and haptics are permission-/hardware-gated, opt-in, and must have mouse, touch, keyboard or on-screen alternatives.
+- Persisted profiles, layouts, activity history and presets must clearly disclose storage scope and provide reset/export controls where applicable; never imply cloud sync without a real service.
+- Smart recommendations, natural-language commands and contextual help must not be labeled AI-powered unless a real model/service is integrated; provide honest local rules-based behavior otherwise.
+- Animations, holographic effects, 3D cursor and Developer HUD must respect reduced-motion, accessibility and performance settings.
+- Validate keyboard/touch operation, responsive layouts, state restoration, undo/redo boundaries, search coverage, notification controls and performance on target devices. Mark tests PASSED, FAILED or NOT RUN with evidence.
+
 PROFILE FINAL GATE
 Use this as the active profile while preserving support for the other two. Verify the same approved feature inventory, profile settings, test evidence and generated consolidated source snapshot. Do not claim completion while any approved requirement is missing or silently downgraded.
