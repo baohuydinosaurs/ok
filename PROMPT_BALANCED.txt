@@ -337,6 +337,7 @@ FILM
 - [ ] Actual playable MP4 exists and decodes/plays; it is not a plan, HTML animation or still images.
 - [ ] Runtime is exactly 20:00 and the four chapters are exactly 05:00 each.
 - [ ] Film follows the approved Hybrid style: Hollywood opening, Apple Keynote-inspired showcase and AAA technology-trailer finale.
+- [ ] Film shows all eight alternating UI background intensity levels (bright, moderately bright, medium bright, extremely bright; dark, slightly dark, medium dark, extremely dark); only the UI background changes, all other interface/frame/audio properties remain identical, and no unauthorized edits occur.
 - [ ] 02:00–05:00 uses the real source-code page/module 6 and demonstrates genuine 2D code, 3D code, Run, real error diagnosis/fix and successful reruns.
 - [ ] Typing-speed presentation does not alter source content or fake execution.
 - [ ] The page/module 6 identifier is mapped against the actual repository/source structure and is not confused with feature-module item 6.
