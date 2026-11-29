@@ -269,6 +269,20 @@ SEQUENCING
 - Do not invent a theme-switching feature or claim that the application supports eight selectable themes unless that feature actually exists. If the eight states are created only for the film in post-production, label them as film presentation treatments, not shipped app functionality.
 - These background variations do not authorize any redesign, retouching, UI cleanup, animation change, content replacement, whole-frame color grading, or any other modification. Any additional change requires the user's explicit prior approval.
 - Keep the original 20:00 runtime, four chapter boundaries, approved Hybrid style, live-coding sequence and every other approved story beat unchanged.
+
+MULTI-HUE COLOR PALETTE — NOT JUST BLACK AND WHITE
+The eight brightness families above describe intensity levels, NOT a restriction to grayscale or only two colors. Use a rich, deliberate range of hues and mixed tones across the website UI background while preserving the background-only edit boundary.
+- Include varied cool hues: ice cyan, aqua, turquoise, teal, sky blue, cobalt, deep blue, indigo, violet and purple.
+- Include varied warm hues: blush pink, rose, magenta, coral, peach, amber, orange, golden yellow and soft warm cream.
+- Include natural/aurora hues: mint, emerald, jade and lime accents as background tones where suitable.
+- Include neutral tones too: pearl, ivory, silver, smoke, graphite, charcoal and near-black.
+- Combine two or more compatible hues in selected backgrounds using restrained gradients, soft blended color fields, subtle radial washes or layered background fills. Other shots may use a single rich hue with multiple tonal variations. Do not force every background to contain every color.
+- Apply the requested intensity levels across this full palette: bright, moderately bright, medium bright and extremely bright versions can be cyan, blue, violet, pink, peach, amber, mint, pearl and other readable colors; dark, slightly dark, medium dark and extremely dark versions can be navy, indigo, plum, burgundy, forest, teal, graphite and other deep colors. These are examples, not a closed list.
+- Alternate both hue and intensity throughout the film. Example progression: luminous cyan/blue → deep violet/navy → warm peach/rose → dark teal/emerald → pearl/amber → plum/magenta → mint/aqua → graphite/indigo. Continue with other balanced combinations so the palette feels varied, not repetitive.
+- The background may be a tasteful multi-color gradient, but the gradient must remain confined to the UI background region. Do not apply a color wash, gradient, tint or LUT to the whole video frame.
+- Keep color combinations coherent with NEON's visual identity and maintain legibility against the unchanged foreground. If a hue/intensity combination harms contrast, choose another shade or blend; never recolor foreground text, icons, borders, buttons or controls to compensate.
+- This expands the permitted choice of background colors only. It does not authorize changing any other interface element, visual property, audio, source, setting or content.
+
 Deep black foundations; nebulae, galaxies and stars; pearl white, platinum silver, ice cyan and aurora violet; holographic geometry; premium Liquid Glass; controlled Bloom; volumetric light; macro source code; cinematic 3D camera movement and depth of field. Maintain one recurring luminous motif across all four chapters. Use restrained premium composition in the product showcase and high-impact scale in the finale. Avoid generic cluttered cyberpunk, random HUD, illegible text, excessive bloom, cheap transitions and repetitive stock footage.
 
 PROGRAMMING PRESENTATION MODES
@@ -337,7 +351,7 @@ FILM
 - [ ] Actual playable MP4 exists and decodes/plays; it is not a plan, HTML animation or still images.
 - [ ] Runtime is exactly 20:00 and the four chapters are exactly 05:00 each.
 - [ ] Film follows the approved Hybrid style: Hollywood opening, Apple Keynote-inspired showcase and AAA technology-trailer finale.
-- [ ] Film shows all eight alternating UI background intensity levels (bright, moderately bright, medium bright, extremely bright; dark, slightly dark, medium dark, extremely dark); only the UI background changes, all other interface/frame/audio properties remain identical, and no unauthorized edits occur.
+- [ ] Film uses a varied multi-hue UI background palette (cool, warm, aurora and neutral hues, including tasteful multi-color gradients) across all eight brightness levels; the palette/gradient is confined to the UI background, with every other interface, frame and audio property unchanged.
 - [ ] 02:00–05:00 uses the real source-code page/module 6 and demonstrates genuine 2D code, 3D code, Run, real error diagnosis/fix and successful reruns.
 - [ ] Typing-speed presentation does not alter source content or fake execution.
 - [ ] The page/module 6 identifier is mapped against the actual repository/source structure and is not confused with feature-module item 6.
