@@ -768,6 +768,81 @@ ACCEPTANCE / VERIFICATION GATES FOR SESSION 04
 
 
 
+
+50 APPROVED PROPOSALS — SESSION 05 (PROJECT MANAGEMENT, COLLABORATION, PUBLISHING & RELEASE) — ITEMS #201–250
+Status: APPROVED + DOCUMENTED. The project owner approved the analysis and integration of all 50 proposals #201–250. This section restores the missing Small Session 05 inventory between #151–200 and #251–300. Preserve every item and its original ID. Do not mark any item IMPLEMENTED or VERIFIED without actual source changes and reproducible test evidence.
+
+A. PROJECT AND SOURCE MANAGEMENT (#201–216)
+- #201 Project Dashboard: Bảng tổng quan trạng thái dự án, tiến độ, công việc, cột mốc, build và cảnh báo.
+- #202 Task Management: Tạo, phân công, ưu tiên, theo dõi và cập nhật công việc theo trạng thái.
+- #203 Milestone Tracker: Theo dõi cột mốc, thời hạn, tiến độ và phụ thuộc.
+- #204 Kanban Board: Quản lý công việc trực quan theo cột và trạng thái; hỗ trợ thao tác kéo thả có thể truy cập.
+- #205 Project Notes: Ghi chú gắn với dự án, module hoặc công việc; hỗ trợ tìm kiếm và lưu cục bộ.
+- #206 Git Integration: Kết nối workflow Git thực tế qua adapter được cấp quyền; không giả lập commit/push.
+- #207 Repository Browser: Duyệt repository, thư mục, tệp, lịch sử và trạng thái theo quyền thực tế.
+- #208 Branch Management: Tạo, đổi, so sánh và quản lý branch; cảnh báo thay đổi chưa commit.
+- #209 Code and Asset Diff Viewer: So sánh thay đổi source và tài nguyên; giữ định dạng và ngữ cảnh.
+- #210 Merge Conflict Resolver: Phát hiện và giải quyết xung đột merge; giữ bản gốc và yêu cầu xác nhận trước khi ghi.
+- #211 Project Snapshot System: Tạo snapshot có phiên bản, metadata, checksum và khả năng đối chiếu.
+- #212 Autosave Manager: Tự lưu theo lịch/sự kiện, trạng thái rõ ràng, chống ghi đè và có checkpoint.
+- #213 Crash Recovery System: Phục hồi sau crash từ snapshot/checkpoint; không tự ghi đè dữ liệu mới hơn.
+- #214 Cloud Project Sync: Đồng bộ cloud tùy chọn, opt-in, có kiểm soát xung đột và không bắt buộc dịch vụ trả phí.
+- #215 Local Backup Manager: Tạo và quản lý bản sao lưu cục bộ có kiểm tra tính toàn vẹn.
+- #216 Backup Restore Center: Duyệt, xác minh và khôi phục backup; preview thay đổi và xác nhận trước khi áp dụng.
+
+B. WORKSPACE AND COLLABORATION (#217–228)
+- #217 Workspace Management: Tạo và quản lý workspace, cấu hình, thành viên và tài nguyên theo dự án.
+- #218 Team Member Management: Quản lý thành viên, lời mời, trạng thái và quyền truy cập.
+- #219 Role-Based Access Control: Phân quyền theo vai trò và nguyên tắc least privilege; kiểm tra quyền ở backend/host, không chỉ ẩn nút UI.
+- #220 Real-Time Collaboration: Cộng tác thời gian thực khi có transport/server phù hợp; local-first vẫn hoạt động độc lập.
+- #221 Live Presence Indicators: Hiển thị trạng thái hiện diện/chỉnh sửa của cộng tác viên khi dịch vụ hỗ trợ.
+- #222 Shared Editing Sessions: Phiên chỉnh sửa chung có đồng bộ, xử lý xung đột và quyền sở hữu dữ liệu rõ ràng.
+- #223 Comment and Discussion Threads: Bình luận theo ngữ cảnh, luồng thảo luận, trạng thái giải quyết và kiểm soát quyền.
+- #224 Review and Approval Workflow: Quy trình review/phê duyệt có người duyệt, lịch sử, trạng thái và audit trail.
+- #225 Project Activity Feed: Dòng hoạt động dự án có lọc, phân trang và giới hạn lưu trữ.
+- #226 Notification Center: Trung tâm thông báo có tùy chọn, mức ưu tiên, trạng thái đã đọc và kiểm soát tần suất.
+- #227 Shareable Project Links: Liên kết chia sẻ có phạm vi, quyền và thời hạn rõ ràng; không công khai mặc định.
+- #228 Expiring Share Permissions: Quyền chia sẻ tự hết hạn, có thể thu hồi và kiểm tra trước khi cấp.
+
+C. PUBLISHING AND DEPLOYMENT (#229–238)
+- #229 Project Publishing: Đóng gói và xuất bản dự án qua đích triển khai do người dùng chọn.
+- #230 Static Website Export: Xuất website tĩnh hoàn chỉnh với asset, routing/fallback và hướng dẫn chạy.
+- #231 PWA Packaging: Đóng gói PWA khi phù hợp, gồm manifest, service worker, offline behavior và kiểm thử cài đặt.
+- #232 Deployment Profile Manager: Quản lý cấu hình triển khai theo môi trường/đích; không trộn secret vào cấu hình công khai.
+- #233 Local Preview Server: Chạy preview cục bộ thật; hiển thị địa chỉ, trạng thái, lỗi và cách dừng.
+- #234 Build Pipeline Manager: Điều phối các bước build, kiểm tra, đóng gói và artifact bằng lệnh/công cụ thật.
+- #235 Deployment Automation: Tự động hóa deploy qua adapter được cấu hình, có preview, xác nhận và log kết quả.
+- #236 Environment Configuration Manager: Quản lý cấu hình theo môi trường, schema validation và phân biệt public config với secret.
+- #237 Secrets and Credentials Vault: Kho lưu token, mật khẩu và khóa API; ưu tiên kho bảo mật của hệ điều hành, mã hóa và kiểm soát truy cập.
+- #238 Environment Variable Editor: Tạo, sửa, kiểm tra biến môi trường; cảnh báo khi biến có vẻ chứa bí mật và không để lộ khi xuất bản.
+
+D. RELEASE AND COMPATIBILITY (#239–245)
+- #239 Release Management: Quản lý phiên bản, trạng thái phát hành, ngày phát hành và tệp đầu ra; phân biệt bản thử nghiệm với bản ổn định.
+- #240 Changelog Generator: Tạo nhật ký thay đổi từ Git commit, nhãn và nội dung đã xác nhận; AI tùy chọn, không phải điều kiện.
+- #241 Semantic Versioning Manager: Hỗ trợ MAJOR.MINOR.PATCH, kiểm tra và đề xuất tăng phiên bản theo quy tắc.
+- #242 Release Notes Editor: Soạn, xem trước và xuất ghi chú phát hành Markdown hoặc HTML.
+- #243 Compatibility Checker: Kiểm tra tương thích trình duyệt, hệ điều hành, GPU, API và thư viện dựa trên dữ liệu thực tế; không tuyên bố hỗ trợ khi chưa kiểm chứng.
+- #244 Dependency Update Manager: Kiểm tra/cập nhật thư viện và lockfile, đánh giá breaking changes, license và khả năng rollback.
+- #245 License Compliance Checker: Kiểm tra license dependency và tài nguyên, cảnh báo điều kiện phân phối/attribution.
+
+E. MONITORING AND LIFECYCLE (#246–250)
+- #246 Project Health Monitor: Tổng hợp lỗi, dung lượng, dependency, Git, cấu hình và trạng thái các dịch vụ dự án.
+- #247 Build Error Dashboard: Gom lỗi build theo bước, nguồn, mức độ và lịch sử; liên kết log thực tế.
+- #248 Performance Regression Tracker: Theo dõi suy giảm hiệu năng so với baseline, xét môi trường và sai số đo.
+- #249 Deployment Rollback System: Khôi phục bản triển khai trước qua adapter thật, có xác nhận, kiểm tra phiên bản và log.
+- #250 Project Lifecycle Manager: Quản lý vòng đời dự án từ khởi tạo, phát triển, review, phát hành, bảo trì đến lưu trữ.
+
+INTEGRATION, SECURITY AND PROFILE RULES
+- #201–216 integrate with the canonical project, Git, snapshot, autosave, crash-recovery and backup services. Do not create parallel project stores or competing Git engines.
+- #217–228 are optional collaboration capabilities. RBAC must be enforced at the actual data/action boundary. Presence and shared editing require real synchronization infrastructure; never label a local mock as real-time collaboration.
+- #229–238 integrate with existing build/package/deployment pipeline. Keep secrets out of source, public config, browser bundles, logs, screenshots and artifacts. Cloud sync, hosted deployment and remote collaboration are optional and never mandatory paid dependencies.
+- #239–245 integrate with the existing release, dependency, compatibility and license audit services. Version/changelog content must be derived from confirmed repository metadata.
+- #246–250 reuse the canonical health, build diagnostics, performance baseline and deployment services. Rollback must target a known artifact/version and be reversible where supported.
+- Preserve local-first operation, exportability, user ownership, consent, least privilege, encryption where secrets are stored, retention/deletion controls and explicit confirmation for destructive or externally visible actions.
+- All three profiles retain the exact same #201–250 feature inventory. MOBILE uses compact/on-demand views and low-concurrency local workflows; BALANCED uses standard local tooling and bounded parallelism; ULTRA may deepen analysis/parallelism only where hardware and real adapters support it. No profile may silently remove a feature or require paid services.
+- Acceptance checks: local backup/restore integrity; autosave/crash recovery without overwriting newer data; Git dirty-state/conflict handling; RBAC enforcement; collaboration unavailable/offline fallback; share-link expiry/revocation; static export/PWA validation; local preview start/stop; secret redaction; build error traceability; dependency/license audit; release/rollback safety; profile parity. Record each check as PASSED, FAILED or NOT RUN with environment, command, version and evidence.
+
+
 250 APPROVED PROPOSALS — LARGE SESSION 01 CONTINUATION (SMALL SESSIONS 06–10; ITEMS 251–500)
 Status: APPROVED + DOCUMENTED; NOT IMPLEMENTED or VERIFIED until built and tested.
 Decision: The project owner approved all 250 proposals, IDs 251–500, covering the remaining five small sessions 06–10 of Large Session 01. Include the same feature inventory and project semantics in MOBILE, BALANCED and ULTRA; only implementation strategy, capability adapters, resource budgets and fallbacks may differ.
@@ -1176,3 +1251,15 @@ ACCEPTANCE AND STATUS DISCIPLINE
 
 PROFILE ADDENDUM — MOBILE
 - Preserve all #501–550 capabilities through compact/on-demand views and safe fallbacks. Use bounded ring buffers, sampled metrics, low concurrency, short retention, small visual baselines and user-triggered profiling/replay. Pause/cancel background work under battery, thermal or memory pressure. Do not promise native process, filesystem, Git, browser-farm or GPU telemetry access without a permissioned host. Keep diagnostics local by default.
+
+GLOBAL APPROVED-INVENTORY, COLOR AND STATUS GOVERNANCE (APPLIES TO ALL SESSIONS)
+- Canonical approved proposal range currently documented: #001–#550. Large Session 01 contains #001–#500 (10 small sessions × 50); Large Session 02 currently contains only Small Session 01 #501–550. Do not invent or pre-fill future proposals #551–#3000 before they are actually proposed and approved.
+- Preserve every approved proposal ID, title, intent, constraints and cross-session dependency. If proposals overlap, keep both historical IDs and map them to one canonical service with explicit “extends/reuses” traceability; never delete an approved proposal or create duplicate implementations.
+- The canonical inventory must contain exactly one record per proposal ID, with large-session number, small-session number, range, group/category, original title, concise description, approval state, documentation location, canonical service link, profile applicability, risks, dependencies and test evidence status. Flag gaps, duplicate IDs, title collisions and untraceable references; do not silently repair by guessing.
+- User-selected colors are configurable, not fixed to cyan/violet or any other pair. Support multiple simultaneous hues/gradients and user-defined color combinations across all large sessions, small sessions, proposal samples, mind-map, table and list views. Color is presentation only and must never alter proposal identity, status, meaning, priority or content.
+- Provide editable background/accent/panel colors, palette presets, reset-to-default and eight brightness/intensity levels. Persist the user's theme locally where supported; provide readable contrast and keyboard/touch operation. Do not recolor proposal text/status in a way that makes meaning ambiguous.
+- Distinguish project states exactly: DISCUSSED, SELECTED, APPROVED, DOCUMENTED, IMPLEMENTED, VERIFIED. APPROVED/DOCUMENTED are governance/documentation states only. Use IMPLEMENTED: NOT IMPLEMENTED until real source implementation exists. Use VERIFIED: NOT VERIFIED until reproducible tests have actually run and evidence is recorded. Never infer either state from prompt edits, PR creation or static checks.
+- Test outcomes use PASSED, FAILED or NOT RUN. A static documentation check cannot verify runtime behavior. Never label an unexecuted test as passed.
+- The dossier HTML is a working interface, not a decorative mockup: provide proposal mind-map, searchable/filterable table and list, per-large-session/per-small-session navigation, proposal counts, color controls, responsive landscape-first layout and accessible portrait fallback. Every visible button/control must have a real action and visible feedback; remove inert controls.
+- Landscape lock/fullscreen may be requested only from a user gesture and only where the browser/device supports it. The page must remain usable if orientation locking is unavailable; never claim the browser can be forcibly rotated on every device.
+- Preserve the three prompts' common requirements and exact proposal inventory. Profile addenda may change resource budgets, concurrency, depth, fallback and quality strategy only, never feature availability.
