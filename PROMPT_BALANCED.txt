@@ -1608,3 +1608,158 @@ Integration constraints for #651–700:
 848. User Preference Persistence Auditor — Kiểm tra lưu và phục hồi theme, motion, contrast, locale và density preferences; có reset và local-only mode.
 849. Workspace Health Snapshot Export — Xuất snapshot tổng hợp diagnostics, versions và config đã lọc secret; preview/redaction trước khi chia sẻ.
 850. Engineering Readiness Scorecard — Tổng hợp build, tests, security, accessibility, portability và documentation gates với trọng số công khai; không gộp trạng thái chưa kiểm chứng thành điểm đạt.
+
+
+## NEON TRINER Proposal Inventory #851–1000 (Self-selected; documentation only)
+All 150 proposals below are selected for inclusion in the shared feature inventory. This is a planning specification, not evidence of implementation or verification. Keep the three performance profiles aligned on feature scope; tune only resource and quality strategies per profile.
+
+851. Workspace Snapshot Diff — So sánh hai snapshot workspace theo file, cấu hình, dependency và diagnostics; nhóm thay đổi có ý nghĩa thay vì chỉ diff văn bản.
+852. Reproducible Bug Capsule — Đóng gói bước tái hiện, môi trường, log đã lọc secret và fixture tối thiểu để chia sẻ lỗi an toàn.
+853. Minimal Reproduction Builder — Hỗ trợ thu nhỏ project hoặc test case theo từng bước; giữ lại điều kiện gây lỗi và cho phép hoàn tác.
+854. Failure Timeline Correlator — Đồng bộ mốc thời gian giữa editor, build, test, terminal và browser để truy vết nguyên nhân.
+855. Diagnostic Confidence Labels — Gắn mức độ chắc chắn, bằng chứng và giả thuyết cho từng cảnh báo; không trình bày suy đoán như sự thật.
+856. Root-Cause Evidence Graph — Liên kết lỗi gốc, lỗi dây chuyền, file và lần thay đổi liên quan thành đồ thị có thể kiểm tra.
+857. Regression Introduction Finder — Khoanh vùng commit hoặc thay đổi có khả năng tạo regression bằng cách chạy lại phép kiểm tra phù hợp.
+858. Bisect Session Orchestrator — Hướng dẫn git bisect có checkpoint, tiêu chí pass/fail rõ ràng và khả năng khôi phục trạng thái.
+859. Test Failure Signature Clustering — Gom nhóm lỗi test theo stack, assertion và fingerprint để giảm cảnh báo trùng.
+860. Error Budget Guardrails — Theo dõi ngân sách lỗi nội bộ theo ngưỡng do dự án đặt; cảnh báo khi chất lượng suy giảm.
+861. Workspace Recovery Journal — Ghi lại thao tác sửa đổi quan trọng để khôi phục phiên làm việc sau crash hoặc mất điện.
+862. Crash-Safe Write Coordinator — Ghi file theo cơ chế an toàn, phát hiện ghi dở và phục hồi bản gần nhất không làm hỏng dữ liệu.
+863. Atomic Multi-File Refactor — Áp dụng refactor nhiều file theo transaction logic; kiểm tra trước, commit đồng bộ hoặc rollback.
+864. Refactor Conflict Resolver — Phát hiện thay đổi chồng lấn giữa các refactor và yêu cầu giải quyết rõ ràng trước khi ghi.
+865. Patch Preview with Semantic Context — Hiển thị patch kèm symbol, caller và tác động liên quan để review trước khi áp dụng.
+866. Change Risk Heatmap — Ước lượng rủi ro thay đổi dựa trên độ lan tỏa, độ phức tạp và độ phủ test; nêu rõ cách tính.
+867. Blast-Radius Explorer — Liệt kê module, API, test và màn hình có thể bị ảnh hưởng bởi một thay đổi.
+868. Ownership-Aware Review Routing — Đề xuất reviewer theo CODEOWNERS và lịch sử file; không tự gửi yêu cầu review khi chưa được phép.
+869. Review Checklist Generator — Tạo checklist review theo loại thay đổi như auth, storage, UI, migration hoặc dependency.
+870. Review Comment Resolution Tracker — Theo dõi từng comment review, trạng thái xử lý và commit khắc phục tương ứng.
+871. Merge Readiness Matrix — Tổng hợp conflict, CI, approvals, branch freshness và policy thành các điều kiện merge minh bạch.
+872. Safe Merge Simulation — Mô phỏng kết quả merge trên workspace tạm trước khi thay đổi branch thật.
+873. Conflict Preview by Semantic Unit — Phân tích conflict theo function, class và cấu trúc dữ liệu thay vì chỉ theo dòng.
+874. Branch Drift Detector — Đo độ lệch giữa nhánh làm việc và base branch, nêu file và thay đổi đã trôi.
+875. Commit Scope Advisor — Phân tích commit quá lớn hoặc trộn nhiều mục đích, đề xuất cách tách mà không tự viết lại lịch sử.
+876. Commit Message Evidence Builder — Đề xuất nội dung commit dựa trên diff thực tế và quy ước repo; không bịa ticket hay nguyên nhân.
+877. Change Attribution Ledger — Gắn mỗi thay đổi với yêu cầu, issue, tác giả và bằng chứng kiểm thử nếu dữ liệu có sẵn.
+878. Generated File Boundary Guard — Nhận diện file sinh tự động, chỉ dẫn nguồn tạo và chặn sửa trực tiếp ngoài quy trình.
+879. Source Map Integrity Checker — Kiểm tra source map có khớp bundle, có lộ đường dẫn nhạy cảm và có thể truy vết chính xác.
+880. Build Artifact Provenance — Lưu quan hệ giữa source revision, toolchain, build flags và artifact được tạo.
+881. Artifact Retention Policy — Quản lý thời hạn lưu build artifact theo dung lượng và chính sách dự án; có preview trước xóa.
+882. Local Build Cache Inspector — Hiển thị cache hit/miss, dung lượng, nguồn cache và thao tác dọn có kiểm soát.
+883. Cache Poisoning Safeguard — Xác minh khóa cache và nguồn artifact để tránh tái sử dụng output không đáng tin.
+884. Toolchain Compatibility Matrix — Đối chiếu phiên bản runtime, compiler, package manager và plugin với yêu cầu dự án.
+885. Toolchain Pinning Assistant — Tạo đề xuất pin phiên bản và lockfile có giải thích, không âm thầm thay đổi môi trường.
+886. Runtime Capability Probe — Kiểm tra khả năng runtime thực tế như Web APIs, filesystem và worker; phân biệt unsupported với chưa thử.
+887. Browser Feature Fallback Lab — Cho chạy thử nhánh fallback theo feature support giả lập và ghi lại khác biệt hành vi.
+888. Cross-Browser Screenshot Comparator — So sánh screenshot cùng viewport, font và trạng thái; đánh dấu sai lệch có ngưỡng.
+889. Visual Regression Baseline Manager — Quản lý baseline theo branch và môi trường, có phê duyệt thay đổi baseline.
+890. Screenshot Privacy Scrubber — Che dữ liệu nhạy cảm trong screenshot trước khi export hoặc đính kèm bug report.
+891. Deterministic UI Fixture Recorder — Ghi lại fixture UI và trạng thái cần thiết để tái tạo màn hình ổn định.
+892. Interaction Replay Validator — Phát lại chuỗi tương tác trong môi trường test và dừng tại bước lệch kỳ vọng.
+893. UI State Invariant Monitor — Khai báo invariant cho state UI và phát hiện trạng thái bất khả thi trong test/debug.
+894. Navigation Graph Auditor — Kiểm tra route unreachable, dead-end, redirect loop và liên kết điều hướng sai.
+895. Deep-Link Contract Tester — Xác minh deep link, query, fragment và trạng thái đăng nhập theo ma trận test.
+896. Unsaved Change Protection — Cảnh báo khi đóng tab, chuyển route hoặc reload có thể làm mất nội dung chưa lưu.
+897. Multi-Tab Workspace Coordinator — Phát hiện nhiều tab cùng sửa một workspace và cảnh báo xung đột ghi dữ liệu.
+898. Cross-Tab Lock Lease — Cấp lease chỉnh sửa tạm thời giữa các tab, có timeout và phục hồi khi tab chết.
+899. Offline Queue Inspector — Hiển thị thao tác chờ đồng bộ, thứ tự, retry và lỗi; cho phép người dùng xử lý từng mục.
+900. Offline Conflict Resolution Policy — Định nghĩa chiến lược xung đột offline theo loại dữ liệu, có preview và lưu lịch sử.
+901. Sync Checkpoint Manager — Tạo checkpoint đồng bộ và tiếp tục từ điểm cuối an toàn sau khi mất kết nối.
+902. Sync Bandwidth Governor — Giới hạn băng thông đồng bộ theo cấu hình và ưu tiên thao tác tương tác.
+903. Background Task Fair Scheduler — Phân bổ CPU cho index, lint, test và sync để tác vụ nền không làm treo editor.
+904. Cooperative Cancellation Framework — Cho phép hủy tác vụ dài theo checkpoint, dọn tài nguyên và báo trạng thái cuối rõ ràng.
+905. Task Dependency DAG Viewer — Hiển thị quan hệ phụ thuộc giữa các tác vụ build/test/index và điểm nghẽn.
+906. Task Retry Classification — Phân loại lỗi có thể retry, lỗi cấu hình và lỗi cần người dùng xử lý để tránh retry vô hạn.
+907. Resource Pressure Forecast — Ước lượng nguy cơ thiếu RAM, storage hoặc CPU dựa trên workload đang chạy và cảnh báo sớm.
+908. Adaptive Concurrency Controller — Điều chỉnh số tác vụ đồng thời theo giới hạn thiết bị và độ trễ tương tác.
+909. Thermal-Aware Workload Pause — Tạm hoãn tác vụ nền nặng khi thiết bị quá nóng nếu nền tảng cung cấp tín hiệu đáng tin.
+910. Battery Budget Scheduler — Giảm công việc nền trên thiết bị pin yếu theo policy rõ ràng, không làm mất thao tác người dùng.
+911. Memory Leak Session Profiler — Theo dõi xu hướng heap theo phiên và chỉ ra đối tượng nghi ngờ khi có công cụ hỗ trợ.
+912. Event Listener Lifecycle Audit — Phát hiện listener không được tháo bỏ, đăng ký lặp và vòng đời event sai.
+913. Observer Subscription Leak Finder — Kiểm tra subscription, observer và stream bị bỏ quên sau khi component unmount.
+914. Worker Lifecycle Supervisor — Quản lý khởi tạo, timeout, lỗi và terminate worker có giám sát.
+915. Worker Message Contract Validator — Kiểm tra schema message giữa main thread và worker, có versioning và lỗi dễ hiểu.
+916. Shared Memory Safety Gate — Chỉ cho phép SharedArrayBuffer khi cross-origin isolation và điều kiện bảo mật đáp ứng.
+917. WASM Module Sandbox Policy — Giới hạn nguồn, quyền truy cập và tài nguyên của WebAssembly module không đáng tin.
+918. WASM Memory Budget Monitor — Theo dõi memory pages, growth và giới hạn cấp phát của module WASM.
+919. Native Bridge Permission Map — Liệt kê quyền mà bridge hoặc wrapper native yêu cầu, gắn với tính năng sử dụng.
+920. Capability-Based Plugin API — Cấp capability tối thiểu cho plugin theo tác vụ thay vì quyền truy cập toàn workspace.
+921. Plugin Manifest Schema Registry — Quản lý schema manifest có version, migration và validation trước khi tải plugin.
+922. Plugin Compatibility Test Harness — Chạy bộ kiểm tra API plugin qua các phiên bản host để phát hiện breaking changes.
+923. Plugin Quarantine Mode — Cách ly plugin lỗi hoặc có hành vi bất thường mà không làm sập toàn ứng dụng.
+924. Plugin Resource Quotas — Đặt giới hạn CPU, memory, storage và số request cho từng plugin.
+925. Plugin Network Egress Policy — Kiểm soát domain và request outbound theo allowlist, mặc định từ chối khi policy yêu cầu.
+926. Extension Signing Verification — Xác minh chữ ký và nguồn phát hành extension trước khi cài hoặc cập nhật.
+927. Extension Update Staging — Tải bản cập nhật vào vùng staging, kiểm tra tương thích rồi mới kích hoạt.
+928. Extension Rollback Channel — Giữ phiên bản trước và hỗ trợ rollback khi extension mới gây lỗi.
+929. Plugin Dependency Resolver — Phát hiện xung đột version giữa plugin, host API và dependency được khai báo.
+930. Plugin Permission Review UI — Trình bày quyền plugin bằng ngôn ngữ dễ hiểu, nêu lý do và thời điểm sử dụng.
+931. Secret Access Broker — Cấp quyền đọc secret theo phiên và mục đích cụ thể, không phơi secret vào log hoặc UI.
+932. Credential Expiry Watcher — Theo dõi thời hạn credential nếu metadata khả dụng và nhắc thay mới trước khi hết hạn.
+933. Token Scope Minimizer — Phân tích scope token được cấu hình và đề xuất quyền tối thiểu theo thao tác thực tế.
+934. Authentication Flow Recorder — Ghi lại các bước auth đã ẩn dữ liệu nhạy cảm để chẩn đoán redirect hoặc callback lỗi.
+935. Session Revocation Propagation — Đồng bộ trạng thái thu hồi session giữa tab và module khi backend hỗ trợ.
+936. Account Boundary Test Suite — Kiểm tra dữ liệu và thao tác không vượt qua ranh giới tài khoản hoặc workspace.
+937. Tenant Isolation Probe — Tạo test xác minh truy vấn, cache và storage luôn gắn đúng tenant hiện hành.
+938. Authorization Matrix Generator — Sinh ma trận role, resource và action từ policy hiện có để review quyền thiếu/thừa.
+939. Permission Change Impact Preview — Cho xem tính năng và người dùng bị ảnh hưởng trước khi thay đổi role hoặc policy.
+940. Sensitive Action Confirmation Rules — Chuẩn hóa xác nhận cho xóa, export, publish và thao tác không thể đảo ngược.
+941. Data Classification Tagger — Gắn nhãn public, internal, confidential và secret cho dữ liệu theo rule có thể review.
+942. Data Flow Lineage Map — Theo dõi dữ liệu từ input qua transform, storage và output để tìm điểm rò rỉ.
+943. PII Redaction Policy Tester — Chạy fixture chứa dữ liệu giả để xác minh rule che PII trước log, export và telemetry.
+944. Log Retention Simulator — Ước lượng dung lượng và tác động của retention policy trước khi áp dụng.
+945. Audit Event Integrity Chain — Liên kết audit event bằng checksum hoặc cơ chế tương đương để phát hiện sửa đổi.
+946. Export Manifest and Checksum — Kèm manifest, phiên bản schema và checksum cho gói export để kiểm tra toàn vẹn.
+947. Import Dry-Run Validator — Phân tích gói import, xung đột và migration dự kiến trước khi ghi dữ liệu.
+948. Import Rollback Snapshot — Tạo snapshot có giới hạn trước import để khôi phục nếu quy trình thất bại.
+949. Data Portability Format Contract — Định nghĩa định dạng export mở, có version và mô tả cách tái nhập.
+950. User Data Deletion Verifier — Theo dõi các vị trí dữ liệu cần xóa và trạng thái xác nhận từ từng storage adapter.
+951. Localization Key Coverage — So sánh key giữa locale nguồn và locale đích, phát hiện thiếu, thừa và fallback ngoài ý muốn.
+952. Translation Context Catalog — Lưu ngữ cảnh, giới hạn ký tự và ảnh chụp vị trí UI cho từng chuỗi dịch.
+953. Pseudo-Localization Preview — Mở rộng chuỗi và biến thể ký tự để phát hiện layout vỡ trước khi dịch thật.
+954. Locale-Aware Formatting Tests — Kiểm thử ngày, số, tiền tệ, plural và timezone với locale cụ thể.
+955. Right-to-Left Layout Audit — Kiểm tra hướng bố cục RTL, icon directional và thứ tự focus.
+956. Timezone Boundary Test Lab — Tạo test qua DST, nửa đêm và chuyển ngày để tránh lỗi lịch và timestamp.
+957. Unicode Normalization Guard — Phát hiện so sánh chuỗi sai do normalization, combining marks hoặc ký tự tương tự.
+958. Font Fallback Coverage Map — Kiểm tra glyph thiếu và font fallback theo script, locale và nền tảng.
+959. Text Expansion Layout Stress Test — Mô phỏng bản dịch dài hơn để tìm nút tràn, cắt chữ và vùng tương tác chồng lấn.
+960. Content Tone and Terminology Linter — Kiểm tra thuật ngữ sản phẩm nhất quán theo glossary do dự án cung cấp.
+961. Documentation Build Contract — Xác minh tài liệu được build từ đúng nguồn, link hợp lệ và ví dụ có thể chạy.
+962. Documentation Code Example Runner — Chạy snippet được đánh dấu trong sandbox để phát hiện ví dụ lỗi thời.
+963. API Documentation Drift Detector — So sánh tài liệu API với type/schema thực tế và đánh dấu phần lệch.
+964. Changelog Completeness Gate — Đối chiếu thay đổi public API và user-facing behavior với changelog.
+965. Release Notes Evidence Collector — Thu thập thay đổi đã merge, issue và cảnh báo đã sửa; không tự bịa nội dung phát hành.
+966. Version Compatibility Guide Generator — Tạo ma trận tương thích runtime, plugin, project schema và migration.
+967. Upgrade Path Simulator — Mô phỏng nâng cấp từ phiên bản cũ qua từng migration trong workspace tạm.
+968. Downgrade Safety Analyzer — Xác định dữ liệu hoặc cấu hình không thể downgrade an toàn trước khi hạ phiên bản.
+969. Deprecation Usage Inventory — Liệt kê nơi còn dùng API deprecated và đường thay thế được hỗ trợ.
+970. Feature Lifecycle Registry — Theo dõi trạng thái experimental, beta, stable và retired của từng tính năng.
+971. First-Run Setup Diagnostics — Kiểm tra quyền, runtime, storage và cấu hình ở lần mở đầu với hướng dẫn sửa cụ thể.
+972. Guided Setup Resume State — Lưu tiến độ onboarding để tiếp tục sau khi đóng app mà không lặp bước hoàn tất.
+973. Contextual Help Anchor Map — Liên kết trợ giúp với màn hình và control cụ thể, tránh mở tài liệu chung chung.
+974. Keyboard Shortcut Conflict Resolver — Phát hiện shortcut trùng giữa host, editor và plugin, cho phép đổi mapping.
+975. Command Palette Discoverability Audit — Kiểm tra lệnh thiếu tên dễ tìm, alias và mô tả ngắn.
+976. Empty-State Action Quality Check — Đánh giá empty state có giải thích nguyên nhân và hành động tiếp theo phù hợp.
+977. Undo History Semantic Grouping — Gom thao tác liên quan thành nhóm undo dễ hiểu và tránh undo nửa chừng.
+978. Undo/Redo Consistency Tester — Kiểm tra chuỗi undo/redo trên state editor, file và cấu hình.
+979. Clipboard Format Sanitizer — Làm sạch HTML clipboard và giữ plain text fallback để giảm rủi ro paste độc hại.
+980. Drag-and-Drop Payload Validator — Xác minh loại file, kích thước và đường dẫn trước khi xử lý payload kéo thả.
+981. File Association Conflict Resolver — Phát hiện nhiều editor hoặc plugin cùng nhận một extension và cho chọn handler.
+982. Workspace Template Provenance — Ghi nguồn, phiên bản và license của template được dùng để tạo project.
+983. Template Variable Schema — Kiểm tra biến template, kiểu dữ liệu, giá trị mặc định và escape trước khi render.
+984. Template Preview Isolation — Render template trong vùng cô lập để nội dung không thực thi quyền ngoài dự kiến.
+985. Project Bootstrap Rollback — Hoàn tác scaffold nếu tạo project thất bại giữa chừng, giữ lại log chẩn đoán.
+986. Sample Project Health Gate — Kiểm tra project mẫu build, test và khớp tài liệu trước khi phát hành.
+987. Starter Project Size Budget — Theo dõi kích thước và dependency mặc định của template để tránh scaffold quá nặng.
+988. Workspace Migration Assistant — Chuyển cấu trúc project cũ sang schema mới bằng plan, preview và rollback.
+989. Migration Idempotency Test — Xác minh chạy lại migration không nhân đôi hoặc làm hỏng dữ liệu.
+990. Schema Compatibility Contract — Kiểm tra schema producer/consumer tương thích trong giai đoạn chuyển đổi.
+991. Runtime Error Boundary Coverage — Đảm bảo vùng UI quan trọng có error boundary và đường phục hồi rõ ràng.
+992. Recovery Action Playbooks — Gắn lỗi thường gặp với bước khôi phục có kiểm soát, điều kiện tiên quyết và cảnh báo.
+993. Self-Diagnostic Bundle Builder — Tạo gói chẩn đoán gồm phiên bản, capability và log đã lọc; người dùng xem trước trước export.
+994. Support Bundle Expiration — Đặt thời hạn và xóa tự động cho gói hỗ trợ tạm thời sau khi hết nhu cầu.
+995. Consent-Aware Diagnostics — Chỉ thu thập diagnostics theo lựa chọn consent, có thể xem và tắt từng nhóm.
+996. Local-Only Privacy Mode — Tắt kết nối ngoài không thiết yếu và chỉ rõ tính năng nào cần mạng để hoạt động.
+997. Network Dependency Inventory — Liệt kê request ngoài theo domain, mục đích, module gọi và trạng thái policy.
+998. External Service Degradation Mode — Cung cấp trạng thái suy giảm khi dịch vụ ngoài lỗi, giữ phần local hoạt động nếu có thể.
+999. Graceful Shutdown Coordinator — Dừng task, flush dữ liệu và đóng worker theo thứ tự để tránh mất dữ liệu.
+1000. Platform Capability and Policy Registry — Tập trung khai báo capability, permission, fallback và giới hạn theo nền tảng; làm nguồn chuẩn cho UI và kiểm thử.
