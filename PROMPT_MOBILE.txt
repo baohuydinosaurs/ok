@@ -766,6 +766,297 @@ ACCEPTANCE / VERIFICATION GATES FOR SESSION 04
 - Session 04 is APPROVED + DOCUMENTED only. Do not mark any feature IMPLEMENTED or VERIFIED until actual implementation and tests prove it.
 
 
+
+
+250 APPROVED PROPOSALS — SESSION 05 (DEVELOPER EXPERIENCE, RUNTIME, UI FRAMEWORK AND TOOLING)
+Status: APPROVED + DOCUMENTED; NOT IMPLEMENTED or VERIFIED until built and tested.
+Decision: The project owner approved all 250 proposals, IDs 251–500, as the complete Session 05 inventory. Include the same feature inventory and project semantics in MOBILE, BALANCED and ULTRA; only implementation strategy, capability adapters, resource budgets and fallbacks may differ.
+
+A. DEVELOPER EXPERIENCE & CODE INTELLIGENCE
+251. Advanced Code Editor — Trình soạn thảo mã nguồn nâng cao.
+252. Syntax Highlighting Engine — Tô màu cú pháp đa ngôn ngữ.
+253. Code Folding — Thu gọn khối mã.
+254. Multi-Cursor Editing — Chỉnh sửa nhiều vị trí cùng lúc.
+255. Minimap Navigation — Bản đồ thu nhỏ mã nguồn.
+256. Command Palette — Bảng lệnh tìm kiếm và thực thi nhanh.
+257. Keyboard Shortcut Manager — Quản lý phím tắt tùy chỉnh.
+258. Editor Split View — Chia màn hình chỉnh sửa.
+259. Tabs and Editor Groups — Quản lý tab và nhóm trình soạn thảo.
+260. Distraction-Free Writing Mode — Chế độ viết code tập trung.
+261. IntelliSense Engine — Gợi ý mã theo ngữ cảnh.
+262. Autocomplete Provider System — Hệ thống nhà cung cấp tự động hoàn thành.
+263. Hover Documentation — Hiển thị tài liệu khi rê chuột.
+264. Go to Definition — Đi đến định nghĩa.
+265. Find All References — Tìm mọi vị trí tham chiếu.
+266. Rename Symbol — Đổi tên biến và symbol an toàn.
+267. Import Organizer — Tự sắp xếp và quản lý import.
+268. Code Snippet Manager — Quản lý đoạn mã mẫu.
+269. Emmet Support — Hỗ trợ viết nhanh HTML và CSS.
+270. Language Server Integration — Tích hợp Language Server Protocol.
+271. Integrated Terminal — Terminal tích hợp.
+272. Terminal Session Manager — Quản lý nhiều phiên terminal.
+273. Task Runner — Chạy lệnh và tác vụ tùy chỉnh.
+274. Debug Console — Bảng điều khiển gỡ lỗi.
+275. Breakpoint Manager — Quản lý điểm dừng.
+276. Step Debugging — Gỡ lỗi từng bước.
+277. Variable Inspector — Theo dõi giá trị biến.
+278. Call Stack Viewer — Xem ngăn xếp lời gọi.
+279. Exception Inspector — Phân tích ngoại lệ.
+280. Debug Configuration Profiles — Cấu hình phiên gỡ lỗi.
+281. Static Code Analyzer — Phân tích mã tĩnh.
+282. Code Linter Integration — Tích hợp công cụ lint.
+283. Formatter Engine — Định dạng mã tự động.
+284. Code Quality Rules — Bộ quy tắc chất lượng mã.
+285. Dead Code Detector — Phát hiện mã không được sử dụng.
+286. Duplicate Code Detector — Phát hiện đoạn mã trùng lặp.
+287. Circular Dependency Detector — Phát hiện phụ thuộc vòng.
+288. Type Checking Integration — Tích hợp kiểm tra kiểu dữ liệu.
+289. Security Code Scanner — Quét rủi ro bảo mật mã nguồn.
+290. Code Complexity Analyzer — Phân tích độ phức tạp mã.
+291. Unit Test Runner — Chạy kiểm thử đơn vị.
+292. Test Explorer — Trình duyệt bộ kiểm thử.
+293. Test Coverage Viewer — Hiển thị độ bao phủ kiểm thử.
+294. Visual Regression Testing — Kiểm thử sai khác hình ảnh.
+295. Browser Automation Testing — Tự động hóa kiểm thử trình duyệt.
+296. API Testing Workbench — Môi trường kiểm thử API.
+297. Mock Data Generator — Tạo dữ liệu giả phục vụ kiểm thử.
+298. Test Report Dashboard — Bảng báo cáo kiểm thử.
+299. Continuous Integration Checks — Kiểm tra tích hợp liên tục.
+300. Code Quality Gate — Cổng kiểm soát chất lượng trước phát hành.
+
+B. RUNTIME & APPLICATION ARCHITECTURE
+301. Application Runtime Manager — Quản lý môi trường thực thi ứng dụng.
+302. Runtime Profile Switcher — Chuyển đổi cấu hình runtime.
+303. Multi-Runtime Support — Hỗ trợ nhiều môi trường chạy.
+304. Runtime Dependency Resolver — Phân giải phụ thuộc runtime.
+305. Module Loader — Bộ nạp module.
+306. Dynamic Module Reload — Tải lại module khi đang chạy.
+307. Hot Module Replacement — Thay module không cần khởi động lại toàn bộ.
+308. Application Lifecycle Manager — Quản lý vòng đời ứng dụng.
+309. Process Manager — Quản lý tiến trình.
+310. Background Task Manager — Quản lý tác vụ nền.
+311. Worker Thread Manager — Quản lý worker thread.
+312. Web Worker Integration — Tích hợp Web Worker.
+313. Service Worker Manager — Quản lý Service Worker.
+314. Message Bus — Hệ thống truyền thông điệp giữa module.
+315. Event System — Hệ thống sự kiện nội bộ.
+316. Plugin Runtime Sandbox — Môi trường cách ly plugin.
+317. Plugin API Registry — Danh mục API dành cho plugin.
+318. Plugin Permission Manager — Quản lý quyền plugin.
+319. Plugin Compatibility Checker — Kiểm tra tương thích plugin.
+320. Plugin Lifecycle Manager — Quản lý vòng đời plugin.
+321. Application State Manager — Quản lý trạng thái ứng dụng.
+322. Global State Inspector — Kiểm tra trạng thái toàn cục.
+323. State Persistence Layer — Lớp lưu trạng thái.
+324. Undo/Redo Transaction Engine — Bộ xử lý giao dịch hoàn tác và làm lại.
+325. Command Execution History — Lịch sử thực thi lệnh.
+326. Application Configuration Center — Trung tâm cấu hình ứng dụng.
+327. Feature Flag Manager — Quản lý bật/tắt tính năng.
+328. Capability Detection Engine — Phát hiện khả năng thiết bị và trình duyệt.
+329. Fallback Strategy Manager — Quản lý phương án dự phòng.
+330. Runtime Compatibility Matrix — Ma trận tương thích runtime.
+331. Crash Detection Engine — Phát hiện sự cố ứng dụng.
+332. Crash Report Viewer — Trình xem báo cáo sự cố.
+333. Runtime Log Explorer — Trình khám phá nhật ký runtime.
+334. Structured Logging System — Hệ thống nhật ký có cấu trúc.
+335. Log Filtering and Search — Lọc và tìm kiếm nhật ký.
+336. Runtime Metrics Collector — Thu thập chỉ số runtime.
+337. Memory Leak Detector — Phát hiện rò rỉ bộ nhớ.
+338. Resource Lifecycle Tracker — Theo dõi vòng đời tài nguyên.
+339. Application Recovery Manager — Khôi phục ứng dụng sau sự cố.
+340. Safe Mode Launcher — Khởi chạy chế độ an toàn.
+341. Application Startup Profiler — Phân tích hiệu năng khởi động.
+342. Runtime Performance Inspector — Kiểm tra hiệu năng runtime.
+343. API Compatibility Layer — Lớp tương thích API.
+344. Module Dependency Graph — Đồ thị phụ thuộc module.
+345. Circular Import Resolver — Hỗ trợ xử lý import vòng.
+346. Application Service Registry — Đăng ký dịch vụ ứng dụng.
+347. Dependency Injection Container — Bộ tiêm phụ thuộc.
+348. Configuration Schema Validator — Kiểm tra cấu trúc cấu hình.
+349. Runtime Permission Gateway — Cổng kiểm soát quyền runtime.
+350. Application Diagnostics Center — Trung tâm chẩn đoán ứng dụng.
+
+C. UI FRAMEWORK & INTERACTION SYSTEMS
+351. Design System Manager — Quản lý hệ thống thiết kế.
+352. Component Library — Thư viện thành phần giao diện.
+353. Visual Component Inspector — Kiểm tra component trực quan.
+354. Component State Preview — Xem trước trạng thái component.
+355. Responsive Layout Engine — Bộ máy bố cục responsive.
+356. Constraint-Based Layout — Bố cục theo ràng buộc.
+357. Grid Layout Designer — Thiết kế bố cục dạng lưới.
+358. Flex Layout Inspector — Kiểm tra Flexbox.
+359. Breakpoint Editor — Chỉnh sửa breakpoint.
+360. Viewport Simulator — Mô phỏng kích thước màn hình.
+361. Device Preview Profiles — Hồ sơ xem trước thiết bị.
+362. Touch Interaction Simulator — Mô phỏng tương tác cảm ứng.
+363. Gesture Recognition Layer — Lớp nhận diện cử chỉ.
+364. Drag-and-Drop Framework — Khung kéo thả.
+365. Context Menu Designer — Thiết kế menu ngữ cảnh.
+366. Modal and Dialog Manager — Quản lý hộp thoại.
+367. Notification Toast System — Hệ thống thông báo nổi.
+368. Tooltip and Popover Engine — Bộ máy tooltip và popover.
+369. Navigation Router — Bộ định tuyến điều hướng.
+370. Route Transition Manager — Quản lý chuyển cảnh điều hướng.
+371. Form Builder — Trình tạo biểu mẫu.
+372. Form Validation Engine — Bộ kiểm tra biểu mẫu.
+373. Input Mask Manager — Quản lý định dạng đầu vào.
+374. Rich Text Input System — Hệ thống nhập văn bản phong phú.
+375. Table and Data Grid — Bảng dữ liệu tương tác.
+376. Virtualized List Renderer — Hiển thị danh sách ảo hóa.
+377. Tree View Component — Thành phần cây phân cấp.
+378. Command Menu Builder — Trình tạo menu lệnh.
+379. Theme Token Manager — Quản lý token giao diện.
+380. Color Contrast Inspector — Kiểm tra độ tương phản màu.
+381. Animation Timeline Inspector — Kiểm tra timeline animation UI.
+382. Motion Preference Manager — Quản lý tùy chọn chuyển động.
+383. UI State Snapshot — Chụp trạng thái giao diện.
+384. Component Playground — Không gian thử nghiệm component.
+385. UI Regression Inspector — Kiểm tra hồi quy giao diện.
+386. CSS Scope Inspector — Kiểm tra phạm vi CSS.
+387. Style Conflict Detector — Phát hiện xung đột style.
+388. Asset Binding Inspector — Kiểm tra liên kết tài nguyên.
+389. Accessibility Tree Viewer — Xem cây accessibility.
+390. UI Event Inspector — Kiểm tra sự kiện giao diện.
+
+D. DATA, STORAGE & CONNECTIVITY
+391. Unified Data Access Layer — Lớp truy cập dữ liệu thống nhất.
+392. Local Database Manager — Quản lý cơ sở dữ liệu cục bộ.
+393. IndexedDB Inspector — Kiểm tra IndexedDB.
+394. File System Access Manager — Quản lý truy cập hệ thống tệp.
+395. Virtual File System — Hệ thống tệp ảo.
+396. Storage Quota Monitor — Theo dõi hạn mức lưu trữ.
+397. Cache Management Center — Trung tâm quản lý cache.
+398. Cache Invalidation Engine — Bộ vô hiệu hóa cache.
+399. Data Serialization Toolkit — Bộ công cụ tuần tự hóa dữ liệu.
+400. Schema Migration Manager — Quản lý di chuyển schema.
+401. Data Import Wizard — Trình nhập dữ liệu.
+402. Data Export Wizard — Trình xuất dữ liệu.
+403. CSV and JSON Data Studio — Không gian làm việc CSV và JSON.
+404. Data Transformation Pipeline — Pipeline biến đổi dữ liệu.
+405. Data Validation Workbench — Môi trường kiểm tra dữ liệu.
+406. Data Diff and Merge — So sánh và hợp nhất dữ liệu.
+407. Search Index Manager — Quản lý chỉ mục tìm kiếm.
+408. Full-Text Search Engine — Bộ tìm kiếm toàn văn.
+409. Offline Data Queue — Hàng đợi dữ liệu ngoại tuyến.
+410. Sync Conflict Resolver — Giải quyết xung đột đồng bộ.
+411. Network Request Inspector — Kiểm tra yêu cầu mạng.
+412. HTTP Client Workbench — Môi trường HTTP client.
+413. WebSocket Connection Manager — Quản lý kết nối WebSocket.
+414. Network Retry Controller — Điều khiển thử lại kết nối.
+415. Request Rate Limiter — Giới hạn tần suất yêu cầu.
+416. API Response Cache — Cache phản hồi API.
+417. Network Mocking Proxy — Proxy mô phỏng mạng.
+418. Connectivity Status Monitor — Theo dõi trạng thái kết nối.
+419. Offline Mode Controller — Điều khiển chế độ ngoại tuyến.
+420. Data Integrity Checker — Kiểm tra tính toàn vẹn dữ liệu.
+
+E. ACCESSIBILITY, LOCALIZATION & OPTIMIZATION
+421. Accessibility Audit Center — Trung tâm kiểm tra accessibility.
+422. Keyboard Navigation Analyzer — Phân tích điều hướng bàn phím.
+423. Screen Reader Compatibility — Tương thích trình đọc màn hình.
+424. ARIA Attribute Inspector — Kiểm tra thuộc tính ARIA.
+425. Focus Management System — Quản lý focus.
+426. Accessible Color Palette — Bảng màu dễ tiếp cận.
+427. Reduced Motion Support — Hỗ trợ giảm chuyển động.
+428. Text Scaling Controller — Điều khiển phóng to chữ.
+429. Localization Manager — Quản lý bản địa hóa.
+430. Translation Resource Editor — Chỉnh sửa tài nguyên dịch thuật.
+431. Language Switcher — Chuyển đổi ngôn ngữ.
+432. Locale Formatting Engine — Định dạng theo vùng.
+433. Right-to-Left Layout Support — Hỗ trợ bố cục phải sang trái.
+434. Translation Coverage Checker — Kiểm tra độ phủ bản dịch.
+435. Font Fallback Manager — Quản lý font dự phòng.
+436. International Input Support — Hỗ trợ nhập liệu quốc tế.
+437. Performance Budget Manager — Quản lý ngân sách hiệu năng.
+438. CPU Usage Profiler — Phân tích sử dụng CPU.
+439. GPU Usage Inspector — Kiểm tra sử dụng GPU.
+440. Frame Time Analyzer — Phân tích thời gian khung hình.
+441. Rendering Bottleneck Detector — Phát hiện nghẽn render.
+442. Network Waterfall Viewer — Xem biểu đồ tải mạng.
+443. Bundle Size Analyzer — Phân tích dung lượng bundle.
+444. Tree Shaking Inspector — Kiểm tra tree shaking.
+445. Lazy Loading Controller — Điều khiển tải lười.
+446. Image Optimization Pipeline — Pipeline tối ưu hình ảnh.
+447. Font Loading Optimizer — Tối ưu tải font.
+448. Memory Budget Monitor — Theo dõi ngân sách bộ nhớ.
+449. Battery-Aware Performance Mode — Chế độ hiệu năng nhận biết pin.
+450. Adaptive Quality Controller — Điều khiển chất lượng thích ứng.
+
+F. DOCUMENTATION, PACKAGING & DEVELOPER WORKFLOW
+451. API Documentation Generator — Tạo tài liệu API.
+452. Interactive Documentation Viewer — Trình xem tài liệu tương tác.
+453. Codebase Documentation Map — Bản đồ tài liệu codebase.
+454. Architecture Diagram Generator — Tạo sơ đồ kiến trúc.
+455. Module Relationship Visualizer — Trực quan hóa quan hệ module.
+456. README Generator — Tạo README.
+457. Developer Onboarding Guide — Hướng dẫn người phát triển mới.
+458. In-App Help Center — Trung tâm trợ giúp trong ứng dụng.
+459. Contextual Help Overlay — Lớp trợ giúp theo ngữ cảnh.
+460. Tutorial Builder — Trình tạo hướng dẫn.
+461. Interactive Code Examples — Ví dụ code tương tác.
+462. Sample Project Gallery — Thư viện dự án mẫu.
+463. Starter Project Generator — Tạo dự án khởi đầu.
+464. Project Scaffolding Engine — Bộ dựng cấu trúc dự án.
+465. Template Variable Resolver — Phân giải biến mẫu.
+466. Project Generator Profiles — Hồ sơ tạo dự án.
+467. Build Artifact Explorer — Trình khám phá sản phẩm build.
+468. Asset Bundling Manager — Quản lý đóng gói tài nguyên.
+469. Source Map Manager — Quản lý source map.
+470. Minification Controller — Điều khiển nén mã.
+471. Application Packaging Wizard — Trình đóng gói ứng dụng.
+472. Desktop Wrapper Integration — Tích hợp lớp bọc desktop tùy chọn.
+473. Portable Build Exporter — Xuất bản build portable.
+474. Browser Compatibility Test Matrix — Ma trận kiểm tra tương thích trình duyệt.
+475. Cross-Device Validation — Kiểm tra đa thiết bị.
+476. Installation Diagnostics — Chẩn đoán cài đặt.
+477. Update Package Manager — Quản lý gói cập nhật.
+478. Update Integrity Verifier — Xác minh tính toàn vẹn cập nhật.
+479. Release Channel Selector — Chọn kênh phát hành.
+480. Rollback Update Manager — Quản lý quay lui bản cập nhật.
+481. Developer Workspace Profiles — Hồ sơ không gian lập trình.
+482. Workspace Layout Presets — Bố cục workspace định sẵn.
+483. Session Restore Manager — Khôi phục phiên làm việc.
+484. Recent Workspace History — Lịch sử workspace gần đây.
+485. Developer Activity Timeline — Dòng thời gian hoạt động lập trình.
+486. Personal Productivity Dashboard — Bảng điều khiển năng suất cá nhân.
+487. Focus Session Timer — Bộ hẹn giờ phiên tập trung.
+488. Task-to-Code Linker — Liên kết công việc với mã nguồn.
+489. Commit Message Assistant — Trợ lý soạn commit message theo mẫu.
+490. Change Impact Analyzer — Phân tích tác động thay đổi.
+491. Architecture Decision Records — Quản lý hồ sơ quyết định kiến trúc.
+492. Technical Debt Tracker — Theo dõi nợ kỹ thuật.
+493. Refactoring Planner — Lập kế hoạch tái cấu trúc.
+494. Safe Refactoring Preview — Xem trước tái cấu trúc an toàn.
+495. Developer Environment Health Check — Kiểm tra sức khỏe môi trường phát triển.
+496. Toolchain Version Manager — Quản lý phiên bản toolchain.
+497. Workspace Cleanup Assistant — Hỗ trợ dọn dẹp workspace.
+498. Unused Asset Detector — Phát hiện tài nguyên không dùng.
+499. Project Consistency Auditor — Kiểm tra tính nhất quán dự án.
+500. Developer Experience Control Center — Trung tâm điều khiển trải nghiệm lập trình.
+
+CROSS-SESSION ARCHITECTURE, FEASIBILITY, SECURITY, COST AND INTEGRATION REVIEW
+- Decision/status: the project owner approved all 250 proposals, IDs 251–500. They are APPROVED + DOCUMENTED only. This approval authorizes design and documentation, not a claim that source code exists, a feature is implemented, or a test passed. Keep IMPLEMENTED and VERIFIED as separate evidence-based states.
+- Product architecture: implement this session as a coherent developer platform, not 250 isolated screens. Separate editor UI, language intelligence adapters, runtime adapters, debugging, test orchestration, UI component tooling, data/storage, network diagnostics, accessibility, performance analysis, documentation, packaging and workspace services behind versioned interfaces. Reuse shared services rather than duplicating them.
+- Cross-session integration: connect #251–300 with the existing project/task/Git/backup/build/release/health systems (#201–250); connect runtime, module, plugin, worker and permission services (#301–350) with the approved AI/agent governance systems (#101–150) and creative/render modules (#51–100 and #151–200); connect UI components (#351–390) to the existing multi-module navigation, creative canvas and profile-aware interface; connect local storage, data migration and network/offline tools (#391–420) to project snapshots, backups, collaboration and optional cloud sync; apply accessibility and adaptive performance controls (#421–450) to every module; connect documentation, scaffolding, build artifacts, packaging and workspace tools (#451–500) to the established release and deployment pipeline.
+- Single source of truth: retain one canonical project model, file/asset registry, dependency graph, permission policy, command/event system, settings schema, diagnostics pipeline and audit model. New inspectors and dashboards must read these shared services. Do not create parallel task systems, duplicate Git repositories, conflicting project state stores or incompatible asset registries.
+- Browser/runtime reality: a browser-only or standalone HTML page cannot arbitrarily spawn native OS processes, install toolchains, access every filesystem path, expose unrestricted terminal commands, or guarantee native debugging/LSP. Integrated Terminal, Process Manager, native toolchains, full LSP servers, desktop packaging and advanced process control require an explicitly installed local host/desktop bridge or optional backend with documented permissions. In browser-only mode, provide honest alternatives such as an in-app console, browser-supported APIs, Web Workers, constrained task runners, downloadable source and manual external-tool instructions. Never fake a native terminal or report simulated output as a real process.
+- Runtime and plugin safety: isolate untrusted plugins and project code with least privilege, explicit capability grants, filesystem/network boundaries, resource/time limits, cancellation and auditable actions. Do not rely on a UI-only sandbox claim; use a real isolation boundary appropriate to the host. Never auto-execute imported scripts, project tasks, build hooks or commands. Require explicit user action before execution, publishing, deleting, overwriting, installing dependencies or changing permissions.
+- Command/terminal security: prevent shell/command injection, argument confusion, path traversal, symlink escape, environment-variable leakage and unintended network egress. Use argument arrays and fixed executable allowlists where possible; validate working directories and paths; avoid shell interpolation; redact secrets from output/history/logs; require confirmation for destructive or privileged commands. Do not store credentials in browser storage, source files, Git, crash reports or terminal history.
+- Code intelligence and diagnostics: syntax highlighting may be local and deterministic; IntelliSense, references, rename, type checking, linting and deep navigation depend on parsers, language servers or compiler adapters. Declare language and version support explicitly. If an adapter is unavailable, degrade gracefully and label unavailable capabilities rather than fabricating results. Refactorings must preview diffs, preserve user edits and support undo/rollback.
+- Testing and CI: unit tests, browser automation, visual regression, API tests, coverage and CI require actual test frameworks/runners and environment setup. Local checks must remain available where practical; hosted CI is optional and must not become a mandatory paid dependency. Never fabricate coverage, test results, benchmark scores or CI status. Use PASSED / FAILED / NOT RUN and attach environment, command, version and evidence.
+- Storage and synchronization: default to local-first project data. Browser storage quotas and eviction behavior vary; IndexedDB and File System Access availability differ by browser/device. Monitor quota, handle permission revocation, transaction failures, interrupted writes, migrations and corruption. Use atomic writes or journaled recovery where possible. Offline queues must be idempotent; sync must detect conflicts and never silently overwrite newer user data. Cloud sync and WebSocket collaboration remain optional network services.
+- Network and API testing: disclose endpoints, methods, payloads and data leaving the device; protect against SSRF, CSRF, CORS mistakes, credential leakage, unsafe redirects, untrusted certificates and excessive retries. Rate-limit requests, apply timeouts/cancellation and redact tokens and personal data. Mock mode must be visibly distinguished from live requests.
+- UI/accessibility: share design tokens and components across modules. Preserve keyboard navigation, visible focus, semantic labels, screen-reader announcements, contrast, text scaling, reduced motion, touch target sizing and localization. Do not encode status by color alone. RTL and international input must not break project data or keyboard workflows.
+- Performance and resource budgets: profile actual CPU/GPU/memory/storage/network/frame time on declared devices. Use virtualization, lazy loading, caching with bounded eviction, worker offloading and cancellable jobs. Battery-aware/adaptive quality may lower optional visual detail but must not silently corrupt data or remove core controls. Do not promise that every language server, browser automation suite or 3D/editor workload can run on every mobile device.
+- Supply chain and updates: pin and inventory dependencies, record versions/licenses, verify package integrity/signatures where available, scan known vulnerabilities, avoid untrusted registries and provide rollback. Desktop wrappers and portable builds are optional adapters, not prerequisites for the browser-based core. Never claim an exported build is portable or secure without testing it on the target platform.
+- Privacy and telemetry: diagnostics, activity timelines, crash reports, code context, terminal output and API requests may contain source code, secrets or personal data. Keep diagnostics local by default; require opt-in before remote upload; provide redaction, retention and deletion controls. Do not silently transmit code or project files to language/model providers.
+- Zero-cost compatibility: all core editor, runtime, UI, storage, local diagnostics, documentation and local build workflows must avoid mandatory paid services. Open-source dependencies must be license-compatible and audited. Hosted CI, remote LSP, cloud databases, collaboration servers, commercial toolchains, desktop signing and hosted services may be optional only, with limits and alternatives disclosed. “0 đồng” excludes existing hardware, electricity, internet and optional third-party purchases.
+- Profile parity: MOBILE, BALANCED and ULTRA must retain the same approved feature inventory, project schema and core semantics. MOBILE uses compact/touch-first UI, conservative memory/CPU budgets, browser-safe capabilities and local lightweight checks; native terminal/process control must be marked unavailable unless a permitted host exists. BALANCED enables broader editor intelligence, background workers, practical test/build tooling and adaptive previews within measured limits. ULTRA enables richer indexing, parallel analysis, larger test/build workloads and deeper profiling only when actual hardware, APIs and toolchains support them. No profile may bypass security, privacy, permission or zero-cost rules.
+- Integration order: establish shared state/configuration, editor foundation, safe runtime/permissions, language adapters, diagnostics/testing, UI component tooling, storage/network integrity, accessibility/performance, then documentation/build/package/workspace productivity. Avoid implementing dependent screens before their underlying service exists.
+- Acceptance gates: (1) inventory and cross-profile feature parity; (2) editor editing/navigation/undo/redo and safe autosave; (3) language-adapter capability reporting; (4) explicit permission and sandbox tests for terminal/plugin/task execution; (5) runtime crash recovery and worker cancellation; (6) data migration, quota exhaustion, interrupted-write and corruption recovery; (7) offline queue idempotency and sync conflict tests; (8) UI keyboard/touch/screen-reader/contrast/reduced-motion/localization checks; (9) CPU/GPU/memory/battery/network measurements on named devices; (10) test runner, coverage and CI evidence; (11) dependency/license/update integrity and rollback; (12) export/package/browser compatibility tests. Mark each PASSED, FAILED or NOT RUN with reproducible evidence.
+- Priority sequencing: foundations and safe editing first (#251–280, #301–330, #321–350); static analysis and testing next (#281–300); shared UI framework (#351–390); local data integrity and network/offline (#391–420); accessibility and profiling (#421–450); documentation, build/package and workspace productivity (#451–500). This is a planning order, not a claim of implementation.
+- MOBILE-specific implementation: optimize for touch-first editing, compact panels, short lists, low memory, limited background concurrency and responsive fallback. Keep editor, project inspection, local persistence, basic diagnostics and local test workflows discoverable. Do not promise a native terminal, process manager, desktop wrapper, full language server or heavyweight browser automation in a mobile browser; expose those only through a user-installed, permissioned host or mark them unavailable. Prefer Web Workers and incremental parsing where supported; pause/cancel work under memory, battery or thermal pressure. Preserve the same project format and feature inventory as other profiles.
+
 GLOBAL POLICY — ZERO-COST / NO MANDATORY PAID DEPENDENCIES
 Status: USER-APPROVED POLICY. Applies to the entire NEON TRINER project and all profiles: MOBILE, BALANCED and ULTRA.
 
