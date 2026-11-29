@@ -578,3 +578,106 @@ ACCEPTANCE / VERIFICATION GATES FOR SESSION 03
 - Benchmark quality with versioned datasets and report methodology, model versions and uncertainty; never invent scores.
 - Record actual provider/model/API, environment, measured costs/latency and test evidence where available. Mark PASSED, FAILED or NOT RUN.
 - Session 03 is APPROVED + DOCUMENTED only. Do not mark any proposal IMPLEMENTED or VERIFIED until real integrations and tests prove it.
+
+
+50 APPROVED PROPOSALS — SESSION 04 (CREATIVE WORKSPACE & PRODUCTION PIPELINE)
+Status: APPROVED + DOCUMENTED; NOT IMPLEMENTED or VERIFIED until built and tested.
+Decision: Project owner approved all proposals 151–200. Add the complete feature inventory to MOBILE, BALANCED and ULTRA. Preserve all existing requirements and approved sessions 01–03. The approved list is the complete 50-item Session 04 inventory.
+
+A. CREATIVE WORKSPACE
+151. Universal Creative Canvas — unified creative workspace.
+152. Multi-Layer Canvas — layered editing.
+153. Node-Based Creative Editor — node-based editing.
+154. Visual Workflow Composer — visual workflow composition.
+155. Asset Browser — browse project assets.
+156. Asset Tagging — tag assets.
+157. Asset Collections — asset collections.
+158. Asset Metadata Editor — edit asset metadata.
+159. Asset Dependency Graph — visualize asset dependencies.
+160. Asset Versioning — version asset files.
+
+B. DESIGN AND IMAGE CREATION
+161. Prompt-to-Project — generate project structure from a prompt; this is a project-structure assistant and does not imply AI is mandatory.
+162. Project Template Builder — build project templates.
+163. Creative Preset Marketplace — manage/discover presets; marketplace distribution requires licensing, moderation and trust controls.
+164. Style Transfer Workspace — style transformation workspace; implementation may use deterministic filters or optional model integrations, and must disclose which.
+165. Color Palette Generator — generate color palettes using deterministic algorithms.
+166. Typography Studio — typography workspace.
+167. Logo and Brand Kit Builder — brand identity assets.
+168. Layout Composition Assistant — layout guidance using rules/constraints; optional AI may be added but is not required.
+169. Image Composition Editor — image composition editing.
+170. Vector Shape Editor — vector shape editing.
+
+C. 3D ASSETS AND SCENE PIPELINE
+171. Procedural Pattern Studio — procedural pattern generation.
+172. Texture Baking Tool — bake textures.
+173. Material Library Manager — manage materials.
+174. 3D Asset Import Pipeline — import 3D assets.
+175. 3D Asset Export Pipeline — export 3D assets.
+176. Model Preview and Inspection — preview and inspect models.
+177. UV Inspection Workspace — inspect UVs.
+178. Mesh Optimization Tool — optimize meshes.
+179. Scene Assembly Workspace — assemble scenes.
+180. Scene Template Library — scene templates.
+
+D. ANIMATION, AUDIO AND VIDEO
+181. Animation Clip Library — animation clip library.
+182. Motion Capture Import — import motion-capture data.
+183. Animation Retargeting — retarget animation between rigs.
+184. Audio Asset Library — audio asset library.
+185. Audio Waveform Editor — edit audio waveforms.
+186. Sound Effect Designer — design sound effects.
+187. Voiceover Timeline — voiceover timeline.
+188. Subtitle and Caption Editor — subtitle/caption editing.
+189. Storyboard Builder — storyboard creation.
+190. Shot List Manager — manage shot lists.
+191. Cinematic Sequence Editor — edit cinematic sequences.
+192. Video Timeline Composer — compose video timelines.
+193. Transition Designer — design transitions.
+194. Render Queue Manager — manage render queues.
+195. Batch Export Manager — batch export.
+196. Export Profile Presets — reusable export settings.
+197. Project Packaging Tool — package projects.
+198. Creative Review Workspace — review creative work.
+199. Feedback Annotation Layer — annotate feedback.
+200. Final Delivery Checklist — final delivery checklist.
+
+FEASIBILITY, SECURITY, ASSET RIGHTS, COST, LIBRARY/API DEPENDENCIES AND ARCHITECTURE REVIEW
+- Overall feasibility: all 50 are feasible as a staged, modular creative-production suite. Complexity varies substantially: canvas/editor foundations, asset indexing, timeline/render pipeline and import/export reliability are foundational; marketplace, motion capture, advanced baking and multi-format packaging are later-stage features.
+- Engine-first principle for creative/video work: 2D/3D drawing, procedural graphics, shaders, particles, animation, compositing, timeline editing, audio mixing and video rendering must be provided by NEON TRINER's own deterministic creative/runtime pipeline or explicitly integrated media libraries. They do not require AI. AI is optional assistance only and must never be a prerequisite to open, edit, preview, render or export projects.
+- Video introduction production: build the intro video from the website's own scene/animation systems, timeline, camera, typography, transitions, audio and render/export pipeline. A video editor/timeline and renderer are required; an AI agent or paid AI API is not. Preserve the separately requested 20-minute cinematic introduction as its own production deliverable, with the three performance profiles and three render-quality levels already specified elsewhere. Do not replace it with a still image, landing page, storyboard alone or a short teaser.
+- Asset formats: define supported formats and versioned import/export adapters. Validate file signatures and actual contents rather than trusting extensions or MIME declarations. Treat imported project files, models, textures, fonts, audio, video, scripts and archives as untrusted input.
+- Resource and parser safety: protect against malformed files, decompression bombs, huge dimensions, pathological mesh complexity, oversized textures, malicious metadata, parser vulnerabilities and memory exhaustion. Apply file-size, dimension, duration, polygon/vertex, decompression, recursion and time limits; isolate risky parsers where practical.
+- Script/plugin safety: never execute scripts, shaders, project macros, expressions or plugin code merely because an asset was imported. Require explicit user action, sandboxing, capability restrictions, filesystem/network boundaries, timeouts and clear permission prompts. Do not allow imported assets to silently load remote content.
+- Asset provenance and rights: record creator/source, license, attribution, acquisition date, permitted use, modification rights and redistribution constraints where known. Do not assume online assets, fonts, stock media, templates, presets, music, voice recordings or motion-capture data are free for commercial use. Provide license metadata, attribution/export reports and warnings for unknown or incompatible licenses.
+- Marketplace governance: if a preset marketplace is implemented, add publisher identity/verification appropriate to the product, review/moderation, malware scanning, content reporting, license metadata, version history, dependency disclosure, takedown and refund/support policies where applicable. Do not ship a marketplace as a trusted source by default.
+- Privacy: project assets and review comments may contain confidential work, faces, voices, location metadata or personal data. Keep local by default where feasible; disclose any cloud upload, telemetry, collaboration sharing or remote processing; provide opt-in, access control, retention/deletion and metadata stripping options. Do not upload a project to a third-party service without clear consent.
+- Fonts/audio/video: respect font embedding/subsetting licenses, music synchronization and distribution rights, voice/performer releases, subtitle rights and codec patent/licensing constraints where relevant. Avoid implying that a file can be redistributed merely because it can be imported.
+- Cost: native algorithms and local editing can avoid per-request AI API charges, but still consume development time, CPU/GPU, RAM, storage, electricity and rendering time. Third-party libraries may introduce license, support or commercial costs. Cloud rendering, storage, CDN, collaboration and marketplace infrastructure can incur usage fees; disclose estimates and allow local/offline alternatives where possible.
+- GPU and performance: use capability detection, adaptive resolution, texture/mesh budgets, LOD, culling, progressive previews, caching, background workers and cancellable jobs. Prevent render queue starvation, memory leaks and GPU context/resource leaks. Provide graceful CPU/reduced-quality fallbacks where feasible.
+- Interoperability: avoid locking project data to one renderer or editor. Use documented project schemas, stable IDs, versioned asset references, migration tools and explicit compatibility warnings. Preserve original source assets during destructive transformations; use non-destructive operations and undo/redo where appropriate.
+- Dependency management: isolate format adapters, codecs, render backends, font engines, audio engines and optional plugins behind interfaces. Pin and audit dependencies, track licenses/CVEs, update securely and avoid loading arbitrary remote packages. Confirm WebGL/WebGPU, browser, device and codec support before promising a feature.
+- Architecture conflicts: do not create a second competing asset registry, timeline, render queue, undo stack or project serializer if the existing core already owns that responsibility. Integrate new tools through shared services and common data models. Keep UI separate from importers, renderers, media codecs and storage.
+- Versioning and collaboration: versioning should be atomic, recoverable and distinguish source assets from derived caches. Concurrent edits need conflict handling; review annotations should reference stable object/time/asset IDs and survive supported migrations.
+- Accessibility and usability: support keyboard/touch workflows, undo/redo, autosave/recovery, clear progress, cancellation, readable errors, non-color-only indicators and usable controls at mobile sizes.
+
+CROSS-PROFILE IMPLEMENTATION RULES
+- MOBILE: prioritize touch-first editing, compact panels, smaller asset previews, bounded texture/mesh/audio/video sizes, background/cancellable operations, thermal/battery awareness and reduced-resolution previews. Expose capability-based feature limits rather than promising desktop-class rendering on every phone.
+- BALANCED: provide the default complete creative workflow with adaptive quality, practical asset budgets, background import/export, preview caching and stable undo/redo.
+- ULTRA: enable higher-resolution textures, complex scenes, advanced baking, larger timelines, higher-quality rendering and batch operations only when device/browser/GPU/memory capabilities permit. Avoid unbounded resource use.
+- All profiles: retain the same approved feature inventory and project compatibility. Quality/resource limits may differ transparently; do not silently remove or corrupt project content. AI is never required for the creative/video core.
+
+ACCEPTANCE / VERIFICATION GATES FOR SESSION 04
+- Define supported file formats, importer/exporter versions, project schema, migration behavior and compatibility matrix.
+- Test malformed and hostile assets, decompression bombs, oversized files, parser failures, metadata injection and resource exhaustion.
+- Verify imported scripts/macros/shaders/plugins do not execute without explicit approval and sandbox restrictions.
+- Verify license/provenance metadata, attribution output, unknown-license warnings and marketplace moderation/takedown flows if applicable.
+- Test privacy defaults, cloud-upload consent, metadata stripping, collaboration permissions, retention and deletion.
+- Test asset registry consistency, dependency graph accuracy, version rollback, undo/redo, autosave/recovery and project packaging.
+- Test timeline sync, audio/video drift, subtitle timing, transition boundaries, render cancellation, queue recovery, batch export and output integrity.
+- Benchmark CPU/GPU/RAM/storage/thermal use across MOBILE, BALANCED and ULTRA on declared target devices; document actual measurements, not assumed performance.
+- Verify deterministic/local creative functions work without AI provider credentials, internet access or paid AI APIs. Clearly identify any optional third-party or cloud dependency.
+- Test export profiles for resolution, frame rate, bitrate, codec/container compatibility, audio levels and color management; report unsupported codecs honestly.
+- Verify all three profiles open and preserve the same project schema and asset references.
+- Record actual supported formats, library versions/licenses, target environments, benchmark evidence and test outcomes. Mark each test PASSED, FAILED or NOT RUN.
+- Session 04 is APPROVED + DOCUMENTED only. Do not mark any feature IMPLEMENTED or VERIFIED until actual implementation and tests prove it.
