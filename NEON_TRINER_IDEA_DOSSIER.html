@@ -743,7 +743,8 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
   records.sort((a,b)=>a.id-b.id);
   const unique=new Map(records.map(r=>[r.id,r]));
   const data=[...unique.values()];
-  const duplicateIds=records.map(r=>r.id).filter((id,i,arr)=>arr.indexOf(id)!==i);\n  const missingIds=Array.from({length:550},(_,i)=>i+1).filter(id=>!unique.has(id));
+  const duplicateIds=records.map(r=>r.id).filter((id,i,arr)=>arr.indexOf(id)!==i);
+  const missingIds=Array.from({length:550},(_,i)=>i+1).filter(id=>!unique.has(id));
   const status=byId("proposal-status"), count=byId("proposal-count"), results=byId("proposal-results");
   const search=byId("proposal-search"), large=byId("large-filter"), small=byId("small-filter"), view=byId("view-mode");
   function filtered(){
