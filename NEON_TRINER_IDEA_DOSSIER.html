@@ -18,7 +18,7 @@ table{width:100%;border-collapse:collapse;margin:14px 0}td,th{padding:10px;borde
 footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:var(--muted)}
 
 :root{--accent2:#b6a0ff;--glow-opacity:.42;--surface-brightness:1}
-body{background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--cyan) calc(var(--glow-opacity)*100%),transparent),transparent 44%),radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--accent2) calc(var(--glow-opacity)*100%),transparent),transparent 42%),var(--bg)}
+body{background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--cyan) var(--glow-opacity),transparent),transparent 44%),radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--accent2) var(--glow-opacity),transparent),transparent 42%),var(--bg)}
 button,input,select{font:inherit}button{border:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--cyan) 18%,var(--panel)),color-mix(in srgb,var(--accent2) 18%,var(--panel)));color:var(--text);border-radius:10px;padding:9px 13px;cursor:pointer}button:hover{border-color:var(--cyan);filter:brightness(1.12)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 .explorer{border-color:var(--cyan);background:linear-gradient(130deg,color-mix(in srgb,var(--panel) 92%,var(--cyan)),color-mix(in srgb,var(--panel) 92%,var(--accent2)))}
 .explorer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}.explorer-actions{display:grid;gap:7px;min-width:220px}
@@ -731,7 +731,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
     root.querySelectorAll("ol").forEach(ol=>{
       const explicit=parseInt(ol.getAttribute("start")||"",10);
       if(Number.isFinite(explicit))cursor=explicit;
-      [...ol.querySelectorAll(":scope > li")].forEach(li=>{
+      [...ol.children].filter(li=>li.tagName==="LI").forEach(li=>{
         const id=cursor++;
         li.dataset.proposalId=String(id);
         const raw=(li.textContent||"").replace(/\s+/g," ").trim();
@@ -779,7 +779,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
     document.documentElement.style.setProperty("--accent2",t.b);
     document.documentElement.style.setProperty("--violet",t.b);
     document.documentElement.style.setProperty("--panel",t.panel);
-    const levels=[.12,.19,.26,.34,.42,.5,.58,.66];
+    const levels=["12%","19%","26%","34%","42%","50%","58%","66%"];
     document.documentElement.style.setProperty("--glow-opacity",String(levels[t.brightness]));
     byId("theme-bg").value=t.bg;byId("theme-a").value=t.a;byId("theme-b").value=t.b;byId("theme-panel").value=t.panel;
     byId("theme-brightness").value=t.brightness;byId("brightness-label").textContent="Mức "+String(t.brightness+1).padStart(2,"0")+"/08";
