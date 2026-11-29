@@ -711,3 +711,27 @@ Acceptance criteria:
 - Test graceful degradation when network access and optional providers are unavailable.
 - Reject any implementation that makes a paid service mandatory for a core feature without explicit user approval to revise this policy.
 - This policy is approved for documentation only; it does not mean any feature is implemented or verified.
+
+
+USER-APPROVED FILM CLARIFICATION — LIVE CODING DEMONSTRATION (02:00–05:00)
+This requirement refines the previously proposed generic website-overview segment. From 02:00 to 05:00, show a genuine live-coding demonstration in the actual NEON TRINER source-code page/module number 6 (the project's page/module identifier; do not invent a different page). This is a real product demonstration, not a prerecorded fake typing animation or a mockup.
+
+TIMED SHOT PLAN
+- 02:00–02:20: Open the real source-code page/module 6. Clearly show the actual code editor and its preview/output area.
+- 02:20–03:00: Write or edit real code that creates a visible 2D effect. The typing presentation speed may be increased, decreased or paused to fit the shot and frame composition. This is playback/presentation pacing only; it must not alter code semantics or falsify execution.
+- 03:00–03:40: Run the code and show the 2D effect appearing in the real preview/output.
+- 03:40–04:20: Write or edit real code that creates a visible 3D object, scene or effect, with actual depth and motion/lighting where supported. Show the code and its real preview.
+- 04:20–04:40: Demonstrate a genuine, intentionally introduced coding error; show the resulting error/diagnostic, identify and correct the cause. Do not fake an error or hide relevant diagnostics.
+- 04:40–04:55: Run again and show successful execution of both the 2D and 3D results. If the actual runtime cannot run both simultaneously, show two clearly identified successful runs rather than implying simultaneous execution.
+- 04:55–05:00: Brief cinematic close-up/transition using the real generated output.
+
+AUTHENTICITY AND IMPLEMENTATION RULES
+- The editor, Run action, runtime, preview, diagnostics and code changes must be real and connected to the actual application. No dead Run button, fabricated console, composited fake success state or stock footage presented as product functionality.
+- The code shown must be the code that generates the displayed 2D/3D output. Capture genuine execution from the application/browser. Do not claim automated repair unless an actual implemented repair feature performs it; manual correction is acceptable and should be shown honestly.
+- Any typing-speed control must be separate from runtime speed and must preserve the exact source content. It may control a scripted presentation/typing playback for the film, but the final source must be saved and actually executed.
+- Use a reproducible demo project and preserve a clean baseline so the intentional error can be introduced, diagnosed, corrected and rerun safely.
+- Do not expose secrets, personal data, private repository content or credentials in the recording. Use licensed/original assets and music.
+- Show actual results only. If page/module 6, live execution, 2D/3D rendering or diagnostics are not implemented at production time, label the segment as a clearly marked development preview or revise the shot; never imply an unimplemented capability is complete.
+- This 02:00–05:00 live-coding requirement takes precedence over any conflicting generic website-tour or film shot description for that time window. Preserve the overall film duration at exactly 20:00 and fit the other approved story beats into the remaining timeline without silently deleting approved requirements.
+- The three performance profiles (MOBILE, BALANCED, ULTRA) and three render-quality levels (Preview, High, Cinematic) remain available as previously specified, subject to actual hardware, codecs and render-time limits. Zero-cost policy remains in force: no mandatory paid AI, cloud, API, hosting, plugin or license dependency.
+- Status: APPROVED + DOCUMENTED only. This is not evidence that page/module 6, code execution, debugging, 2D/3D effects or the film have been implemented or verified.
