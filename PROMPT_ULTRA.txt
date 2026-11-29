@@ -230,6 +230,10 @@ Use original or properly licensed music/SFX. Create chapter-specific motifs with
 FILM DELIVERABLES
 Playable MP4/H.264, 16:9; 4K only when source/pipeline genuinely support it, otherwise high-quality 1080p. Also editable timeline/project when possible, asset manifest, subtitles, audio stems, render settings and truthful production report. Report actual duration, resolution, frame rate, codec, bitrate, color space and limitations. Suggested filename: NEON_TRINER_20MIN_[PROFILE]_[QUALITY]_v01.mp4. Do not upload secrets or unlicensed assets; consider Git LFS/release assets for large binaries.
 
+DREAMINA SUPERNOVA / OUTRO REQUIREMENT
+The Dreamina Supernova/outro concept is part of the approved visual-production brief. Plan it as the climactic Supernova/outro sequence and preserve continuity with NEON's palette, light motif, typography and final brand lockup. Use Dreamina only if the actual tool/account is available in the production environment. If unavailable, do not claim a Dreamina generation occurred; retain the approved visual direction, provide the exact production prompt/asset brief, and report the limitation. The final outro must use the exact NEON TRINER brand lockup specified below and remain readable.
+
+
 FILM WORKFLOW
 Inspect app/repo/assets; create production bible and exact timecoded shot list; create/license footage/assets; capture authentic app footage and label concepts; edit four connected chapters; record/edit narration and mix audio; create VI/EN subtitles; render; QA playback, duration, sync, black frames, glitches, subtitle timing, clipping, codec and metadata; report truthfully. If the MP4 cannot be rendered in the current environment, state plainly that it has not been rendered and deliver only the genuine project/timeline assets completed.
 
