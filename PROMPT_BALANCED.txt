@@ -1392,3 +1392,66 @@ Integration constraints for #601–650:
 - Record SELF-APPROVED + DOCUMENTED; do not upgrade IMPLEMENTED/VERIFIED without real code and evidence.
 
 650. API Documentation Example Runner — Chạy kiểm tra ví dụ request/response trong tài liệu API trên fixture hoặc mock local để phát hiện ví dụ sai contract. Acceptance: ví dụ được validate với OpenAPI/GraphQL schema khi có; external request bị tắt mặc định; kết quả có run ID và không lưu secret.
+
+
+651. Translation Memory Store — Lưu các cặp chuỗi nguồn/bản dịch đã được duyệt theo locale, context và phiên bản để tái sử dụng nhất quán. Acceptance: dữ liệu có nguồn và trạng thái duyệt; không tự áp dụng bản dịch cũ khi context thay đổi.
+652. Terminology Glossary Manager — Quản lý thuật ngữ sản phẩm, cách dịch được phép/cấm, biến thể và ghi chú theo locale. Acceptance: cảnh báo thuật ngữ không nhất quán trong nội dung được quét; không tự sửa văn bản.
+653. Pseudo-localization Generator — Tạo chuỗi giả lập có dấu, mở rộng độ dài và ký tự đặc biệt để kiểm tra layout trước khi dịch thật. Acceptance: dữ liệu giả được đánh dấu; có thể hoàn nguyên và không ghi đè resource gốc.
+654. Pluralization Rules Validator — Kiểm tra quy tắc số ít/số nhiều theo locale bằng ICU MessageFormat hoặc adapter tương thích. Acceptance: test đủ category mà locale yêu cầu; không áp dụng quy tắc tiếng Anh cho mọi ngôn ngữ.
+655. Locale Formatting Test Suite — Kiểm thử định dạng số, ngày, giờ và phần thập phân theo locale. Acceptance: test dùng fixture cố định và ghi rõ runtime/CLDR source; không nhầm định dạng hiển thị với chuyển đổi giá trị.
+656. RTL Layout Auditor — Kiểm tra bố cục right-to-left, thứ tự điều hướng và căn chỉnh thành phần cho ngôn ngữ RTL. Acceptance: báo cáo lỗi theo viewport/component; không tự đảo thứ tự dữ liệu hoặc icon mang ý nghĩa định hướng.
+657. Bidirectional Text Stress Tester — Tạo fixture trộn LTR/RTL, số, URL, dấu câu và placeholder để phát hiện lỗi BiDi. Acceptance: fixture không chứa dữ liệu người dùng; kết quả có thể tái lập.
+658. Font Fallback Coverage Analyzer — Phát hiện glyph thiếu và chuỗi phải dùng font fallback theo locale/script. Acceptance: phân biệt glyph thiếu với font fallback hợp lệ; không tải font bên ngoài khi chưa được cho phép.
+659. IME Composition Test Harness — Kiểm thử nhập liệu qua IME cho tiếng Việt, CJK và các hệ chữ có composition. Acceptance: không commit chuỗi trung gian thành nội dung cuối; hỗ trợ composition event và fallback được ghi rõ.
+660. Localization Resource Manifest — Tạo manifest key, namespace, locale, nguồn và phiên bản cho resource dịch. Acceptance: key ổn định và duy nhất; manifest có thể tái tạo từ nguồn, không trở thành registry cạnh tranh.
+661. Translation Change Impact Map — Liên kết thay đổi chuỗi với màn hình, component, screenshot và test chịu ảnh hưởng. Acceptance: impact chỉ dựa trên reference đã lập chỉ mục; đánh dấu phần chưa phân tích được.
+662. Translation Review Queue — Hàng đợi review bản dịch theo trạng thái draft, review, approved và rejected. Acceptance: lịch sử quyết định có người/nguồn và timestamp; không tự nâng draft thành approved.
+663. Translator Context Packager — Xuất chuỗi kèm screenshot, component name, giới hạn ký tự và mô tả ngữ cảnh. Acceptance: preview nội dung trước export; loại bỏ project secrets và dữ liệu người dùng.
+664. Localized Screenshot Comparator — So sánh screenshot giữa locale để phát hiện clipping, lệch baseline và thành phần bị mất. Acceptance: so sánh cùng viewport/font/render conditions; sai khác môi trường được ghi rõ.
+665. Text Expansion Stress Matrix — Kiểm thử UI với chuỗi dài hơn theo hệ số cấu hình để mô phỏng bản dịch mở rộng. Acceptance: hệ số có thể cấu hình; không coi một tỷ lệ mở rộng cố định là chuẩn cho mọi ngôn ngữ.
+666. Locale-specific Truncation Inspector — Phát hiện chuỗi bị cắt, ellipsis sai hoặc mất nội dung quan trọng theo locale. Acceptance: hiển thị vị trí và chuỗi gốc; không tự rút gọn bản dịch.
+667. Locale Route Resolver — Quản lý route/URL theo locale, fallback và canonical route. Acceptance: không tạo vòng redirect; URL không làm lộ dữ liệu nhạy cảm.
+668. Locale Preference Resolver — Xác định locale hiệu lực từ lựa chọn người dùng, project, workspace và browser preference theo thứ tự minh bạch. Acceptance: hiển thị nguồn quyết định; lựa chọn người dùng không bị browser override âm thầm.
+669. Regional Format Previewer — Xem trước format theo quốc gia/vùng cho số, ngày, giờ và đơn vị. Acceptance: preview chỉ thay cách trình bày; không sửa dữ liệu gốc.
+670. Time Zone and DST Scenario Lab — Kiểm thử timestamp qua timezone, daylight-saving transitions và ngày chuyển đổi. Acceptance: fixture dùng IANA time zone database khi có; phân biệt instant với local wall-clock time.
+671. Unicode Normalization Inspector — Phát hiện chuỗi khác dạng NFC/NFD/NFKC/NFKD có thể gây lỗi so sánh hoặc lưu trữ. Acceptance: chỉ đề xuất normalization; không tự biến đổi source text hoặc identifier.
+672. Grapheme-aware Cursor Test Suite — Kiểm thử selection, cursor và backspace với emoji, combining marks và grapheme cluster. Acceptance: thao tác không cắt đôi grapheme; kết quả phụ thuộc API được hỗ trợ phải được ghi rõ.
+673. Locale-aware Search Normalizer — Kiểm thử tìm kiếm có dấu, case folding và biến thể Unicode theo locale. Acceptance: giữ nguyên dữ liệu gốc; quy tắc bỏ dấu hoặc folding phải cấu hình được và không làm mất phân biệt cần thiết.
+674. Locale Collation Test Bench — So sánh thứ tự sắp xếp chuỗi theo locale và collation options. Acceptance: test chỉ rõ locale/options/runtime; không dùng thứ tự byte làm chuẩn ngôn ngữ.
+675. Transliteration Preview Adapter — Xem trước chuyển tự giữa hệ chữ khi adapter hỗ trợ. Acceptance: kết quả luôn được đánh dấu là gợi ý, giữ bản gốc và nêu rõ adapter/locale.
+676. Document Language Metadata Auditor — Kiểm tra lang, hreflang và language metadata ở document/component. Acceptance: phát hiện thiếu hoặc xung đột metadata; không suy đoán ngôn ngữ từ một vài từ ngắn.
+677. Screen Reader Language Boundary Checker — Phát hiện đoạn văn đổi ngôn ngữ nhưng thiếu language annotation phù hợp. Acceptance: báo cáo vị trí và ngữ cảnh; không giả lập kết quả của screen reader thực.
+678. Keyboard Layout Compatibility Matrix — Kiểm tra shortcut và ký tự nhập trên các layout bàn phím được khai báo. Acceptance: phân biệt physical key với produced character; shortcut xung đột có thể override có kiểm soát.
+679. Locale Fallback Graph — Hiển thị chuỗi fallback locale và phát hiện vòng lặp hoặc fallback không hợp lệ. Acceptance: graph có nguồn cấu hình; fallback cuối cùng luôn được xác định hoặc báo unavailable.
+680. Translation Key Lifecycle Auditor — Theo dõi key mới, đã dùng, deprecated và orphaned qua các phiên bản. Acceptance: chỉ đề xuất xóa key không tham chiếu; yêu cầu xác nhận và giữ migration note.
+681. Translation Import Validator — Kiểm tra file dịch nhập vào về schema, encoding, duplicate key, placeholder và locale. Acceptance: import có preview diff; file lỗi không làm thay đổi resource đang dùng.
+682. Localization Format Adapter Pack — Adapter cho JSON, PO, XLIFF và các định dạng phổ biến theo plugin interface. Acceptance: round-trip test bảo toàn key/context/plural metadata; license từng parser được rà soát.
+683. Translation Data Privacy Filter — Lọc secret, email, token và dữ liệu dự án không cần thiết khỏi gói gửi dịch. Acceptance: preview redaction trước export; không tự tải nội dung lên dịch vụ ngoài.
+684. Language Pack Version Manager — Quản lý phiên bản, nguồn, checksum và tương thích của language pack. Acceptance: pack không rõ nguồn bị cảnh báo; rollback về pack trước được hỗ trợ.
+685. Offline Language Pack Cache — Lưu language pack đã chọn để dùng offline với giới hạn dung lượng. Acceptance: cache có quota/eviction rõ; không xóa resource người dùng hoặc pack đang dùng khi chưa có fallback.
+686. Localization Cache Invalidation — Vô hiệu cache chuỗi dịch theo locale/resource version khi cập nhật. Acceptance: không hiển thị chuỗi stale sau khi commit resource mới; invalidation theo namespace có thể kiểm thử.
+687. Locale-aware Sorting and Pagination Tester — Kiểm thử thứ tự sắp xếp và ranh giới trang khi collation thay đổi theo locale. Acceptance: không tạo bản ghi trùng/mất giữa trang; cursor ổn định theo sort key.
+688. Locale Data Version Inspector — Hiển thị phiên bản ICU/CLDR/runtime data mà format/collation đang sử dụng khi có thể truy xuất. Acceptance: nguồn không khả dụng được ghi rõ; không suy đoán phiên bản.
+689. Message Format Placeholder Validator — Kiểm tra placeholder, named argument, type và escaping giữa source và translation. Acceptance: phát hiện thiếu/thừa/type mismatch; không thay placeholder bằng giá trị thật trong report.
+690. Date Boundary Fixture Library — Bộ fixture cho leap year, month-end, week boundary, locale calendar và DST. Acceptance: fixture có timezone/locale rõ; test deterministic và độc lập thời điểm chạy.
+691. Alternate Calendar Preview Adapter — Xem trước lịch không Gregorian khi runtime/adapter hỗ trợ. Acceptance: luôn hiển thị calendar system đang dùng; không đổi instant hoặc dữ liệu ngày gốc.
+692. Numbering System Previewer — Xem trước chữ số và numbering system theo locale. Acceptance: parse/format round-trip được test; không chuyển đổi giá trị số nội bộ thành chuỗi hiển thị lưu trữ.
+693. Measurement Unit Localization — Định dạng đơn vị đo theo locale và preference người dùng, tách conversion khỏi presentation. Acceptance: conversion dùng hệ số có nguồn; không tự đổi giá trị gốc khi chỉ đổi locale.
+694. Currency Display Formatter — Định dạng số tiền theo locale, currency code và precision rules mà không thực hiện giao dịch hay quy đổi tỷ giá. Acceptance: currency code luôn rõ; không suy ra currency chỉ từ ngôn ngữ.
+695. Address and Contact Format Preview — Xem trước cấu trúc địa chỉ/số điện thoại theo vùng qua adapter và dữ liệu giả. Acceptance: chỉ dùng fixture; không gửi hoặc xác thực dữ liệu liên hệ thật.
+696. Localized Validation Message Registry — Quản lý thông báo validation theo error code và locale. Acceptance: logic validation độc lập với text; fallback key và missing translation được báo rõ.
+697. Error Message Localization Mapper — Ánh xạ error taxonomy sang thông điệp localized nhưng giữ nguyên mã lỗi kỹ thuật. Acceptance: report/export vẫn chứa stable error code; không che mất chi tiết debug cần thiết.
+698. Language Switch State Preserver — Giữ route, tab, selection và vị trí làm việc khi đổi locale. Acceptance: state được phục hồi trong phạm vi hỗ trợ; không reset hoặc ghi đè dữ liệu đang chỉnh sửa.
+699. Localization Coverage Dashboard — Tổng hợp tỷ lệ key translated/reviewed/approved theo locale, namespace và release. Acceptance: công thức tính minh bạch; key deprecated và optional được phân loại riêng.
+700. Localization Release Gate — Chặn release khi thiếu locale bắt buộc, placeholder lỗi hoặc review chưa hoàn tất theo policy. Acceptance: gate có waiver có lý do/audit; không đánh dấu release đạt khi test bị bỏ qua.
+
+
+Integration constraints for #651–700:
+- Treat #540 Localization Completeness and existing locale/i18n services as canonical; this batch deepens their workflow and test coverage, not a second translation platform.
+- Keep source strings and project content local by default. Translation exports require preview, redaction and explicit user action; no mandatory paid translation API or cloud service.
+- Preserve original source text. Normalization, transliteration, translation replacement and key deletion are suggestions or explicit transactions with diff and rollback.
+- Use standards-based locale data/adapters where available; record locale, runtime, ICU/CLDR or adapter version and label unavailable metadata honestly.
+- Test Unicode, IME composition, RTL/BiDi, grapheme clusters, plural rules, date/time zones and formatting with deterministic fixtures. Do not claim screen-reader/browser behavior without testing the actual target.
+- MOBILE/BALANCED/ULTRA share the same capabilities and acceptance criteria. MOBILE uses compact reports, bounded fixture sets and on-demand screenshot tests; BALANCED runs standard locale matrices; ULTRA expands parallel locale/viewport matrices only within measured resource limits.
+- No feature may infer a user's identity, country or preferred language from sensitive content. Locale selection remains user-controllable and transparent.
+- Record SELF-APPROVED + DOCUMENTED only. IMPLEMENTED/VERIFIED require actual code and reproducible evidence.
