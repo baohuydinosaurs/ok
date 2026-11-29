@@ -1328,3 +1328,65 @@ Integration constraints for #551–600:
 - Default to offline/local-first. No mandatory cloud, paid API, paid AI, paid license or telemetry. Network access requires explicit action and policy permission.
 - MOBILE/BALANCED/ULTRA share identical feature inventory and acceptance criteria. Only resource budgets, concurrency, indexing depth, cache strategy and fallback may differ.
 - Record SELF-APPROVED + DOCUMENTED. Keep IMPLEMENTED and VERIFIED as NOT IMPLEMENTED / NOT VERIFIED until real code and test evidence exist.
+
+
+## LARGE SESSION 02 · SMALL SESSION 03 · PROPOSALS #601–650 (SELF-APPROVED)
+Status: SELF-APPROVED + DOCUMENTED; design approval is not implementation or verification evidence.
+601. Database Connection Profile Manager — Quản lý cấu hình kết nối database theo project và môi trường, lưu tham chiếu credential thay vì plaintext. Acceptance: Nghiệm thu: profile có scope và test connection; không kết nối khi chưa được người dùng yêu cầu.
+602. SQL Query Workbench — Không gian viết/chạy SQL qua adapter database được hỗ trợ, có lịch sử local và chế độ read-only mặc định. Acceptance: Nghiệm thu: query có timeout/cancel; destructive query yêu cầu xác nhận và adapter không hỗ trợ phải báo rõ.
+603. Query Explain Plan Viewer — Hiển thị execution plan do database trả về, phân tích scan/join/index mà không tự suy diễn số liệu. Acceptance: Nghiệm thu: lưu raw plan và nguồn DB/version; không giả lập plan khi adapter không hỗ trợ.
+604. Database Schema Browser — Duyệt database, schema, table, column, index và constraint theo quyền kết nối. Acceptance: Nghiệm thu: metadata có phân trang; không đọc row data nếu người dùng chỉ yêu cầu schema.
+605. Migration Diff Visualizer — So sánh schema hai revision và hiển thị migration SQL hoặc thay đổi cấu trúc dự kiến. Acceptance: Nghiệm thu: phân biệt destructive/non-destructive; preview trước export/apply.
+606. Data Dictionary Generator — Sinh data dictionary từ schema và mô tả do người dùng cung cấp, xuất Markdown/HTML. Acceptance: Nghiệm thu: mọi mô tả có nguồn; trường chưa có mô tả được ghi unknown, không bịa nghĩa.
+607. Entity Relationship Diagram Builder — Sinh ER diagram từ foreign key và metadata thật, cho phép bố trí và xuất SVG. Acceptance: Nghiệm thu: edge truy nguyên về constraint; quan hệ suy đoán phải có nhãn riêng.
+608. Query Parameter Binder — Quản lý tham số query có kiểu, validation và binding an toàn, tránh nối chuỗi SQL. Acceptance: Nghiệm thu: query dùng prepared parameters khi driver hỗ trợ; secret không ghi vào history.
+609. SQL Safety Linter — Phân tích query để cảnh báo full-table mutation, thiếu WHERE, DDL phá hủy và pattern rủi ro. Acceptance: Nghiệm thu: cảnh báo có vị trí và severity; không thay thế quyền hạn hoặc transaction safety của DB.
+610. Transaction Sandbox — Chạy thử transaction trên database sandbox/local clone và cho phép rollback trước commit. Acceptance: Nghiệm thu: trạng thái transaction rõ; không gọi sandbox là an toàn nếu thực tế dùng production connection.
+611. Seed Data Lifecycle Manager — Quản lý seed data có version, dependency và thứ tự áp dụng cho môi trường local/test. Acceptance: Nghiệm thu: seed lặp lại có kết quả xác định hoặc báo non-idempotent; không chạy tự động trên production.
+612. Data Masking Rule Studio — Định nghĩa quy tắc che/mã hóa dữ liệu nhạy cảm khi export fixture hoặc dataset test. Acceptance: Nghiệm thu: preview trước export; kiểm thử phát hiện giá trị gốc còn sót trong output.
+613. Dataset Version Snapshotter — Tạo snapshot dataset local theo checksum và metadata để tái lập test hoặc so sánh. Acceptance: Nghiệm thu: snapshot có size/quota; restore không ghi đè nếu chưa xác nhận.
+614. Data Diff Inspector — So sánh hai dataset theo key/schema và phân loại thêm, xóa, đổi giá trị. Acceptance: Nghiệm thu: xử lý null/encoding/type ổn định; dữ liệu lớn có streaming và giới hạn.
+615. CSV Import Type Profiler — Phân tích delimiter, encoding, header và kiểu dữ liệu dự kiến trước khi import CSV. Acceptance: Nghiệm thu: hiển thị confidence và các dòng ngoại lệ; không tự ép kiểu mất dữ liệu.
+616. CSV Export Format Presets — Preset xuất CSV theo delimiter, quote, newline, BOM, locale và null representation. Acceptance: Nghiệm thu: round-trip test cho Unicode và dấu phân cách; preview output trước ghi.
+617. Streaming CSV Processor — Đọc/ghi CSV theo stream hoặc chunk để xử lý file lớn với backpressure. Acceptance: Nghiệm thu: memory bounded theo chunk; cancel dọn temp file và không làm treo UI.
+618. JSON Lines Explorer — Duyệt JSONL theo dòng, lọc field, thống kê schema và hiển thị lỗi parse tại dòng cụ thể. Acceptance: Nghiệm thu: lazy loading cho file lớn; một dòng lỗi không làm mất các dòng hợp lệ khác.
+619. Columnar Data Adapter — Adapter tùy chọn cho định dạng columnar mở như Apache Arrow/Parquet qua thư viện local tương thích. Acceptance: Nghiệm thu: kiểm tra license/dependency và memory budget; không biến thành yêu cầu bắt buộc cho core.
+620. SQLite Database Inspector — Duyệt cấu trúc SQLite, pragma, table/index và thông tin file database local. Acceptance: Nghiệm thu: mở read-only mặc định; WAL và lock được xử lý minh bạch.
+621. SQLite Integrity Check Runner — Chạy integrity_check/quick_check theo yêu cầu và hiển thị lỗi có nguồn. Acceptance: Nghiệm thu: không tự sửa DB; cảnh báo backup trước mọi thao tác repair bên ngoài.
+622. Local Database Backup Scheduler — Lập lịch backup database local theo retention, dung lượng và thời điểm ít tải. Acceptance: Nghiệm thu: backup atomic khi khả thi; cảnh báo khi quota/permission thiếu và không xóa bản cuối cùng.
+623. Database Restore Drill — Thử restore backup vào thư mục/database tách biệt để kiểm tra khả năng phục hồi. Acceptance: Nghiệm thu: xác minh checksum và query smoke test; không ghi đè database gốc.
+624. Connection Pool Telemetry — Quan sát pool size, wait time, active/idle connection từ driver hỗ trợ. Acceptance: Nghiệm thu: chỉ hiển thị số liệu thật; adapter không có metric ghi unsupported.
+625. Credential Redaction Layer — Chuẩn hóa redaction cho connection string, SQL parameter, URL và log database. Acceptance: Nghiệm thu: test secret canary không xuất hiện trong logs/export/error reports.
+626. API Request Collection Manager — Lưu request HTTP thành collection có folder, biến và mô tả trong project local. Acceptance: Nghiệm thu: collection export không chứa credential; import hiển thị diff và nguồn.
+627. API Environment Profile Manager — Chuyển base URL và biến môi trường cho API collection theo profile, tách secret reference. Acceptance: Nghiệm thu: preview effective values; chặn gửi request nếu profile chưa được chọn rõ.
+628. API Authentication Flow Tester — Kiểm thử luồng auth được hỗ trợ như bearer, basic, API key và OAuth test config. Acceptance: Nghiệm thu: token được che và không lưu vào collection; không tự đăng nhập hay xin quyền ngầm.
+629. API Rate Limit Scenario Runner — Mô phỏng client request rate để kiểm tra phản hồi 429, Retry-After và backoff. Acceptance: Nghiệm thu: chạy trên mock/local endpoint mặc định; external target cần xác nhận.
+630. Sanitized Request Replay — Replay request đã redacted để tái hiện bug mà không phát lại cookie/token/PII. Acceptance: Nghiệm thu: replay bị chặn nếu còn secret chưa được xác nhận; diff response rõ ràng.
+631. GraphQL Schema Explorer — Duyệt GraphQL type, query, mutation và directive từ schema/introspection được cung cấp. Acceptance: Nghiệm thu: hiển thị nguồn/version schema; introspection network chỉ chạy khi được cho phép.
+632. GraphQL Operation Validator — Validate GraphQL operation với schema, kiểm tra field/type và giới hạn depth/complexity. Acceptance: Nghiệm thu: lỗi có vị trí; không tuyên bố kiểm tra runtime authorization.
+633. WebSocket Session Inspector — Quan sát frame, direction, timestamp, close code và payload đã redacted của WebSocket test. Acceptance: Nghiệm thu: giới hạn buffer; secret masking và pause/close hoạt động.
+634. Server-Sent Events Recorder — Ghi và phát lại SSE fixture local để kiểm thử client reconnect và event parsing. Acceptance: Nghiệm thu: fixture giữ event id/retry semantics; replay mặc định offline.
+635. HTTP Cache Behavior Simulator — Mô phỏng Cache-Control, ETag, If-None-Match và stale response cho test client. Acceptance: Nghiệm thu: tách simulator khỏi browser cache thật; case được seed và lặp lại.
+636. CORS Policy Inspector — Phân tích response/preflight fixture để giải thích origin, method, header và credentials policy. Acceptance: Nghiệm thu: phân biệt fixture với live response; không khẳng định CORS hợp lệ nếu thiếu header thực.
+637. Content Security Policy Analyzer — Phân tích CSP header/meta, phát hiện directive yếu và xung đột nguồn. Acceptance: Nghiệm thu: chỉ rõ directive và tác động; đề xuất không tự ghi policy vào project.
+638. Cookie Scope Inspector — Kiểm tra Domain, Path, Secure, HttpOnly, SameSite và expiry từ response/fixture. Acceptance: Nghiệm thu: cookie value luôn redacted; không đọc cookie HttpOnly từ browser storage.
+639. TLS Certificate Viewer — Hiển thị certificate chain, hostname, validity và issuer từ nguồn kết nối được hỗ trợ. Acceptance: Nghiệm thu: dữ liệu lấy từ TLS handshake thật hoặc file cung cấp; không giả định browser JS truy cập chain.
+640. DNS Resolution Inspector — Tra cứu DNS qua adapter hệ điều hành hoặc resolver người dùng chọn và ghi TTL/source. Acceptance: Nghiệm thu: phân biệt cache với live lookup; browser-only có thể đánh dấu unavailable.
+641. Proxy Configuration Manager — Quản lý proxy profile cho công cụ local host/API client, không thay đổi proxy hệ thống ngầm. Acceptance: Nghiệm thu: hiển thị phạm vi áp dụng và test connection; credential proxy được redacted.
+642. Network Waterfall Recorder — Ghi timing DNS/connect/TLS/TTFB/download từ browser performance hoặc local client telemetry. Acceptance: Nghiệm thu: metric có nguồn và độ chính xác; không tự tạo phase không được trình duyệt cung cấp.
+643. Offline Request Queue — Xếp hàng request được phép trì hoãn khi offline và replay theo policy khi online. Acceptance: Nghiệm thu: chỉ queue request idempotent hoặc có idempotency key; người dùng có thể xóa queue.
+644. Retry Policy Visualizer — Mô phỏng retry/backoff/jitter theo status và lỗi mạng trên timeline. Acceptance: Nghiệm thu: deterministic seed; giới hạn retry và deadline được hiển thị rõ.
+645. Circuit Breaker State Inspector — Quan sát trạng thái closed/open/half-open của circuit breaker theo service và cửa sổ thời gian. Acceptance: Nghiệm thu: trạng thái phản ánh runtime thật; inspector read-only, không tự reset.
+646. Network Payload Budget Guard — Đặt budget cho request/response payload và cảnh báo khi vượt ngưỡng theo endpoint. Acceptance: Nghiệm thu: đo byte thực hoặc ghi estimated; không chặn request production nếu chưa bật policy.
+647. API Pagination Test Harness — Kiểm thử cursor/offset pagination, page boundary, duplicate/missing record và total count. Acceptance: Nghiệm thu: fixture tái lập; phát hiện vòng lặp cursor và giới hạn page count.
+648. API Error Response Catalog — Thu thập error fixture đã redacted, nhóm theo status/code và liên kết contract. Acceptance: Nghiệm thu: không lưu token/PII; lỗi chưa phân loại vẫn giữ raw fixture có kiểm soát.
+649. API Test Report Exporter — Xuất kết quả API test, environment, collection version và evidence thành HTML/JSON/Markdown. Acceptance: Nghiệm thu: report chứa run ID, timestamp, skipped/failed; không ghi secret và phân biệt mock/live.
+
+Integration constraints for #601–650:
+- Database access is adapter-based and versioned; read-only by default, with timeout/cancel, prepared parameters, least privilege and no production target for sandbox/test.
+- Redact credentials, tokens, cookies, SQL parameters and sensitive payloads from logs, fixtures, replay and exports.
+- Network inspection must distinguish mock, fixture, browser performance API and live measurement. Never fabricate metrics without source.
+- Offline queues replay only idempotent requests or requests with idempotency keys. External targets require explicit confirmation and bounded traffic.
+- Prefer SQLite/local/open formats and compatible free dependencies. No mandatory hosted database, API SaaS, paid AI or telemetry.
+- MOBILE/BALANCED/ULTRA share features and acceptance criteria; only concurrency, chunk size, cache and resource limits differ.
+- Record SELF-APPROVED + DOCUMENTED; do not upgrade IMPLEMENTED/VERIFIED without real code and evidence.
