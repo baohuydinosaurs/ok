@@ -120,6 +120,30 @@
 .chapterView .neon-focus-target.neon-focused{transform:translateZ(90px) scale(1.055)}
 @media(hover:none){.neon-focus-target.neon-focused{transform:none}.neon-focus-target.neon-focused .neon-char{transform:none}}
 
+
+/* NEON TRINER EFFECT ENGINE · IMPLEMENTATION PASS 01 */
+#interface{transition:opacity .8s cubic-bezier(.2,.8,.16,1),filter .8s,transform .8s}
+#interface.page-departing{opacity:0;filter:blur(12px) brightness(1.8);transform:scale(1.08)}
+#chapterView{background:radial-gradient(ellipse at 50% 45%,#18283b 0,#0b101a 70%);transform:scale(.72);filter:blur(18px);transform-origin:50% 50%;will-change:transform,opacity,filter}
+#chapterView.active{transform:scale(1);filter:blur(0)}
+#chapterView .chapter-hero,#chapterView .chapter-body{opacity:0;transform:translateY(28px);transition:opacity .85s .25s,transform 1.05s .25s cubic-bezier(.2,.8,.16,1)}
+#chapterView.active .chapter-hero,#chapterView.active .chapter-body{opacity:1;transform:none}
+#transitionFX{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;display:grid;place-items:center;background:radial-gradient(circle at center,transparent 0 7%,#d8faff12 8%,#8ee8e055 9%,transparent 22%,#080b12 75%);transform:scale(.12);filter:blur(20px);transition:opacity .35s,transform 1.1s cubic-bezier(.16,1,.3,1),filter 1s}
+#transitionFX.active{opacity:1;transform:scale(1.8);filter:blur(0)}
+#transitionFX:before,#transitionFX:after{content:"";position:absolute;width:min(54vw,620px);aspect-ratio:1;border:1px solid #c9faff99;border-radius:50%;box-shadow:0 0 28px #8ee8e077,inset 0 0 28px #8ee8e044;animation:portalSpin 4s linear infinite}
+#transitionFX:after{width:min(40vw,460px);border-style:dashed;animation-direction:reverse;animation-duration:8s}
+@keyframes portalSpin{to{transform:rotate(360deg)}}
+.book-wrap{will-change:transform}
+#book{will-change:transform}
+#book:not(.open){animation:bookFloat 6s ease-in-out infinite}
+@keyframes bookFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+#book:not(.open) .cover-front{box-shadow:inset 0 0 0 7px #ffffff0a,inset 0 0 55px #bfc9db22,8px 12px 20px #0008,0 0 28px #dceaff18}
+#book:not(.open):hover{filter:drop-shadow(0 62px 55px #000c) drop-shadow(0 0 20px #dceaff22)}
+.chapter,.ctrl,.page-action{will-change:transform}
+.effect-reveal{animation:effectReveal .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes effectReveal{from{opacity:0;transform:translateY(34px) scale(.96);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){#transitionFX:before,#transitionFX:after{animation:none}#book:not(.open){animation:none}}
+
 </style>
 </head>
 <body>
@@ -140,7 +164,7 @@
 <nav id="bookControls" aria-label="Điều khiển sách"><button class="ctrl" id="prev">← Trang trái <kbd>A</kbd></button><button class="ctrl primary" id="intro">Giới thiệu <kbd>C</kbd></button><button class="ctrl" id="nextPage">Trang phải <kbd>B</kbd> →</button><span class="keyhint">A+B+C · MỞ WEBSITE</span><button class="ctrl" id="rateBtn">Đánh giá</button></nav>
 <section id="chapterView" aria-live="polite"><header class="chapter-top"><span>NEON TRINER / CHAPTER SPACE</span><button id="returnBook">↩ Trở lại cuốn sách</button></header><div id="chapterMount"></div></section>
 <section id="rating" aria-label="Đánh giá"><div class="rating-card"><div class="paper-mark">NEON TRINER · FEEDBACK</div><h2>Đánh giá trải nghiệm</h2><p>Chấm điểm riêng cho từng phần. Nhấn phím 1–5 hoặc chọn số sao bên dưới.</p><div id="ratingRows"></div><div class="rating-foot"><small id="ratingProgress">MỤC 1 / 3</small><button class="next" id="ratingNext">NEXT →</button></div></div></section>
-<div id="toast" role="status"></div>
+<div id="toast" role="status"></div><div id="transitionFX" aria-hidden="true"></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const $=s=>document.querySelector(s);
@@ -159,7 +183,35 @@ function say(s){toast.textContent=s;toast.classList.add('show');clearTimeout(say
 function openBook(){if(opened)return;opened=true;book.classList.add('open');document.body.classList.add('book-open');say('Sách đã mở · Chọn một chương để khám phá');}
 function flip(dir){if(!opened){openBook();return}const next=Math.max(0,Math.min(chapters.length, pageIndex+dir));if(next===pageIndex){say(dir>0?'Đã đến trang cuối':'Đây là trang đầu');return}pageIndex=next;const left=$('#leftLeaf'),right=$('#rightLeaf');const item=chapters[(pageIndex+chapters.length-1)%chapters.length];left.animate([{transform:'rotateY(0deg)',filter:'brightness(1)'},{transform:'rotateY('+ (dir>0?'-10deg':'10deg') +')',filter:'brightness(.8)'},{transform:'rotateY(0deg)',filter:'brightness(1)'}],{duration:820,easing:'cubic-bezier(.2,.8,.2,1)'});right.animate([{transform:'rotateY(0deg)',filter:'brightness(1)'},{transform:'rotateY('+ (dir>0?'10deg':'-10deg') +')',filter:'brightness(.82)'},{transform:'rotateY(0deg)',filter:'brightness(1)'}],{duration:820,easing:'cubic-bezier(.2,.8,.2,1)'});$('#leftLeaf').querySelector('h2').textContent=pageIndex===0?'Một không gian được tạo để đi xa hơn.':item.title;$('#rightLeaf').querySelector('h2').textContent=pageIndex===0?'Khám phá NEON TRINER.':chapters[pageIndex%chapters.length].title;say('Lật trang '+(pageIndex+1));}
 function renderChapters(){const list=$('#chapterList');chapters.forEach((c,i)=>{const b=document.createElement('button');b.className='chapter';b.innerHTML='<b>'+c.num+' · '+c.title+'</b><span>CHỌN CHƯƠNG ↗</span>';b.addEventListener('click',()=>openChapter(c.id));list.append(b)})}
-function openChapter(id){const c=chapters.find(x=>x.id===id);if(!c)return;chapterOpen=true;$('#chapterMount').innerHTML='<section class="chapter-hero" style="--chapter-accent:'+c.accent+';background:radial-gradient(ellipse at 85% 40%, '+c.accent+'22,transparent 45%),linear-gradient(120deg,'+c.tone+',#0b101a)"><div class="number">CHAPTER '+c.num+' / NEON TRINER</div><h1>'+c.title+'</h1><p>'+c.subtitle+' '+c.desc+'</p></section><section class="chapter-body">'+c.features.map((f,i)=>'<article class="feature" style="--chapter-accent:'+c.accent+'"><small>0'+(i+1)+' / FEATURE</small><h2>'+f[0]+'</h2><p>'+f[1]+'</p><div class="feature-art"><i class="orb"></i><i class="orb"></i><i class="orb"></i></div></article>').join('')+'</section>';chapterView.style.display='block';requestAnimationFrame(()=>chapterView.classList.add('active'));say('Đang mở chương '+c.num)}
+function openChapter(id){const c=chapters.find(x=>x.id===id);if(!c)return;chapterOpen=true;$('#chapterMount').innerHTML='<section class="chapter-hero" style="--chapter-accent:'+c.accent+';background:radial-gradient(ellipse at 85% 40%, '+c.accent+'22,transparent 45%),linear-gradient(120deg,'+c.tone+',#0b101a)"><div class="number">CHAPTER '+c.num+' / NEON TRINER</div><h1>'+c.title+'</h1><p>'+c.subtitle+' '+c.desc+'</p></section><section class="chapter-body">'+c.features.map((f,i)=>'<article class="feature" style="--chapter-accent:'+c.accent+'"><small>0'+(i+1)+' / FEATURE</small><h2>'+f[0]+'</h2><p>'+f[1]+'</p><div class="feature-art"><i class="orb"></i><i class="orb"></i><i class="orb"></i></div></article>').join('')+'</section>';runPageTransition(c);say('Đang mở chương '+c.num)}
+
+// PAGE-TO-WEBSITE TRANSITION ENGINE · camera push → old book fade → portal reveal → continued push → settle.
+let pageTransitionBusy=false;
+function runPageTransition(chapter){
+ if(pageTransitionBusy)return;
+ pageTransitionBusy=true;
+ const fx=$('#transitionFX'),ui=$('#interface');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ chapterView.style.display='block';
+ chapterView.classList.remove('active');
+ fx.classList.remove('active');
+ ui.classList.remove('page-departing');
+ targetCam.set(0,0,12);
+ if(reduced){
+   ui.style.opacity='0';chapterView.classList.add('active');
+   requestAnimationFrame(()=>{ui.style.display='none';ui.style.opacity='';});
+   pageTransitionBusy=false;return;
+ }
+ // Phase 1: camera begins its gradual push toward the selected paper.
+ targetCam.set(0,0,9.2);
+ setTimeout(()=>{ui.classList.add('page-departing');fx.classList.add('active');targetCam.set(0,0,6.8);},420);
+ // Phase 2: old book fades while the destination starts to materialize.
+ setTimeout(()=>{ui.style.visibility='hidden';chapterView.classList.add('active');targetCam.set(0,0,5.2);},1120);
+ // Phase 3: camera continues forward after the destination is visible, then frames the page.
+ setTimeout(()=>{fx.classList.remove('active');targetCam.set(0,0,6.4);},1880);
+ setTimeout(()=>{ui.style.display='none';ui.style.visibility='';ui.classList.remove('page-departing');ui.style.opacity='';targetCam.set(0,0,12);pageTransitionBusy=false;},2550);
+}
+
 function closeChapter(){chapterView.classList.remove('active');setTimeout(()=>chapterView.style.display='none',900);chapterOpen=false}
 function openRating(){rateIndex=0;rating.classList.add('active');rating.style.display='flex';renderRating();say('Chế độ đánh giá đã mở')}
 function renderRating(){const rows=$('#ratingRows');rows.innerHTML='';ratingNames.forEach((name,i)=>{const row=document.createElement('div');row.className='rate-row';row.innerHTML='<label>'+name+'</label><div class="stars" role="group" aria-label="Đánh giá '+name+'">'+[1,2,3,4,5].map(n=>'<button class="star '+(ratings[i]>=n?'selected':'')+'" data-rate="'+n+'" aria-label="'+n+' sao">★</button>').join('')+'</div>';row.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setRating(i,+b.dataset.rate)));rows.append(row)});$('#ratingProgress').textContent='MỤC '+(rateIndex+1)+' / 3 · '+ratingNames[rateIndex].toUpperCase()}
@@ -207,6 +259,39 @@ document.addEventListener('pointerover',e=>{const el=e.target.closest?.('.neon-f
 document.addEventListener('pointerout',e=>{if(focusedText&&e.target.closest?.('.neon-focus-target')===focusedText&&!focusedText.contains(e.relatedTarget))releaseText()});
 const focusObserver=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)prepareFocus(n)})));
 focusObserver.observe(document.body,{childList:true,subtree:true});
+
+
+// BOOK LEVITATION / MAGNETIC UI / POINTER PARTICLE TRAIL.
+const bookWrap=$('#bookWrap');
+let pointerX=0,pointerY=0,tiltFrame=0;
+document.addEventListener('pointermove',e=>{
+ pointerX=(e.clientX/innerWidth-.5)*2;pointerY=(e.clientY/innerHeight-.5)*2;
+ if(!opened&&!chapterOpen&&!matchMedia('(hover:none)').matches){
+   cancelAnimationFrame(tiltFrame);
+   tiltFrame=requestAnimationFrame(()=>{bookWrap.style.transform='translateY(2vh) rotateX('+(-pointerY*2.2)+'deg) rotateY('+(pointerX*3.2)+'deg)';});
+ }
+},{passive:true});
+document.addEventListener('pointerleave',()=>{bookWrap.style.transform='translateY(2vh)'});
+document.querySelectorAll('.ctrl,.chapter,.page-action').forEach(el=>{
+ el.addEventListener('pointermove',e=>{
+  if(matchMedia('(hover:none)').matches)return;
+  const r=el.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+  el.style.transform='translate('+Math.max(-7,Math.min(7,dx*.12))+'px,'+Math.max(-6,Math.min(6,dy*.15))+'px)';
+ });
+ el.addEventListener('pointerleave',()=>{el.style.transform='';});
+});
+// Light cursor trail uses a single bounded GPU point buffer rather than creating DOM nodes.
+const trailCount=90,trailPositions=new Float32Array(trailCount*3),trailGeo=new THREE.BufferGeometry();
+trailGeo.setAttribute('position',new THREE.BufferAttribute(trailPositions,3));
+const trailMat=new THREE.PointsMaterial({color:0x9be8e0,size:.045,transparent:true,opacity:.72,depthWrite:false,blending:THREE.AdditiveBlending});
+const cursorTrail=new THREE.Points(trailGeo,trailMat);scene.add(cursorTrail);
+let trailHead=0,trailLast=0;
+addEventListener('pointermove',e=>{
+ const now=performance.now();if(now-trailLast<18)return;trailLast=now;
+ const v=new THREE.Vector3((e.clientX/innerWidth-.5)*9,(.5-e.clientY/innerHeight)*5.5,1.4);
+ trailPositions[trailHead*3]=v.x;trailPositions[trailHead*3+1]=v.y;trailPositions[trailHead*3+2]=v.z;
+ trailHead=(trailHead+1)%trailCount;trailGeo.attributes.position.needsUpdate=true;
+},{passive:true});
 
 const observer=new ResizeObserver(()=>resize());observer.observe(document.body);
 </script>
