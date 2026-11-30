@@ -104,6 +104,33 @@ h1{background-image:linear-gradient(100deg,#ffc4e3,#c6baff 48%,#9eeaff);filter:d
 }
 @media(prefers-reduced-motion:reduce){#shader-bg{display:none}}
 
+
+/* READABILITY PASS · stronger glass opacity and accessible contrast */
+.map-shell{background:linear-gradient(135deg,rgba(245,248,255,.94),rgba(232,239,255,.88) 52%,rgba(247,235,250,.91));border-color:rgba(255,255,255,.95);box-shadow:0 26px 80px rgba(5,10,35,.32),inset 0 1px 0 #fff}
+.map-shell:before{background:radial-gradient(ellipse at 15% 0%,rgba(255,255,255,.9),transparent 45%),linear-gradient(125deg,rgba(255,255,255,.35),transparent 40%,rgba(184,169,255,.16))}
+.branch-btn{color:#17213d;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(239,243,255,.94));border:1px solid rgba(255,255,255,.98);box-shadow:0 14px 32px rgba(20,30,70,.18),inset 0 1px 0 #fff;backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%)}
+.branch-btn b{color:#17213d;text-shadow:none;font-weight:850}
+.branch-btn span{color:#465473;font-weight:550}
+.branch-btn:after{background:linear-gradient(115deg,rgba(255,255,255,.3),transparent 42%,rgba(159,177,230,.08))}
+.core{color:#fff;text-shadow:0 2px 12px rgba(42,25,92,.35)}
+#page{background:linear-gradient(145deg,rgba(246,248,255,.97),rgba(235,240,255,.94));border-color:#fff;box-shadow:0 26px 80px rgba(5,10,35,.32),inset 0 1px 0 #fff;color:#17213d}
+.page-title{color:#1c2545;text-shadow:none}
+.back,.tab{color:#263252;background:rgba(255,255,255,.94);border-color:#d5ddef;font-weight:700}
+.back:hover,.tab:hover{background:#fff}
+.tab[aria-selected=true]{color:#fff;background:linear-gradient(105deg,#c94f91,#7560d8,#348fbe);border-color:transparent}
+.content section,.content article{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(242,245,255,.96));border:1px solid #dce3f3;box-shadow:0 10px 28px rgba(30,45,90,.09),inset 0 1px 0 #fff}
+.content h2,.content h3{color:#51419c}
+.content p,.content li,.empty{color:#354260;font-weight:500}
+.page-kicker{color:#6653b7}
+.hero .subtitle,.hint{color:#e9edff;text-shadow:0 1px 8px rgba(7,12,34,.5)}
+.topline{color:#e6eaff;text-shadow:0 1px 8px rgba(7,12,34,.45)}
+.footer{color:#d5daf0}
+@media(max-width:760px){
+ .map-shell{background:linear-gradient(145deg,rgba(245,248,255,.97),rgba(232,239,255,.94));}
+ .branch-btn{background:linear-gradient(145deg,#fff,#f0f3ff);box-shadow:0 12px 26px rgba(20,30,70,.16),inset 0 1px 0 #fff}
+ .branch-btn span{color:#3e4d6d}
+}
+
 </style>
 </head>
 <body>
