@@ -46,9 +46,10 @@ async function navigate(page){
  if(!pages.includes(page)||page===current||locked)return;
  locked=true;const old=$('[data-page="'+current+'"]');
  if(productScene&&page!=="products")productScene.setVisible(false);
- bookScene?.zoomToPage(pages.indexOf(page));old?.classList.add("is-exiting");$("#book-world").classList.add("is-transitioning");
+ bookScene?.setVisible(true);const cameraMove=bookScene?.zoomToPage(pages.indexOf(page));old?.classList.add("is-exiting");$("#book-world").classList.add("is-transitioning");
  if(!reduceMotion)await new Promise(resolve=>setTimeout(resolve,500));
  old?.classList.remove("is-active","is-exiting");revealPage(page);$("#book-world").classList.remove("is-transitioning");
+ if(cameraMove)await cameraMove;bookScene?.setVisible(false);
  if(page==="products")await mountProduct();if(productScene&&page==="products")productScene.setVisible(true);
  if(!reduceMotion){const flash=$("#transition-flash");flash.classList.remove("is-flashing");void flash.offsetWidth;flash.classList.add("is-flashing");}
  locked=false;
@@ -57,9 +58,9 @@ function goHome(){navigate("intro");}
 async function openBook(){
  if(locked||$("#book-world").classList.contains("is-open"))return;
  locked=true;announce("ĐANG MỞ NEON TRINER…");
- try{await initPromise;await bookScene?.openBook();}catch(error){console.warn("Book opening animation fallback",error);}
+ try{await bootPromise;await initPromise;await bookScene?.openBook();}catch(error){console.warn("Book opening animation fallback",error);}
  $("#cover-screen").classList.add("is-opening");$("#book-world").classList.add("is-open");
- bookScene?.zoomToPage(0);revealPage("intro");locked=false;
+ const cameraMove=bookScene?.zoomToPage(0);revealPage("intro");if(cameraMove)await cameraMove;bookScene?.setVisible(false);locked=false;
 }
 async function boot(){
  try{
@@ -87,6 +88,6 @@ document.addEventListener("keydown",e=>{
  if(e.key==="ArrowRight"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName))navigate(pages[Math.min(pages.length-1,pages.indexOf(current)+1)]);
  if(e.key==="ArrowLeft"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName))navigate(pages[Math.max(0,pages.indexOf(current)-1)]);
 });
-document.addEventListener("visibilitychange",()=>{bookScene?.setVisible(!document.hidden);productScene?.setVisible(!document.hidden&&current==="products");});
+document.addEventListener("visibilitychange",()=>{const world=$("#book-world");bookScene?.setVisible(!document.hidden&&(!world.classList.contains("is-open")||world.classList.contains("is-transitioning")));productScene?.setVisible(!document.hidden&&current==="products");});
 window.addEventListener("pagehide",()=>{bookScene?.dispose();productScene?.dispose();},{once:true});
-boot();
+const bootPromise=boot();
