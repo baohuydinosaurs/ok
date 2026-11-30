@@ -82,6 +82,29 @@
 @media(max-width:760px){#interface{padding:18px}.brandline{left:16px;right:16px;top:15px}.book-wrap{height:64vh;min-height:380px}.book{width:94vw;height:62vw;min-height:290px;transform:rotateX(5deg)}.leaf{padding:15px}.leaf h2{font-size:20px}.leaf p{font-size:9px}.chapters{gap:5px}.chapter{padding:8px;min-height:55px}.chapter b{font-size:9px}.chapter span{font-size:8px}.cover-title .over{font-size:7px}.cover-title h1{font-size:35px}.cover-title p{font-size:8px}.cover-title small{bottom:24px;font-size:8px}#bookControls{bottom:12px;gap:4px}.ctrl{padding:8px 10px;font-size:9px}.keyhint{display:none}.chapter-body{padding:25px 6vw 80px;display:block}.feature{margin-bottom:14px;min-height:190px;padding:22px}.chapter-hero{padding:100px 7vw 55px;min-height:65vh}.chapter-hero h1{font-size:48px}.rating-card{padding:23px}.rating-card h2{font-size:27px}.rate-row{grid-template-columns:1fr}.stars{justify-content:flex-start}}
 @media(max-width:430px){.book{width:96vw;height:68vw;min-height:260px}.leaf{padding:10px}.leaf h2{font-size:17px}.leaf p{font-size:8px;line-height:1.5}.folio{font-size:7px!important}.chapters{grid-template-columns:1fr 1fr}.chapter{min-height:48px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* PHYSICAL BOOK REBUILD: visible spine, page block, fore-edge and tabletop camera */
+#interface{perspective:2200px}
+.book-wrap{perspective:2200px;transform:translateY(2vh)}
+.book{width:min(84vw,880px);height:min(54vw,520px);max-height:520px;transform:rotateX(17deg) rotateZ(-1.2deg) translateY(-10px);filter:drop-shadow(0 58px 48px #000b);transform-style:preserve-3d}
+.book:before{content:"";position:absolute;inset:9px -13px -12px 7px;border-radius:7px 18px 18px 7px;background:repeating-linear-gradient(0deg,#cfc8bb 0 1px,#fff9ec 1px 3px);transform:translateZ(-19px);box-shadow:0 18px 24px #0007, inset 0 0 16px #84775b55}
+.book:after{content:"";position:absolute;left:-14px;top:7px;bottom:7px;width:27px;border-radius:13px 3px 3px 13px;background:linear-gradient(90deg,#070a10,#222b3a 24%,#aeb5c1 43%,#313a49 68%,#080b12);transform:translateZ(-5px);box-shadow:inset 2px 0 7px #fff5,5px 0 12px #0008}
+.book-base{inset:0;border-radius:7px 16px 16px 7px;background:linear-gradient(90deg,#080b12 0,#242c39 2%,#c5c5c0 2.7%,#fffaf0 4%,#e9e2d4 96%,#fff 98%,#9ca4b1 100%);transform:translateZ(-18px);box-shadow:0 0 0 1px #ffffff45,inset 0 0 24px #6e665b55}
+.pages-stack{inset:7px 10px 7px 13px;border-radius:4px 11px 11px 4px;background:repeating-linear-gradient(0deg,#d8d1c4 0 1px,#fffaf0 1px 2px,#e6dfd2 2px 3px);transform:translateZ(-2px);box-shadow:inset 12px 0 16px #6c625533,0 3px 8px #0004}
+.spread{inset:8px 10px 8px 12px;transform:translateZ(3px);filter:drop-shadow(0 4px 5px #51452a33)}
+.leaf{background:linear-gradient(105deg,#d8cebd 0%,#f7f0e2 7%,#fff9ed 48%,#f1e8d8 100%);box-shadow:inset 0 0 34px #6b5b3c18,0 2px 6px #1b1b1b28}
+.leaf.left{background:linear-gradient(90deg,#e4dac9,#fff8e9 28%,#f1e8d8 100%);border-radius:7px 0 0 7px}
+.leaf.right{background:linear-gradient(90deg,#e5dccd,#fff9ed 18%,#f5eddf 100%);border-radius:0 7px 7px 0}
+.cover{border-radius:8px 16px 16px 8px;box-shadow:inset 0 0 0 2px #ffffff22,0 5px 14px #0008}
+.cover-front{background:radial-gradient(ellipse at 70% 15%,#3b4658 0,#1b2331 38%,#090d15 82%);border:1px solid #e9efff99;box-shadow:inset 0 0 0 7px #ffffff0a,inset 0 0 55px #bfc9db22,8px 12px 20px #0008}
+.cover-front:before{inset:20px;border:1px solid #eaf0fa88;box-shadow:inset 0 0 22px #fff1}
+.cover-back{background:linear-gradient(100deg,#090d15,#202a39 55%,#101722);box-shadow:inset 0 0 35px #fff2,0 0 0 1px #fff5}
+.book.open .cover{transform:rotateY(-178deg)}
+.book.open{transform:rotateX(17deg) rotateZ(-1.2deg) translateY(-10px) scale(1.015)}
+.book.open .spread{opacity:1}
+#stage:after{content:"";position:absolute;left:50%;top:58%;width:min(1000px,90vw);height:160px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#0009,transparent 70%);filter:blur(28px);pointer-events:none}
+@media(max-width:760px){.book-wrap{perspective:1600px}.book{width:94vw;height:61vw;min-height:285px;transform:rotateX(12deg) rotateZ(-.6deg)}.book.open{transform:rotateX(12deg) rotateZ(-.6deg)}.book:before{inset:7px -7px -8px 4px}.book:after{left:-8px;width:17px}}
+
 </style>
 </head>
 <body>
