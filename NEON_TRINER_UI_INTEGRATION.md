@@ -6,7 +6,7 @@
 ## Status ledger
 - **93 Lucian items:** USER-APPROVED across the 11 recorded batches. Exact IDs and names below were checked against the official English TSV catalog.
 - **10 ThreeUI pages:** SELF-APPROVED as visual/interaction references under the user's delegated instruction. These are not separate feature approvals and are not copied wholesale.
-- **DOCUMENTED:** this register, all three performance prompts, and the HTML dossier.
+- **DOCUMENTED:** this register, both Android mobile prompts (MOBILE FULL and MOBILE LITE), and the HTML dossier.
 - **IMPLEMENTED / VERIFIED:** NOT CLAIMED. No runtime UI change is represented by this document.
 
 ## Repository reality and integration gate
@@ -138,12 +138,17 @@ The official catalog was fetched on 2026-11-30. IDs and names below are exact ca
 | #458 | Loading & Progress | AI voice orb |
 | #472 | Widgets & Charts | Storage meter |
 
+## Canonical mobile prompts
+- `PROMPT_MOBILE_FULL.txt`: complete high-fidelity Android profile for powerful phones.
+- `PROMPT_MOBILE_LITE.txt`: complete resource-optimized Android profile for weak-to-midrange phones.
+- Both prompts retain the same approved inventory and application capabilities; only resource budgets, rendering strategy and fallbacks differ.
+
 ## Staging and acceptance
 - **P0 shell/editor:** navigation, search/command, split workspace, file tree, canvas/minimap, layers, vector/gradient controls, shortcuts and accessible interaction primitives.
 - **P1 AI/workflow/diagnostics:** prompt/streaming/agent/tool approval, workflow queue, diff/event replay, logs, telemetry, release and network diagnostics.
 - **P2 publishing patterns:** marketing, social-proof, commerce and media patterns live only in the site-builder/publishing contexts where they solve a real task.
 - P0/P1/P2 are implementation order, not deletion. All 93 user-approved Lucian entries remain in the requirements ledger; consolidate repeated primitives instead of creating duplicate components.
-- All three profiles expose the same features. MOBILE reduces live effects and uses touch-first layouts; BALANCED adapts quality; ULTRA enables richer effects only when supported.
+- MOBILE FULL and MOBILE LITE expose the same approved features. FULL enables the richest safe mobile rendering on powerful phones; LITE uses compact layouts, smaller assets and lower-cost renderers on weak-to-midrange phones. Neither profile removes functionality.
 - Respect reduced motion, keyboard/focus, screen readers, contrast, text scaling, safe areas, virtual keyboards, touch targets and portrait fallback. Never make hover the only interaction.
 - Lazy-load 3D, shaders and expensive previews. Handle WebGL context loss, cancellation, resize, disposal and memory limits. Avoid mandatory paid services and new runtime dependencies without compatibility, license and bundle-budget review.
 - Every component must have a real state contract, loading/empty/error/success states, keyboard/touch behavior, accessibility labels and tests. No dead buttons or fake live integrations.
