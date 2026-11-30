@@ -114,7 +114,7 @@ export async function mountBookScene({canvas,onReady=()=>{},onFallback=()=>{}}){
   const id=++animationId,start=performance.now();
   return new Promise(resolve=>{const step=now=>{if(disposed||id!==animationId){resolve();return;}const t=Math.min(1,(now-start)/Math.max(1,duration));update(ease(t));if(t<1)requestAnimationFrame(step);else resolve();};requestAnimationFrame(step);});
  }
- async function openBook(){if(opened||animating)return;animating=true;opened=true;await tween(t=>{coverPivot.rotation.y=-Math.PI*.5*t;camera.position.z=8.8-.55*t;camera.lookAt(0,0,0);},reduced?1:1450);animating=false;}
+ async function openBook(){if(opened||animating)return;animating=true;opened=true;await tween(t=>{coverPivot.rotation.y=-Math.PI*.97*t;camera.position.z=8.8-.55*t;camera.lookAt(0,0,0);},reduced?1:1450);animating=false;}
  async function flipTo(next){
   if(!opened||animating)return;next=Math.max(0,Math.min(3,next));if(next===spread)return;
   animating=true;const direction=next>spread?1:-1;const from=spread,to=next;
