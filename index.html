@@ -109,12 +109,14 @@
 /* NEON CINEMATIC TEXT HYPERFOCUS */
 .neon-focus-target{position:relative;transform-origin:center center;transition:filter .42s cubic-bezier(.2,.8,.16,1),text-shadow .42s,transform .42s;will-change:transform,filter}
 .neon-focus-target .neon-char{display:inline-block;white-space:pre;transition:transform .48s cubic-bezier(.16,1,.3,1),color .38s,text-shadow .38s,filter .38s;transition-delay:calc(var(--i)*12ms)}
-.neon-focus-target.neon-focused{z-index:30;transform:translateZ(70px) scale(1.045);filter:drop-shadow(0 0 18px var(--focus-color,#8ee8e0));text-shadow:0 0 12px #8ee8e0aa,0 0 32px #8ee8e055}
-.neon-focus-target.neon-focused .neon-char{color:var(--focus-color,#8ee8e0);transform:translateY(-.08em) scale(1.13);text-shadow:0 0 9px currentColor,0 0 22px currentColor;filter:brightness(1.25)}
-.neon-focus-target.neon-focused .neon-char:nth-child(3n){transform:translateY(-.13em) scale(1.19)}
-.neon-focus-target.neon-focused .neon-char:nth-child(3n+1){transition-delay:calc(var(--i)*16ms + 25ms)}
-#interface.text-focus-active .book-wrap{filter:brightness(.72) saturate(.8);transition:filter .45s}
-#interface.text-focus-active .neon-focus-target.neon-focused{filter:drop-shadow(0 0 22px var(--focus-color,#8ee8e0)) brightness(1.2)}
+.neon-focus-target.neon-focused{z-index:100;position:relative;transform:scale(1.22);transform-origin:center center;filter:drop-shadow(0 0 24px var(--focus-color,#8ee8e0)) brightness(1.22);text-shadow:0 0 14px var(--focus-color,#8ee8e0),0 0 38px var(--focus-color,#8ee8e0)}
+.neon-focus-target.neon-focused .neon-char{color:var(--focus-color,#8ee8e0);transform:translateY(-.13em) scale(1.28);text-shadow:0 0 12px currentColor,0 0 28px currentColor,0 0 48px currentColor;filter:brightness(1.5)}
+.neon-focus-target.neon-focused .neon-char:nth-child(3n){transform:translateY(-.2em) scale(1.38)}
+.neon-focus-target.neon-focused .neon-char:nth-child(3n+1){transition-delay:calc(var(--i)*22ms + 35ms)}
+#interface.text-focus-active .book-wrap{filter:brightness(.43) saturate(.62) blur(1.4px);transform:scale(.96);transition:filter .55s,transform .55s}
+#interface.text-focus-active .neon-focus-target:not(.neon-focused){opacity:.28;filter:blur(1.2px);transition:opacity .45s,filter .45s}
+#interface.text-focus-active .neon-focus-target.neon-focused{opacity:1;filter:drop-shadow(0 0 28px var(--focus-color,#8ee8e0)) brightness(1.35)}
+#chapterView.active .neon-focus-target.neon-focused{transform:scale(1.2);z-index:100}
 .chapterView .neon-focus-target.neon-focused{transform:translateZ(90px) scale(1.055)}
 @media(hover:none){.neon-focus-target.neon-focused{transform:none}.neon-focus-target.neon-focused .neon-char{transform:none}}
 
@@ -195,10 +197,12 @@ function focusText(el){
  if(focusedText)focusedText.classList.remove('neon-focused');
  focusedText=el;el.style.setProperty('--focus-color',focusColorFor(el));el.classList.add('neon-focused');
  const rect=el.getBoundingClientRect(),nx=(rect.left+rect.width/2)/innerWidth-.5,ny=(rect.top+rect.height/2)/innerHeight-.5;
- targetCam.set(nx*1.8,-ny*1.1,9.2);$('#interface').classList.add('text-focus-active');
+ // The stage camera performs a clear forward dolly while the DOM target scales in place.
+ targetCam.set(nx*2.5,-ny*1.6,6.8);$('#interface').classList.add('text-focus-active');
 }
 function releaseText(){if(focusedText){focusedText.classList.remove('neon-focused');focusedText=null}targetCam.set(0,0,12);$('#interface').classList.remove('text-focus-active')}
 prepareFocus();
+document.addEventListener('pointermove',e=>{const hit=document.elementFromPoint(e.clientX,e.clientY);const el=hit?.closest?.('.neon-focus-target');if(el)focusText(el);else if(focusedText)releaseText()},{passive:true});
 document.addEventListener('pointerover',e=>{const el=e.target.closest?.('.neon-focus-target');if(el)focusText(el)});
 document.addEventListener('pointerout',e=>{if(focusedText&&e.target.closest?.('.neon-focus-target')===focusedText&&!focusedText.contains(e.relatedTarget))releaseText()});
 const focusObserver=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)prepareFocus(n)})));
