@@ -188,3 +188,90 @@ body.scene-fallback .book-scene::after{content:"NEON\\A TRINER\\A\\A BY BAOHUY";
 .load-error{padding:12vh 8vw;color:#fff}.load-error h1{font-size:clamp(30px,5vw,60px)}.load-error p{color:#b7c0ce}
 @media(hover:hover) and (pointer:fine){.light-button:active,.contents-button:active,.chapter-card:active{transform:scale(.98)}.object-stage{cursor:grab}.object-stage:active{cursor:grabbing}}
 @media(prefers-reduced-motion:reduce){.reveal-item{opacity:1;transform:none;transition:none}}
+
+
+
+/* READER MODE · tactile printed-paper spread and restrained glass controls */
+.book-reader{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(22px,3.5vw,54px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .75s var(--ease),visibility .75s}
+.book-reader.is-visible{opacity:1;visibility:visible;pointer-events:none}
+.reader-top{width:min(100%,1500px);display:flex;justify-content:space-between;align-items:center;color:#e8edf5;font:10px "DM Mono",monospace;letter-spacing:.18em;text-shadow:0 2px 14px #000}
+.reader-top b{color:#9eacc2;font-weight:400}
+.reader-actions{display:flex;align-items:center;justify-content:center;gap:12px;pointer-events:auto}
+.reader-actions button,.reader-chapters button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid rgba(230,238,250,.3);background:linear-gradient(145deg,rgba(30,37,49,.86),rgba(6,8,12,.92));color:#f7f8fb;padding:13px 17px;font:9px "DM Mono",monospace;letter-spacing:.13em;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.25);transition:transform .25s,background .25s,border-color .25s,opacity .25s}
+.reader-actions button:hover:not(:disabled),.reader-chapters button:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.8);background:linear-gradient(135deg,#4c5870,#171c26)}
+.reader-actions button:disabled{opacity:.32;cursor:not-allowed}
+.reader-actions #reader-open-chapter{background:linear-gradient(115deg,#e7d5b9,#f4eee4);color:#1a1b20;border-color:#fff;font-weight:700;box-shadow:0 8px 38px rgba(222,205,176,.22)}
+.reader-chapters{width:min(100%,1100px);display:flex;justify-content:center;flex-wrap:wrap;gap:7px;pointer-events:auto}
+.reader-chapters button{padding:9px 12px;font-size:8px;background:rgba(7,9,13,.72);color:#d5dce7}
+.reader-chapters button.is-active{background:linear-gradient(120deg,#f0e6d5,#d8e3f0);color:#1c2028;border-color:#fff}
+.reader-hint{margin:0;color:#b5bdca;text-align:center;font:9px "DM Mono",monospace;letter-spacing:.12em;text-shadow:0 2px 12px #000;display:flex;align-items:center;gap:8px}
+.lucide-icon{width:15px;height:15px;stroke-width:1.7;vertical-align:middle;flex:none}
+body.in-chapter .book-scene,body.in-chapter .book-reader{opacity:0;visibility:hidden;pointer-events:none}
+body.in-chapter .book-world{opacity:1;visibility:visible;transform:none}
+.book-world{z-index:8}
+.book-world .contents-button{display:inline-flex;align-items:center;gap:9px}
+.book-world .contents-button .lucide-icon{width:14px;height:14px}
+.world-header .world-brand .brand-mark{background:linear-gradient(135deg,#dfe7f2,#fff);color:#10141b}
+.page-controls .lucide-icon{width:15px;height:15px}
+#book-scene canvas{display:block;width:100%;height:100%}
+
+/* A deliberate palette journey: each chapter has its own light, contrast and atmosphere. */
+.world-page[data-page="intro"]{background:linear-gradient(135deg,#f5efe5 0%,#e8e4dd 50%,#d8e2eb 100%);color:#20242c}
+.world-page[data-page="intro"] .eyebrow,.world-page[data-page="intro"] .section-meta{color:#76634f}
+.world-page[data-page="intro"] h1,.world-page[data-page="intro"] h2,.world-page[data-page="intro"] h3,.world-page[data-page="intro"] .chapter-card-copy b{color:#20242c}
+.world-page[data-page="intro"] p{color:#555b63}
+.world-page[data-page="intro"] .chapter-card{background:linear-gradient(145deg,#fffdf8,#e9e2d7);border-color:rgba(68,57,44,.16);box-shadow:0 15px 45px rgba(63,51,39,.1)}
+.world-page[data-page="intro"] .chapter-card small{color:#857969}
+.world-page[data-page="intro"] .intro-manifesto,.world-page[data-page="intro"] .chapter-index{background:rgba(255,255,255,.35)}
+.world-page[data-page="intro"] .manifesto-strip{background:#242a33;color:#f6f2ea}
+.world-page[data-page="vision"]{background:linear-gradient(130deg,#f4e9dc 0%,#e7d8c7 52%,#d9e3e8 100%);color:#29252a}
+.world-page[data-page="vision"] h1,.world-page[data-page="vision"] h2,.world-page[data-page="vision"] h3{color:#29252a}
+.world-page[data-page="vision"] p,.world-page[data-page="vision"] .chapter-lede{color:#5d5553}
+.world-page[data-page="vision"] .eyebrow,.world-page[data-page="vision"] .section-meta,.world-page[data-page="vision"] .hero-signature{color:#9b684d}
+.world-page[data-page="vision"] .principle-grid article{background:rgba(255,252,246,.62);border-color:rgba(111,81,60,.2)}
+.world-page[data-page="vision"] .vision-quote{background:#30333a;color:#f8f0e7}
+.world-page[data-page="vision"] .vision-quote blockquote{color:#fff0df}
+.world-page[data-page="engineering"]{background:radial-gradient(ellipse at 78% 18%,#1b3850 0%,#101c2c 42%,#080e18 100%);color:#edf4fa}
+.world-page[data-page="engineering"] h1,.world-page[data-page="engineering"] h2,.world-page[data-page="engineering"] h3{color:#f3f7fc}
+.world-page[data-page="engineering"] p,.world-page[data-page="engineering"] .chapter-lede{color:#b9c8d9}
+.world-page[data-page="engineering"] .eyebrow,.world-page[data-page="engineering"] .section-meta,.world-page[data-page="engineering"] .hero-signature{color:#8ed9e8}
+.world-page[data-page="engineering"] .engineering-grid article{background:linear-gradient(145deg,rgba(44,75,102,.65),rgba(13,23,38,.8));border-color:rgba(144,202,227,.24)}
+.world-page[data-page="engineering"] .code-window{background:#07111d;border-color:rgba(133,205,230,.25)}
+.world-page[data-page="studio"]{background:linear-gradient(135deg,#f0e8f5 0%,#e5e2f1 46%,#f7e6e8 100%);color:#2a2634}
+.world-page[data-page="studio"] h1,.world-page[data-page="studio"] h2,.world-page[data-page="studio"] h3{color:#2a2634}
+.world-page[data-page="studio"] p,.world-page[data-page="studio"] .chapter-lede{color:#5b5668}
+.world-page[data-page="studio"] .eyebrow,.world-page[data-page="studio"] .section-meta,.world-page[data-page="studio"] .hero-signature{color:#8665a9}
+.world-page[data-page="studio"] .visual-tile{background:rgba(255,255,255,.68);border-color:rgba(95,69,119,.2);box-shadow:0 16px 48px rgba(70,49,94,.09)}
+.world-page[data-page="studio"] .visual-tile>span{color:#82639e}
+.world-page[data-page="products"]{background:radial-gradient(ellipse at 18% 12%,#214b4c 0%,#132b32 42%,#09151d 100%);color:#f2f7f4}
+.world-page[data-page="products"] h1,.world-page[data-page="products"] h2{color:#f5faf7}
+.world-page[data-page="products"] p,.world-page[data-page="products"] .chapter-lede{color:#c1d6d1}
+.world-page[data-page="products"] .eyebrow,.world-page[data-page="products"] .object-info>span{color:#8de3ce}
+.world-page[data-page="products"] .object-stage{background:linear-gradient(145deg,#1b3c43,#0a1821);border-color:rgba(142,227,206,.35)}
+.world-page[data-page="products"] .object-info{background:rgba(5,20,25,.48);border:1px solid rgba(142,227,206,.18);padding:28px}
+.world-page[data-page="products"] .object-spec{border-color:rgba(180,220,211,.2)}
+.world-page[data-page="products"] .object-picker button{background:rgba(245,255,250,.07);border-color:rgba(180,220,211,.2);color:#eaf7f2}
+.world-page[data-page="capabilities"]{background:linear-gradient(135deg,#e9eee3 0%,#e4e9df 48%,#d9e6e4 100%);color:#242d2a}
+.world-page[data-page="capabilities"] h1,.world-page[data-page="capabilities"] h2,.world-page[data-page="capabilities"] h3{color:#242d2a}
+.world-page[data-page="capabilities"] p,.world-page[data-page="capabilities"] .chapter-lede{color:#59645e}
+.world-page[data-page="capabilities"] .eyebrow,.world-page[data-page="capabilities"] .section-meta,.world-page[data-page="capabilities"] .hero-signature{color:#64816f}
+.world-page[data-page="capabilities"] .ecosystem-grid article{background:rgba(255,255,250,.7);border-color:rgba(72,102,81,.2)}
+.world-page[data-page="capabilities"] .ecosystem-grid article>b{color:#668273}
+.world-page[data-page="future"]{background:radial-gradient(ellipse at 50% 30%,#40354f 0%,#1c1c30 48%,#090d17 100%);color:#f6f2fb}
+.world-page[data-page="future"] h1,.world-page[data-page="future"] h2{color:#fff}
+.world-page[data-page="future"] p,.world-page[data-page="future"] .chapter-lede{color:#d0c9df}
+.world-page[data-page="future"] .eyebrow,.world-page[data-page="future"] .section-meta{color:#e3c18a}
+.world-page[data-page="future"] .future-principles{background:rgba(245,238,255,.06)}
+.world-page[data-page="future"] .future-steps>div{background:rgba(255,255,255,.06);border-color:rgba(226,207,255,.2)}
+.world-page[data-page="future"] .book-colophon{background:#070a12}
+@media(max-width:700px){
+ .book-reader{padding:17px 13px 20px}
+ .reader-top{font-size:7px;letter-spacing:.1em}
+ .reader-actions{width:100%;gap:6px}
+ .reader-actions button{padding:11px 9px;font-size:7px;letter-spacing:.06em;gap:5px}
+ .reader-actions #reader-open-chapter{flex:1}
+ .reader-chapters{gap:5px}
+ .reader-chapters button{font-size:6px;padding:8px 7px;letter-spacing:.04em}
+ .reader-hint{font-size:7px;line-height:1.5;max-width:90%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.book-reader,.reader-actions button,.reader-chapters button{transition:none}}
