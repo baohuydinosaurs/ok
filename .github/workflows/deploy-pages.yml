@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'pc/**'
       - '.github/workflows/deploy-pages.yml'
       - 'NEON_TRINER_IDEA_DOSSIER.html'
   workflow_dispatch:
