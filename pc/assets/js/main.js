@@ -86,6 +86,7 @@ function turnPage(direction){
   if(next<0||next>=6)return;
   reader.busy=true;
   const el=reader.elements.turn;
+  el.dataset.direction=direction>0?"next":"prev";
   el.classList.remove("is-turning");
   void el.offsetWidth;
   el.classList.add("is-turning");
@@ -187,6 +188,8 @@ const stageObserver=new IntersectionObserver(async entries=>{
     const mod=await import("./product-scene.js");
     productScene=await mod.mountProductScene({canvas:$("#product-canvas"),stage,onReady:()=>$("#stage-loading").hidden=true,onFallback:()=>{$("#stage-loading").hidden=true;$("#stage-fallback").hidden=false;}});
     productScene?.setProduct("book");
+    const activityObserver=new IntersectionObserver(items=>productScene?.setVisible(items[0].isIntersecting&&!document.hidden),{threshold:.05});
+    activityObserver.observe(stage);
   }catch(error){
     $("#stage-loading").hidden=true;$("#stage-fallback").hidden=false;
     console.warn("NEON 3D viewport fallback:",error);
