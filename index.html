@@ -38,9 +38,76 @@ h1{font-size:clamp(2rem,5vw,4.4rem);line-height:1.04;letter-spacing:-.055em;marg
 @media(max-width:760px){.map-shell{min-height:850px}.core{width:130px;height:130px;font-size:.85rem;top:50%}.branch-btn{width:43%;min-height:105px;padding:12px;border-radius:18px}.branch-btn span{font-size:.69rem}.b1{left:3%;top:3%}.b2{right:3%;top:3%}.b3{left:3%;bottom:3%}.b4{right:3%;bottom:3%}.b5{left:3%;top:38%}.b6{right:3%;top:38%}.map-lines{opacity:.75}}
 @media(max-width:420px){.map-shell{min-height:900px}.branch-btn{width:44%;min-height:110px}.branch-btn b{font-size:.82rem}.branch-btn span{font-size:.65rem}.core{width:112px;height:112px}.topline{letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* NEON TRINER · shader atmosphere + liquid glass system */
+:root{--glass-strong:rgba(255,255,255,.58);--glass-edge:rgba(255,255,255,.82);--glass-shadow:0 22px 70px rgba(69,79,142,.16),inset 0 1px 0 rgba(255,255,255,.92)}
+body{isolation:isolate;background:#10152b;color:#f5f5ff}
+#shader-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.92}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 35%,rgba(255,255,255,.04) 70%,transparent);mix-blend-mode:screen}
+#app{position:relative;z-index:1}
+.topline{color:rgba(239,241,255,.72)}
+.brand{color:#f7f5ff}
+.hero .subtitle,.hint{color:rgba(235,238,255,.72)}
+.eyebrow,.page-kicker{color:#d4c7ff}
+h1{background-image:linear-gradient(100deg,#ffc4e3,#c6baff 48%,#9eeaff);filter:drop-shadow(0 5px 24px rgba(185,157,255,.22))}
+.map-shell,#page{isolation:isolate;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.36);background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.075) 48%,rgba(206,218,255,.12));box-shadow:var(--glass-shadow);backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%)}
+.map-shell:before,#page:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 15% 0%,rgba(255,255,255,.36),transparent 42%),linear-gradient(125deg,rgba(255,255,255,.14),transparent 35%,rgba(184,169,255,.10));}
+.map-shell:after,#page:after{content:"";position:absolute;inset:1px;z-index:-1;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 45px rgba(255,255,255,.08)}
+.core{border:1px solid rgba(255,255,255,.72);background:linear-gradient(145deg,rgba(255,143,203,.88),rgba(147,128,255,.9) 55%,rgba(103,204,241,.88));box-shadow:0 0 0 9px rgba(255,255,255,.12),0 0 55px rgba(165,143,255,.38),inset 0 2px 12px rgba(255,255,255,.42)}
+.branch-btn{color:#f7f6ff;border:1px solid rgba(255,255,255,.55);background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.10));box-shadow:0 16px 38px rgba(4,8,32,.2),inset 0 1px 0 rgba(255,255,255,.58);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%)}
+.branch-btn:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 38%,rgba(255,255,255,.06));opacity:.9}
+.branch-btn b{color:#fff;text-shadow:0 1px 10px rgba(16,20,48,.22)}
+.branch-btn span{color:rgba(241,242,255,.78)}
+.branch-btn:hover,.branch-btn:focus-visible{box-shadow:0 24px 54px rgba(5,9,35,.32),inset 0 1px 0 rgba(255,255,255,.75);filter:brightness(1.13)}
+.b1,.b2,.b3,.b4,.b5,.b6{border-top-width:3px}
+#page{color:#f5f5ff}
+.page-title{color:#fff;text-shadow:0 8px 35px rgba(174,158,255,.24)}
+.back,.tab{color:#f6f4ff;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.13);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.back:hover,.tab:hover{background:rgba(255,255,255,.23)}
+.tab[aria-selected=true]{background:linear-gradient(105deg,rgba(238,126,191,.82),rgba(150,130,255,.88),rgba(106,198,235,.82));border-color:rgba(255,255,255,.5)}
+.content section,.content article{border:1px solid rgba(255,255,255,.32);background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.075));box-shadow:0 14px 36px rgba(4,8,32,.13),inset 0 1px rgba(255,255,255,.3);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.content h2,.content h3{color:#e5d9ff}
+.content p,.content li,.empty{color:rgba(239,241,255,.82)}
+.content a{color:#a9e8ff}
+.footer{color:rgba(232,235,255,.5)}
+/* Portrait is a purpose-built vertical navigation layout, not a squeezed desktop map. */
+@media(max-width:760px){
+ #app{padding:15px}
+ .topline{font-size:.64rem;margin-bottom:8px}
+ .hero{padding:22px 4px 10px}
+ .hero h1{font-size:clamp(2.15rem,10vw,3.2rem)}
+ .map-shell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px;min-height:0;margin-top:18px;border-radius:26px}
+ .map-lines{display:none}
+ .core{position:relative;left:auto;top:auto;transform:none;grid-column:1/-1;justify-self:center;width:126px;height:126px;margin:4px 0 10px;font-size:.9rem;animation:nodeFloat 6s ease-in-out infinite}
+ .branch-btn{position:relative;inset:auto!important;width:100%;min-width:0;min-height:126px;padding:15px 13px;display:flex;flex-direction:column;justify-content:center;border-radius:19px;animation:none;transform:none!important}
+ .branch-btn .ico{font-size:1.35rem;margin-bottom:7px}
+ .branch-btn b{font-size:.84rem;line-height:1.25}
+ .branch-btn span{font-size:.69rem;line-height:1.45;margin-top:6px}
+ .branch-btn:active{transform:scale(.975)!important}
+ .hint{font-size:.75rem;margin:13px 8px}
+ #page{padding:19px 15px;border-radius:24px;margin-top:12px}
+ .page-head{align-items:flex-start}
+ .back{padding:10px 13px;font-size:.82rem}
+ .tabs{margin:0 -2px;padding:16px 2px 13px}
+ .content section,.content article{padding:17px 15px;border-radius:17px}
+}
+@media(max-width:430px){
+ .map-shell{grid-template-columns:minmax(0,1fr);gap:10px;padding:15px}
+ .core{grid-column:1;width:116px;height:116px;margin-bottom:7px}
+ .branch-btn{min-height:94px;display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;column-gap:9px;padding:13px 14px}
+ .branch-btn .ico{grid-row:1/3;align-self:center;margin:0;font-size:1.55rem}
+ .branch-btn b{align-self:end;font-size:.9rem}
+ .branch-btn span{align-self:start;margin-top:4px;font-size:.72rem}
+ .hero .subtitle{font-size:.88rem}
+ .page-head{gap:10px}
+ .page-title{font-size:1.8rem}
+}
+@media(prefers-reduced-motion:reduce){#shader-bg{display:none}}
+
 </style>
 </head>
 <body>
+<canvas id="shader-bg" aria-hidden="true"></canvas>
 <div id="app">
  <div class="topline"><div class="brand"><span class="brand-mark"></span> NEON TRINER</div><span>INTERACTIVE KNOWLEDGE MAP</span></div>
  <main id="home" class="screen">
@@ -93,6 +160,25 @@ function render(id){
 function goHome(){page.style.display="none";home.style.display="block";home.classList.remove("screen");void home.offsetWidth;home.classList.add("screen");window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("[data-branch]").forEach(b=>b.addEventListener("click",()=>render(b.dataset.branch)));
 document.getElementById("back").addEventListener("click",goHome);
+
+/* Lightweight real-time fragment shader: slow aurora/liquid fields. */
+(()=>{
+ const canvas=document.getElementById("shader-bg"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!canvas||reduce)return;
+ const gl=canvas.getContext("webgl",{alpha:true,antialias:false,powerPreference:"low-power"});
+ if(!gl)return;
+ const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+ const fs='precision mediump float;uniform vec2 r;uniform float t;float blob(vec2 p,vec2 c,float s){return exp(-dot(p-c,p-c)*s);}void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(uv-.5)*vec2(r.x/r.y,1.);float tm=t*.12;float a=blob(p,vec2(sin(tm)*.48,cos(tm*.8)*.28),2.8);float b=blob(p,vec2(cos(tm*.7)*.5,sin(tm*1.1)*.38),3.5);float c=blob(p,vec2(sin(tm*.55+2.)*.55,cos(tm*.9+1.)*.42),4.);float wave=.5+.5*sin(p.x*2.2+p.y*3.1+tm*2.);vec3 col=vec3(.055,.075,.17)+a*vec3(.38,.16,.38)+b*vec3(.08,.29,.43)+c*vec3(.28,.18,.46);col+=wave*.018;gl_FragColor=vec4(col,1.); }';
+ function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null}
+ const v=compile(gl.VERTEX_SHADER,vs),f=compile(gl.FRAGMENT_SHADER,fs);if(!v||!f)return;
+ const program=gl.createProgram();gl.attachShader(program,v);gl.attachShader(program,f);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;gl.useProgram(program);
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(program,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const res=gl.getUniformLocation(program,"r"),time=gl.getUniformLocation(program,"t");let start=performance.now(),last=0,w=0,h=0;
+ function draw(now){if(document.hidden){requestAnimationFrame(draw);return}if(now-last<32){requestAnimationFrame(draw);return}last=now;const dpr=Math.min(devicePixelRatio||1,innerWidth<700?1:1.35),nw=Math.max(1,Math.floor(innerWidth*dpr*.72)),nh=Math.max(1,Math.floor(innerHeight*dpr*.72));if(nw!==w||nh!==h){w=nw;h=nh;canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);gl.uniform2f(res,w,h)}gl.uniform1f(time,(now-start)/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(draw)}
+ requestAnimationFrame(draw);
+})();
+
 const dossier="https://raw.githubusercontent.com/baohuydinosaurs/ok/main/NEON_TRINER_IDEA_DOSSIER.html";
 fetch(dossier).then(r=>{if(!r.ok)throw Error("Dossier unavailable");return r.text()}).then(html=>{
  const doc=new DOMParser().parseFromString(html,"text/html");
