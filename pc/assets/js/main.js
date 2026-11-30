@@ -131,6 +131,45 @@ if(!reduceMotion){
   });
 }
 
+// Lucian #205: local spring wave across the headline, driven only by pointer input.
+if(!reduceMotion&&matchMedia("(pointer:fine)").matches){
+  const waveTarget=heroTitle.querySelector(".title-gradient > span");
+  if(waveTarget){
+    const label=waveTarget.textContent;
+    waveTarget.setAttribute("aria-label",label);
+    waveTarget.setAttribute("aria-hidden","true");
+    waveTarget.replaceChildren(...Array.from(label,ch=>{
+      const letter=document.createElement("span");letter.className="wave-letter";letter.textContent=ch===" "?"\\u00a0":ch;return letter;
+    }));
+    const letters=$(".wave-letter",waveTarget);
+    let waveFrame=0,waveX=null;
+    function applyWave(){
+      waveFrame=0;
+      letters.forEach(letter=>{
+        const r=letter.getBoundingClientRect(),center=r.left+r.width/2;
+        const distance=waveX===null?999:Math.abs(center-waveX);
+        const lift=waveX===null?0:Math.max(0,1-distance/150)*-12;
+        letter.style.transform="translate3d(0,"+lift.toFixed(2)+"px,0)";
+      });
+    }
+    heroTitle.addEventListener("pointermove",e=>{waveX=e.clientX;if(!waveFrame)waveFrame=requestAnimationFrame(applyWave);},{passive:true});
+    heroTitle.addEventListener("pointerleave",()=>{waveX=null;if(!waveFrame)waveFrame=requestAnimationFrame(applyWave);});
+  }
+}
+
+// Lucian #208-inspired proximity dock: the focused item grows, neighbours respond subtly.
+if(!reduceMotion&&matchMedia("(pointer:fine)").matches){
+  const dock=$(".top-dock"),items=$(".dock-link",dock);
+  dock.addEventListener("pointermove",e=>{
+    items.forEach(item=>{
+      const r=item.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2));
+      const influence=Math.max(0,1-d/170);
+      item.style.transform="translateY("+(-influence*4).toFixed(1)+"px) scale("+(1+influence*.075).toFixed(3)+")";
+    });
+  });
+  dock.addEventListener("pointerleave",()=>items.forEach(item=>item.style.transform=""));
+}
+
 // Navigation active state follows the visible section.
 const navLinks=$$(".dock-link");
 const navSections=navLinks.map(a=>$(a.getAttribute("href"))).filter(Boolean);
