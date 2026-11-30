@@ -3638,4 +3638,90 @@ root.querySelector('#mm-expand').addEventListener('click',()=>{
 })();
 </script>
 
+
+<style id="neon-page-router-style">
+/* Mind map is the home screen; dossier sections become routed content pages. */
+body.neon-map-home main>*:not(#neon-mindmap):not(#neon-page){display:none!important}
+body.neon-map-home #neon-mindmap{display:block!important}
+#neon-mindmap .mm-sub{max-width:720px}
+#neon-mindmap .mm-node{cursor:pointer;user-select:none;touch-action:manipulation}
+#neon-mindmap .mm-node:focus-visible,#neon-page button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#neon-page{display:none;min-height:80vh;padding:clamp(16px,3vw,34px);margin:18px auto 60px;max-width:1180px;border:1px solid rgba(255,255,255,.14);border-radius:26px;background:linear-gradient(145deg,rgba(24,35,62,.96),rgba(10,15,30,.98));box-shadow:0 24px 80px #02061788}
+body.neon-map-page main>*:not(#neon-page){display:none!important}
+body.neon-map-page #neon-page{display:block!important}
+#neon-page .np-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+#neon-page .np-back,#neon-page .np-tab{border:1px solid #64748b88;border-radius:999px;padding:10px 16px;background:#18243b;color:#edf5ff;font:inherit;cursor:pointer;transition:transform .22s,background .22s,border-color .22s,box-shadow .22s}
+#neon-page .np-back:hover,#neon-page .np-tab:hover{transform:translateY(-2px);background:#293b5e;box-shadow:0 8px 24px #02061766}
+#neon-page .np-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
+#neon-page .np-tab[aria-selected=true]{background:linear-gradient(110deg,#7c3aed,#0891b2);border-color:#a5f3fc;box-shadow:0 0 22px #22d3ee55}
+#neon-page .np-content{transform:translateY(12px);opacity:0;transition:opacity .32s ease,transform .32s ease}
+#neon-page .np-content.is-visible{transform:translateY(0);opacity:1}
+#neon-page .np-content>section{margin:0 0 18px;padding:clamp(16px,2.5vw,28px);border:1px solid #64748b55;border-radius:18px;background:linear-gradient(145deg,#17243b,#101a2d)}
+#neon-page .np-content h2{margin-top:0}
+#neon-page .np-empty{padding:24px;border:1px dashed #94a3b866;border-radius:16px;color:#cbd5e1}
+#neon-page .np-title{font-size:clamp(1.7rem,4vw,2.8rem);margin:0;background:linear-gradient(90deg,#fff,#7cecff,#c4b5fd);color:transparent;background-clip:text}
+#neon-page .np-kicker{color:#67e8f9;letter-spacing:.16em;font-size:.76rem;font-weight:800}
+@media(prefers-reduced-motion:reduce){#neon-page .np-content,#neon-page .np-back,#neon-page .np-tab{transition:none!important}}
+</style>
+<div id="neon-page" aria-live="polite">
+ <div class="np-top">
+  <div><div class="np-kicker">NEON TRINER · KNOWLEDGE MAP</div><h1 class="np-title" id="np-title">Trang nội dung</h1></div>
+  <button class="np-back" type="button" id="np-back">← Quay lại sơ đồ tư duy</button>
+ </div>
+ <nav class="np-tabs" id="np-tabs" role="tablist" aria-label="Các nhánh sơ đồ tư duy"></nav>
+ <div class="np-content" id="np-content"></div>
+</div>
+<script id="neon-page-router">
+(()=> {
+ const map=document.getElementById('neon-mindmap');
+ const page=document.getElementById('neon-page');
+ if(!map||!page)return;
+ const main=document.querySelector('body>main');
+ const groups=[
+  {id:'1',title:'Project & Core',emoji:'✿',match:/^(01 · Tầm nhìn|02 · Cổng ngôn ngữ|03 · Cấu trúc video|04 · Ý tưởng trải nghiệm|05 · Cổng vũ trụ|06 · Chế độ lập trình|08 · Ba mức chất lượng|09 · Âm thanh|10 · Định dạng|11 · Quy trình|12 · Tiêu chí|13 · End card|14 · Kiến trúc ứng dụng|Bản đồ ý tưởng)/i},
+  {id:'2',title:'Engineering',emoji:'⌘',match:/^(Phiên 01|Phiên 03|Phần tiếp theo Phiên lớn 01)/i},
+  {id:'3',title:'Creative Studio',emoji:'◈',match:/^(Phiên 02|Phiên 04)/i},
+  {id:'4',title:'Publishing',emoji:'◎',match:/^(Phiên 05)/i},
+  {id:'5',title:'Mobile',emoji:'◇',match:/^(07 · Hai profile mobile)/i},
+  {id:'6',title:'QA & Lifecycle',emoji:'✧',match:/^(11 · Quy trình sản xuất|12 · Tiêu chí nghiệm thu)/i}
+ ];
+ const sourceSections=Array.from(main.querySelectorAll(':scope>section')).filter(s=>s!==map&&s!==page);
+ const getHeading=s=>s.querySelector('h2')?.textContent?.replace(/\s+/g,' ').trim()||'';
+ const title=document.getElementById('np-title'),content=document.getElementById('np-content'),tabs=document.getElementById('np-tabs');
+ let active='1',home=true;
+ function setPage(id){
+  const g=groups.find(x=>x.id===id)||groups[0];active=g.id;home=false;
+  document.body.classList.remove('neon-map-home');document.body.classList.add('neon-map-page');
+  title.textContent=g.emoji+' '+g.title;
+  tabs.innerHTML='';
+  groups.forEach(item=>{
+   const b=document.createElement('button');b.type='button';b.className='np-tab';b.role='tab';
+   b.setAttribute('aria-selected',String(item.id===active));b.textContent=item.emoji+' '+item.title;
+   b.addEventListener('click',()=>setPage(item.id));tabs.appendChild(b);
+  });
+  content.classList.remove('is-visible');content.innerHTML='';
+  const selected=sourceSections.filter(s=>g.match.test(getHeading(s)));
+  if(selected.length){
+   selected.forEach(s=>{const clone=s.cloneNode(true);clone.removeAttribute('id');content.appendChild(clone);});
+  }else{
+   const empty=document.createElement('div');empty.className='np-empty';
+   empty.textContent='Chưa tìm thấy mục nội dung tương ứng trong dossier hiện tại. Các mục gốc vẫn được giữ nguyên, không bị xóa.';
+   content.appendChild(empty);
+  }
+  requestAnimationFrame(()=>content.classList.add('is-visible'));
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ function setHome(){
+  home=true;document.body.classList.remove('neon-map-page');document.body.classList.add('neon-map-home');
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ map.querySelectorAll('[data-mm]').forEach(btn=>{
+  btn.setAttribute('role','tab');btn.setAttribute('aria-label','Mở trang '+(groups.find(g=>g.id===btn.dataset.mm)?.title||'nhánh'));
+  btn.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();setPage(btn.dataset.mm);},true);
+ });
+ document.getElementById('np-back').addEventListener('click',setHome);
+ document.body.classList.add('neon-map-home');
+})();
+</script>
+
 </body></html>
