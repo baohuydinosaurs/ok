@@ -3554,4 +3554,88 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
 <p><strong>RUNTIME VERIFIED: NOT RUN.</strong> Không có workflow CI, status check, browser test hoặc Android device benchmark gắn với merge commit. Không ghi nhận FPS, memory, thermal hoặc khả năng tương thích thiết bị khi chưa đo thực tế.</p>
 <p>Chi tiết commit, PR, file SHA, phạm vi đã làm và các bước nghiệm thu tiếp theo nằm trong <code>NEON_TRINER_IMPLEMENTATION_STATUS.md</code>.</p>
 </section>
+
+<style id="neon-mindmap-style">
+#neon-mindmap{margin:42px auto 70px;padding:clamp(18px,3vw,34px);border:1px solid #49618b;border-radius:26px;background:radial-gradient(ellipse at 50% 0%,#263d68 0,transparent 55%),linear-gradient(145deg,#101d36,#111326 75%);box-shadow:0 24px 80px #0008;overflow:hidden}
+#neon-mindmap .mm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+#neon-mindmap h2{margin:0;color:#eaf7ff}
+#neon-mindmap .mm-sub{color:#aebfdf;margin:8px 0 18px}
+#neon-mindmap .mm-tools{display:flex;gap:8px;flex-wrap:wrap}
+#neon-mindmap button{border:1px solid #7895c2;background:#243756;color:#f4f8ff;border-radius:999px;padding:9px 13px;cursor:pointer}
+#neon-mindmap button:hover,#neon-mindmap button:focus-visible{background:#385b89;outline:2px solid #8beaff;outline-offset:2px}
+#neon-mindmap .mm-canvas{position:relative;min-height:440px;border-radius:20px;background:radial-gradient(ellipse at 50% 48%,#263b6655,transparent 60%),#0b1426;overflow:hidden}
+#neon-mindmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#neon-mindmap .branch{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:9 10;animation:mm-flow 18s linear infinite;filter:drop-shadow(0 0 5px currentColor)}
+@keyframes mm-flow{to{stroke-dashoffset:-380}}
+#neon-mindmap .mm-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(150px,24%,230px);padding:22px 12px;text-align:center;border-radius:28px;background:linear-gradient(145deg,#ffffff35,#8beaff18);border:1px solid #c8f4ffb0;backdrop-filter:blur(18px);box-shadow:0 0 35px #58dfff66,inset 0 1px #fff8;font-weight:900;z-index:2}
+#neon-mindmap .mm-core small{display:block;color:#c9eaff;font-weight:500;margin-top:6px}
+#neon-mindmap .mm-node{position:absolute;width:clamp(118px,18%,190px);min-height:92px;padding:13px 12px;border-radius:20px;border:1px solid #ffffff9c;background:linear-gradient(145deg,var(--n1),var(--n2));color:white;text-align:left;backdrop-filter:blur(16px);box-shadow:0 12px 32px #0005,0 0 22px var(--glow);z-index:3;transition:transform .25s,filter .25s}
+#neon-mindmap .mm-node:hover{transform:translateY(-5px) scale(1.035)}
+#neon-mindmap .mm-node b{display:block;font-size:14px;margin:5px 0}
+#neon-mindmap .mm-node span{font-size:11px;line-height:1.4;display:block;color:#fffE}
+#neon-mindmap .mm-node i{font-style:normal;font-size:20px}
+#neon-mindmap .n1{left:3%;top:7%;--n1:#a84fdc;--n2:#ec70ad;--glow:#db82ff}
+#neon-mindmap .n2{right:3%;top:7%;--n1:#087fbd;--n2:#35c9d4;--glow:#48dfff}
+#neon-mindmap .n3{left:2%;bottom:7%;--n1:#bd641c;--n2:#ee9c45;--glow:#ffc16c}
+#neon-mindmap .n4{right:2%;bottom:7%;--n1:#168c78;--n2:#4bc6a5;--glow:#66ffd5}
+#neon-mindmap .n5{left:31%;top:3%;--n1:#5264cf;--n2:#8d8bf4;--glow:#9faaff}
+#neon-mindmap .n6{right:31%;bottom:3%;--n1:#bd4770;--n2:#ef7893;--glow:#ff9eb4}
+#neon-mindmap .mm-detail{margin-top:16px;padding:16px 18px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff24;color:#dceaff;min-height:68px}
+#neon-mindmap .mm-detail strong{color:#fff}
+#neon-mindmap .mm-note{font-size:12px;color:#9fb2d2;margin-top:12px}
+@media(max-width:650px){#neon-mindmap .mm-canvas{min-height:560px}#neon-mindmap .mm-core{top:51%;width:145px}#neon-mindmap .mm-node{width:42%;min-height:94px;padding:10px}.n1{left:3%!important;top:3%!important}.n2{right:3%!important;top:3%!important}.n3{left:3%!important;bottom:3%!important}.n4{right:3%!important;bottom:3%!important}.n5{left:3%!important;top:39%!important}.n6{right:3%!important;bottom:39%!important}}
+@media(prefers-reduced-motion:reduce){#neon-mindmap .branch{animation:none}#neon-mindmap .mm-node{transition:none}}
+</style>
+<section id="neon-mindmap" aria-labelledby="mm-title">
+ <div class="mm-head">
+  <div><div class="kicker">PROJECT NAVIGATION · 2D VECTOR ART</div>
+   <h2 id="mm-title">NEON TRINER · Bản đồ tư duy dự án</h2>
+   <p class="mm-sub">Sơ đồ điều hướng sáu phiên lớn. Chọn từng nhánh để xem phạm vi; các mục chi tiết vẫn được giữ trong hồ sơ bên dưới.</p>
+  </div>
+  <div class="mm-tools"><button type="button" id="mm-expand">Làm nổi bật sơ đồ</button><button type="button" id="mm-reset">Đặt lại</button></div>
+ </div>
+ <div class="mm-canvas" id="mm-canvas">
+  <svg viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+   <defs><linearGradient id="mmg1"><stop stop-color="#e879f9"/><stop offset="1" stop-color="#9b8cff"/></linearGradient><linearGradient id="mmg2"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#5eead4"/></linearGradient><linearGradient id="mmg3"><stop stop-color="#fb923c"/><stop offset="1" stop-color="#f9a8d4"/></linearGradient></defs>
+   <path class="branch" stroke="url(#mmg1)" d="M500 280 Q330 160 100 100"/><path class="branch" stroke="url(#mmg2)" d="M500 280 Q670 160 900 100"/>
+   <path class="branch" stroke="#ffbd69" d="M500 280 Q280 400 90 470"/><path class="branch" stroke="#65e6bd" d="M500 280 Q720 400 910 470"/>
+   <path class="branch" stroke="#a5b4fc" d="M500 280 Q500 120 500 35"/><path class="branch" stroke="#fb9ab6" d="M500 280 Q500 440 500 535"/>
+  </svg>
+  <div class="mm-core">✦ NEON TRINER<small>THE INFINITE REALITY PROJECT</small></div>
+  <button type="button" class="mm-node n1" data-mm="1"><i>✿</i><b>01 · Project &amp; Core</b><span>Định hướng, kiến trúc, quản trị nguồn</span></button>
+  <button type="button" class="mm-node n2" data-mm="2"><i>⌘</i><b>02 · Engineering</b><span>Runtime, UI, dữ liệu, công cụ lập trình</span></button>
+  <button type="button" class="mm-node n3" data-mm="3"><i>◈</i><b>03 · Creative Studio</b><span>2D/3D, timeline, đồ họa và nội dung</span></button>
+  <button type="button" class="mm-node n4" data-mm="4"><i>◎</i><b>04 · Publishing</b><span>Website builder, xuất bản và triển khai</span></button>
+  <button type="button" class="mm-node n5" data-mm="5"><i>◇</i><b>05 · Mobile</b><span>MOBILE FULL / MOBILE LITE, tối ưu thiết bị</span></button>
+  <button type="button" class="mm-node n6" data-mm="6"><i>✧</i><b>06 · QA &amp; Lifecycle</b><span>Kiểm thử, bảo mật, tương thích, bảo trì</span></button>
+ </div>
+ <div class="mm-detail" id="mm-detail" aria-live="polite"><strong>Chọn một nhánh trên sơ đồ.</strong> Nội dung sẽ hiện tại đây; sơ đồ dùng SVG/CSS 2D, không dùng pixel art và không phụ thuộc thư viện ngoài.</div>
+ <p class="mm-note">Ghi chú trạng thái: sơ đồ là lớp điều hướng trực quan, không tự thay đổi trạng thái APPROVED / DOCUMENTED / IMPLEMENTED / VERIFIED của các đề xuất. Không có Dynamic Island trong thiết kế này.</p>
+</section>
+<script id="neon-mindmap-script">
+(()=>{const root=document.getElementById('neon-mindmap');if(!root)return;
+const details={
+1:'<strong>Project &amp; Core:</strong> mục tiêu sản phẩm, nguồn sự thật, quản lý repository, quyết định kiến trúc và phạm vi đề xuất.',
+2:'<strong>Engineering:</strong> kiến trúc runtime, component/UI system, state, dữ liệu, kết nối, developer experience và công cụ hỗ trợ.',
+3:'<strong>Creative Studio:</strong> thiết kế 2D/3D, hình minh họa vector, hiệu ứng, timeline, animation và quy trình sáng tạo.',
+4:'<strong>Publishing:</strong> website builder, preview, đóng gói, xuất bản, deployment và vòng đời phát hành.',
+5:'<strong>Mobile:</strong> hai profile MOBILE FULL và MOBILE LITE giữ cùng bộ tính năng, khác ngân sách tài nguyên và chất lượng hiệu ứng.',
+6:'<strong>QA &amp; Lifecycle:</strong> kiểm thử chức năng, accessibility, bảo mật, hiệu năng, tương thích thiết bị, giám sát và bảo trì.'
+};
+const panel=root.querySelector('#mm-detail');
+root.querySelectorAll('[data-mm]').forEach(btn=>btn.addEventListener('click',()=>{
+ root.querySelectorAll('[data-mm]').forEach(n=>n.style.filter=n===btn?'brightness(1.2) saturate(1.25)':'saturate(.65)');
+ panel.innerHTML=details[btn.dataset.mm];
+}));
+root.querySelector('#mm-reset').addEventListener('click',()=>{
+ root.querySelectorAll('[data-mm]').forEach(n=>n.style.filter='');
+ panel.innerHTML='<strong>Chọn một nhánh trên sơ đồ.</strong> Nội dung sẽ hiện tại đây; sơ đồ dùng SVG/CSS 2D, không dùng pixel art và không phụ thuộc thư viện ngoài.';
+});
+root.querySelector('#mm-expand').addEventListener('click',()=>{
+ const canvas=root.querySelector('#mm-canvas');canvas.classList.toggle('mm-focus');
+ canvas.style.minHeight=canvas.classList.contains('mm-focus')?'600px':'';
+});
+})();
+</script>
+
 </body></html>
