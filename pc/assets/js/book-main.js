@@ -195,7 +195,7 @@ function turnBook(direction){
 document.addEventListener("keydown",e=>{
  if(isLessKey(e)){
   if(e.repeat)return;
-  if(lessArmedUntil&&performance.now()<=lessArmedUntil){lessArmedUntil=0;lessHeld=true;openRating();e.preventDefault();}
+  if(lessArmedUntil&&performance.now()<=lessArmedUntil){lessArmedUntil=0;lessHeld=false;openRating();e.preventDefault();}
   else{lessKeyDownAt=performance.now();lessHeld=true;}
   return;
  }
