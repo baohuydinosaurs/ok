@@ -3504,14 +3504,14 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
 <li>Resource dịch và gói context mặc định xử lý local; export cần preview/redaction và hành động rõ ràng. Không bắt buộc dịch vụ cloud hoặc API trả phí.</li>
 <li>Test Unicode, IME, RTL/BiDi, grapheme, plural, timezone và formatting bằng fixture deterministic; ghi rõ runtime/ICU/CLDR/adapter source khi có.</li>
 <li>Không suy luận danh tính, quốc gia hoặc ngôn ngữ ưa thích từ nội dung nhạy cảm; người dùng kiểm soát locale hiệu lực.</li>
-<li>MOBILE LITE/MOBILE LITE/MOBILE FULL có cùng tính năng và acceptance criteria; chỉ thay kích thước fixture, concurrency, độ sâu ma trận viewport và giới hạn tài nguyên.</li>
+<li>MOBILE FULL và MOBILE LITE có cùng tính năng và acceptance criteria; chỉ thay kích thước fixture, concurrency, độ sâu ma trận viewport và giới hạn tài nguyên.</li>
 <li>SELF-APPROVED + DOCUMENTED; IMPLEMENTED/VERIFIED chỉ được ghi khi có code và bằng chứng kiểm thử thực tế.</li>
 </ul></section>
 
 
 <section id="ui-reference-integration">
 <h2>15 · ThreeUI + Lucian — hệ thống tham chiếu giao diện và quyết định tích hợp</h2>
-<p><strong>Trạng thái:</strong> 93 mục Lucian USER-APPROVED; 10 trang ThreeUI SELF-APPROVED làm tham chiếu hình ảnh/tương tác; bộ quyết định được DOCUMENTED trong hai prompt mobile, dossier và <code>NEON_TRINER_UI_INTEGRATION.md</code>. Chưa tuyên bố IMPLEMENTED hoặc VERIFIED trong ứng dụng.</p>
+<p><strong>Trạng thái:</strong> 93 mục Lucian USER-APPROVED; 10 trang ThreeUI SELF-APPROVED làm tham chiếu hình ảnh/tương tác; bộ quyết định được DOCUMENTED trong hai prompt mobile, dossier và <code>NEON_TRINER_UI_INTEGRATION.md</code>. Tài liệu và prompt đã được merge vào main. Chưa tuyên bố IMPLEMENTED hoặc VERIFIED trong ứng dụng; xem NEON_TRINER_IMPLEMENTATION_STATUS.md để biết bằng chứng và phần còn thiếu.</p>
 <h3>Nguyên tắc chọn lọc</h3>
 <ul>
 <li>Không nhập nguyên thư viện 480 phần tử Lucian hay toàn bộ website ThreeUI. Chỉ dùng 93 mục Lucian đã được duyệt và 10 tham chiếu ThreeUI đã chọn; không mở thêm batch.</li>
@@ -3546,4 +3546,12 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
 </ul>
 </section>
 
+<section id="implementation-status">
+<h2>16 · Trạng thái triển khai và xác minh trên main</h2>
+<p><strong>DOCUMENTED: VERIFIED.</strong> Hai prompt mobile, sổ đăng ký tích hợp ThreeUI/Lucian và dossier đã được merge vào nhánh main. Các tệp được đọc lại trực tiếp từ main sau merge.</p>
+<p><strong>IMPLEMENTED: NOT IMPLEMENTED.</strong> Việc merge prompt/tài liệu không triển khai các component vào ứng dụng. Baseline ứng dụng vẫn là prototype HTML một file; chưa có source tree modular và chưa có runtime component implementation được chứng minh.</p>
+<p><strong>DEPLOYED: NOT DEPLOYED / NOT CONFIRMED.</strong> Repository root không có GitHub Actions workflow hoặc cấu hình deploy được xác nhận trong đợt kiểm tra này. Merge vào main không đồng nghĩa ứng dụng đã được publish hoặc deploy.</p>
+<p><strong>RUNTIME VERIFIED: NOT RUN.</strong> Không có workflow CI, status check, browser test hoặc Android device benchmark gắn với merge commit. Không ghi nhận FPS, memory, thermal hoặc khả năng tương thích thiết bị khi chưa đo thực tế.</p>
+<p>Chi tiết commit, PR, file SHA, phạm vi đã làm và các bước nghiệm thu tiếp theo nằm trong <code>NEON_TRINER_IMPLEMENTATION_STATUS.md</code>.</p>
+</section>
 </body></html>
