@@ -143,12 +143,99 @@ async function boot(){
 }
 const initPromise=mountBookScene({canvas:$("#book-canvas"),onReady:()=>document.body.classList.add("scene-ready"),onFallback:()=>document.body.classList.add("scene-fallback")}).then(scene=>(bookScene=scene)).catch(error=>{console.warn("Book scene fallback",error);document.body.classList.add("scene-fallback");return null;});
 $("#open-book").addEventListener("click",openBook);
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&document.body.classList.contains("in-chapter"))returnToBook();
- if(!$("#book-reader").classList.contains("is-visible"))return;
- if(e.key==="ArrowRight"&&spread<3){spread++;bookScene?.flipTo(spread);if(spread>0)setSelectedChapter(Math.min(5,(spread-1)*2));}
- if(e.key==="ArrowLeft"&&spread>0){spread--;bookScene?.flipTo(spread);if(spread===0){$("#reader-open-chapter").disabled=true;$("#reader-counter").textContent="MỞ ĐẦU · 00 / 03";$("#reader-chapters button").forEach(b=>b.classList.remove("is-active"));}else setSelectedChapter(Math.max(0,(spread-1)*2));}
+
+const ratingItems=[
+ {title:"Đánh giá toàn bộ website",description:"Thiết kế tổng thể, hiệu năng, khả năng sử dụng và trải nghiệm trên thiết bị của bạn."},
+ {title:"Đánh giá cuốn sách NEON TRINER",description:"Bìa sách, chất liệu trang giấy, hiệu ứng mở sách và chuyển động lật trang."},
+ {title:"Đánh giá website bên trong sách",description:"Nội dung từng chương, hình ảnh, hiệu ứng 2D/3D và cách trình bày sản phẩm."}
+];
+let ratingIndex=0;const ratingValues=[0,0,0];let ratingOpen=false;
+function renderRating(){
+ const item=ratingItems[ratingIndex],value=ratingValues[ratingIndex];
+ $("#rating-step-count").textContent=String(ratingIndex+1).padStart(2,"0")+" / 03";
+ $("#rating-title").textContent=item.title;$("#rating-description").textContent=item.description;
+ $("#rating-progress").textContent=ratingValues.filter(Boolean).length+" / 3 ĐÃ ĐÁNH GIÁ";
+ $("#rating-feedback").textContent=value?("Bạn đã chọn "+value+" / 5 sao"):"Nhấn phím 1 đến 5 hoặc chọn số sao bên trên";
+ $$("#rating-stars button").forEach(b=>{const n=Number(b.dataset.rating);b.classList.toggle("is-selected",n<=value);b.setAttribute("aria-pressed",String(n===value));});
+ $("#rating-next").disabled=!value;$("#rating-next").textContent=ratingIndex===2?"Hoàn tất  →":"Next  →";
+}
+function openRating(){
+ if(ratingOpen)return;
+ ratingOpen=true;ratingIndex=0;ratingValues.fill(0);
+ const panel=$("#rating-panel");panel.classList.add("is-visible");panel.setAttribute("aria-hidden","false");renderRating();
+}
+function closeRating(){
+ if(!ratingOpen)return;
+ try{localStorage.setItem("neon-triner-ratings",JSON.stringify({ratings:ratingValues,updatedAt:new Date().toISOString()}));}catch{}
+ ratingOpen=false;const panel=$("#rating-panel");panel.classList.remove("is-visible");panel.setAttribute("aria-hidden","true");
+ announce("CẢM ƠN BẠN ĐÃ ĐÁNH GIÁ NEON TRINER");
+}
+function chooseRating(value){
+ if(!ratingOpen||value<1||value>5)return;
+ ratingValues[ratingIndex]=value;renderRating();
+}
+$("#rating-stars").addEventListener("click",e=>{const b=e.target.closest("[data-rating]");if(b)chooseRating(Number(b.dataset.rating));});
+$("#rating-next").addEventListener("click",()=>{
+ if(!ratingValues[ratingIndex])return;
+ if(ratingIndex<2){ratingIndex++;renderRating();}else closeRating();
 });
+$("#rating-close").addEventListener("click",closeRating);
+const heldKeys=new Set();let comboABC=false,lessKeyDownAt=0,lessArmedUntil=0,lessHeld=false;
+function isLessKey(e){return e.key==="<"||(e.code==="Comma"&&e.shiftKey);}
+function turnBook(direction){
+ if(locked)return;
+ if(direction<0&&spread>0){
+  spread--;bookScene?.flipTo(spread);
+  if(spread===0){$("#reader-open-chapter").disabled=true;$("#reader-counter").textContent="MỞ ĐẦU · 00 / 03";$$("#reader-chapters button").forEach(b=>b.classList.remove("is-active"));}
+  else setSelectedChapter(Math.max(0,(spread-1)*2));
+ }else if(direction>0&&spread<3){
+  spread++;bookScene?.flipTo(spread);setSelectedChapter(Math.min(5,Math.max(0,(spread-1)*2)));
+ }
+}
+document.addEventListener("keydown",e=>{
+ if(isLessKey(e)){
+  if(e.repeat)return;
+  if(lessArmedUntil&&performance.now()<=lessArmedUntil){lessArmedUntil=0;lessHeld=true;openRating();e.preventDefault();}
+  else{lessKeyDownAt=performance.now();lessHeld=true;}
+  return;
+ }
+ if(ratingOpen){
+  if(e.key>="1"&&e.key<="5"){e.preventDefault();chooseRating(Number(e.key));}
+  else if(e.key==="Escape"){e.preventDefault();closeRating();}
+  return;
+ }
+ if(e.key==="Escape"&&document.body.classList.contains("in-chapter")){returnToBook();return;}
+ if(e.target?.matches?.("input,textarea,select,[contenteditable=true]"))return;
+ const key=e.key.toLowerCase();
+ if(["a","b","c"].includes(key)){
+  e.preventDefault();heldKeys.add(key);
+  if(heldKeys.has("a")&&heldKeys.has("b")&&heldKeys.has("c")){
+   comboABC=true;heldKeys.clear();
+   if(!document.body.classList.contains("in-chapter")&&$("#book-reader").classList.contains("is-visible"))navigate(chapters[selectedChapter]);
+  }
+ }
+});
+document.addEventListener("keyup",e=>{
+ if(isLessKey(e)){
+  if(!lessHeld)return;
+  lessHeld=false;const heldFor=performance.now()-lessKeyDownAt;
+  if(heldFor>=900&&heldFor<=2600)lessArmedUntil=performance.now()+2600;
+  else if(heldFor>2600)lessArmedUntil=0;
+  return;
+ }
+ if(ratingOpen)return;
+ const key=e.key.toLowerCase();
+ if(!["a","b","c"].includes(key))return;
+ if(comboABC){comboABC=false;heldKeys.clear();return;}
+ const wasDown=heldKeys.has(key);heldKeys.delete(key);if(!wasDown)return;
+ if(key==="a"&&$("#book-reader").classList.contains("is-visible"))turnBook(-1);
+ else if(key==="b"&&$("#book-reader").classList.contains("is-visible"))turnBook(1);
+ else if(key==="c"){
+  if(!$("#book-reader").classList.contains("is-visible")&&!document.body.classList.contains("in-chapter"))openBook();
+  else if($("#book-reader").classList.contains("is-visible"))navigate(chapters[selectedChapter]);
+ }
+});
+document.addEventListener("visibilitychange",()=>{heldKeys.clear();comboABC=false;lessHeld=false;lessArmedUntil=0;});
 document.addEventListener("visibilitychange",()=>{const reader=$("#book-reader").classList.contains("is-visible");bookScene?.setVisible(!document.hidden&&reader);productScene?.setVisible(!document.hidden&&current==="products"&&document.body.classList.contains("in-chapter"));});
 window.addEventListener("pagehide",()=>{bookScene?.dispose();productScene?.dispose();},{once:true});
 bootPromise=boot();
