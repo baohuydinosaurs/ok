@@ -47,6 +47,7 @@ body.has-pointer .cursor-glow{opacity:1}
 .title-line{display:block;overflow:hidden;padding-bottom:.06em}
 .title-line>span{display:inline-block}
 .title-gradient{background:var(--grad);background-clip:text;color:transparent;filter:drop-shadow(0 10px 35px rgba(157,139,255,.13))}
+.wave-letter{display:inline-block;transition:transform .2s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .hero-lede{max-width:540px;color:#b7bfd5;font-size:15px;line-height:1.9}
 .hero-actions{display:flex;align-items:center;gap:16px;margin-top:32px}
 .button{position:relative;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:0 20px;border-radius:999px;font-size:12px;font-weight:750;transition:transform .3s var(--spring),box-shadow .3s,border-color .3s;overflow:hidden}
@@ -106,7 +107,7 @@ body.has-pointer .cursor-glow{opacity:1}
 .bookstage{padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(145deg,rgba(22,30,49,.86),rgba(11,16,29,.93));box-shadow:0 28px 80px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.07)}
 .shelf-topline{display:flex;justify-content:space-between;color:#75809e;font:700 8px "Space Grotesk",sans-serif;letter-spacing:.17em;padding:2px 4px 19px}
 .book-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:5px 3px 29px;border-bottom:1px solid rgba(255,255,255,.12);perspective:1000px}
-.book-card{min-width:0;display:flex;align-items:center;gap:14px;text-align:left;border:0;background:transparent;padding:9px;border-radius:12px;cursor:pointer;transition:background .25s,transform .35s var(--spring)}
+.book-card{position:relative;min-width:0;display:flex;align-items:center;gap:14px;text-align:left;border:0;background:transparent;padding:9px;border-radius:12px;cursor:pointer;transition:background .25s,transform .35s var(--spring)}
 .book-card:hover{background:rgba(255,255,255,.045);transform:translateY(-4px)}
 .book-card.is-selected{background:linear-gradient(135deg,rgba(173,158,255,.13),rgba(101,210,218,.045));box-shadow:inset 0 0 0 1px rgba(175,161,255,.28)}
 .book-card::after{content:"";position:absolute;left:16px;right:16px;bottom:5px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--spring)}
