@@ -134,6 +134,7 @@ async function boot(){
  $("#page-prev").addEventListener("click",()=>navigate(pages[Math.max(0,pages.indexOf(current)-1)]));
  $("#page-next").addEventListener("click",()=>navigate(pages[Math.min(pages.length-1,pages.indexOf(current)+1)]));
  $("#return-to-book").addEventListener("click",returnToBook);
+ $("#book-world").addEventListener("click",e=>{if(e.target.closest(".world-brand[data-home]")){e.preventDefault();returnToBook();}});
  $("#reader-chapters").addEventListener("click",async e=>{const b=e.target.closest("[data-reader-chapter]");if(b)await setSelectedChapter(chapters.indexOf(b.dataset.readerChapter));});
  $("#reader-open-chapter").addEventListener("click",()=>navigate(chapters[selectedChapter]));
  $("#reader-prev").addEventListener("click",async()=>{if(spread>0){spread--;await bookScene?.flipTo(spread);if(spread===0){selectedChapter=-1;$("#reader-open-chapter").disabled=true;$("#reader-counter").textContent="MỞ ĐẦU · 00 / 03";$("#reader-chapters button").forEach(b=>b.classList.remove("is-active"));}else await setSelectedChapter(Math.max(0,(spread-1)*2));}});
