@@ -105,6 +105,19 @@
 #stage:after{content:"";position:absolute;left:50%;top:58%;width:min(1000px,90vw);height:160px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#0009,transparent 70%);filter:blur(28px);pointer-events:none}
 @media(max-width:760px){.book-wrap{perspective:1600px}.book{width:94vw;height:61vw;min-height:285px;transform:rotateX(12deg) rotateZ(-.6deg)}.book.open{transform:rotateX(12deg) rotateZ(-.6deg)}.book:before{inset:7px -7px -8px 4px}.book:after{left:-8px;width:17px}}
 
+
+/* NEON CINEMATIC TEXT HYPERFOCUS */
+.neon-focus-target{position:relative;transform-origin:center center;transition:filter .42s cubic-bezier(.2,.8,.16,1),text-shadow .42s,transform .42s;will-change:transform,filter}
+.neon-focus-target .neon-char{display:inline-block;white-space:pre;transition:transform .48s cubic-bezier(.16,1,.3,1),color .38s,text-shadow .38s,filter .38s;transition-delay:calc(var(--i)*12ms)}
+.neon-focus-target.neon-focused{z-index:30;transform:translateZ(70px) scale(1.045);filter:drop-shadow(0 0 18px var(--focus-color,#8ee8e0));text-shadow:0 0 12px #8ee8e0aa,0 0 32px #8ee8e055}
+.neon-focus-target.neon-focused .neon-char{color:var(--focus-color,#8ee8e0);transform:translateY(-.08em) scale(1.13);text-shadow:0 0 9px currentColor,0 0 22px currentColor;filter:brightness(1.25)}
+.neon-focus-target.neon-focused .neon-char:nth-child(3n){transform:translateY(-.13em) scale(1.19)}
+.neon-focus-target.neon-focused .neon-char:nth-child(3n+1){transition-delay:calc(var(--i)*16ms + 25ms)}
+#interface.text-focus-active .book-wrap{filter:brightness(.72) saturate(.8);transition:filter .45s}
+#interface.text-focus-active .neon-focus-target.neon-focused{filter:drop-shadow(0 0 22px var(--focus-color,#8ee8e0)) brightness(1.2)}
+.chapterView .neon-focus-target.neon-focused{transform:translateZ(90px) scale(1.055)}
+@media(hover:none){.neon-focus-target.neon-focused{transform:none}.neon-focus-target.neon-focused .neon-char{transform:none}}
+
 </style>
 </head>
 <body>
@@ -164,6 +177,33 @@ const dustGeo=new THREE.BufferGeometry(),count=1400,positions=new Float32Array(c
 const rings=new THREE.Group();scene.add(rings);for(let i=0;i<4;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(4.2+i*.48,.006,8,220),new THREE.MeshBasicMaterial({color:i%2?0x9be8e0:0xc8d7ee,transparent:true,opacity:.18-i*.025}));ring.rotation.x=Math.PI/2.4+i*.18;ring.rotation.y=i*.55;rings.add(ring)}
 let targetCam=new THREE.Vector3(0,0,12),currentCam=targetCam.clone(),clock=new THREE.Clock();function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize,{passive:true});
 renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();dust.rotation.y=t*.012;dust.rotation.x=Math.sin(t*.1)*.025;rings.rotation.y=t*.025;rings.rotation.z=Math.sin(t*.14)*.05;currentCam.lerp(targetCam,.018);camera.position.copy(currentCam);camera.lookAt(0,0,0);renderer.render(scene,camera)});
+
+// NEON CINEMATIC TEXT HYPERFOCUS: pointer-targeted camera push + sequential glyph ignition.
+const focusSelectors='h1,h2,p,.paper-mark,.kicker,.chapter b,.chapter span,.feature small,.feature h2,.feature p,.chapter-top span,.cover-title .over,.cover-title p,.cover-title small,.page-action';
+const focusColorFor=(el)=>{const chapter=el.closest('[style*="--chapter-accent"]');return chapter?getComputedStyle(chapter).getPropertyValue('--chapter-accent').trim()||'#8ee8e0':'#8ee8e0'};
+function prepareFocus(root=document){
+ root.querySelectorAll(focusSelectors).forEach(el=>{
+  if(el.dataset.neonPrepared||!el.textContent.trim())return;
+  el.dataset.neonPrepared='1';el.classList.add('neon-focus-target');
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{const text=node.nodeValue;if(!text.trim())return;const frag=document.createDocumentFragment();let index=0;for(const char of text){const span=document.createElement('span');span.className='neon-char';span.style.setProperty('--i',index++);span.textContent=char;frag.append(span)}node.parentNode.replaceChild(frag,node)});
+ });
+}
+let focusedText=null;
+function focusText(el){
+ if(!el||el===focusedText)return;
+ if(focusedText)focusedText.classList.remove('neon-focused');
+ focusedText=el;el.style.setProperty('--focus-color',focusColorFor(el));el.classList.add('neon-focused');
+ const rect=el.getBoundingClientRect(),nx=(rect.left+rect.width/2)/innerWidth-.5,ny=(rect.top+rect.height/2)/innerHeight-.5;
+ targetCam.set(nx*1.8,-ny*1.1,9.2);$('#interface').classList.add('text-focus-active');
+}
+function releaseText(){if(focusedText){focusedText.classList.remove('neon-focused');focusedText=null}targetCam.set(0,0,12);$('#interface').classList.remove('text-focus-active')}
+prepareFocus();
+document.addEventListener('pointerover',e=>{const el=e.target.closest?.('.neon-focus-target');if(el)focusText(el)});
+document.addEventListener('pointerout',e=>{if(focusedText&&e.target.closest?.('.neon-focus-target')===focusedText&&!focusedText.contains(e.relatedTarget))releaseText()});
+const focusObserver=new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1)prepareFocus(n)})));
+focusObserver.observe(document.body,{childList:true,subtree:true});
+
 const observer=new ResizeObserver(()=>resize());observer.observe(document.body);
 </script>
 </body></html>
