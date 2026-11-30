@@ -113,6 +113,22 @@ Do not remove, merge or silently downgrade these approved modules to reduce scop
 - Support reduced motion and controls to lower/disable intense effects.
 - Camera permission is requested only when needed with an explanation. Never activate camera/microphone silently. Do not transmit hand/camera data without explicit informed consent.
 
+
+
+6.1. EXTERNAL UI REFERENCE INTEGRATION — APPROVED + DOCUMENTED
+- Decision closed: no more Lucian/ThreeUI catalog-selection batches. Preserve the 93 USER-APPROVED Lucian entries and their exact IDs in NEON_TRINER_UI_INTEGRATION.md; do not expand this into a 480-element catalog import.
+- The ten ThreeUI pages listed in NEON_TRINER_UI_INTEGRATION.md are SELF-APPROVED visual/interaction references only: Kage Landing, Vanta Rift, Saltmere, Studio Glass, Liquid Glass Dock, Ashen One Holo Card, Bestsellers Showcase, Codex Astra, Meng Timeline and Emberline Signal. They do not authorize wholesale copying of the site, Pro/Beta source, remote thumbnails, fonts or assets.
+- Use one shared design system and component layer across the cinematic intro, workspace shell, editor, canvas, AI Core, workflow, diagnostics and publishing/site-builder modules. Consolidate patterns into reusable primitives; do not create one component per catalog card.
+- Core shell: cinematic entry, collapsible desktop side rail, touch-first mobile bottom navigation, global search/command palette, contextual actions, consistent notifications and keyboard shortcuts.
+- Creative workspace: split panes, file/resource tree, canvas/viewport and minimap, layers, vector/gradient controls, grid/snap guides, inspector and undo/redo with shared selection/state.
+- AI/workflow: prompt input, streaming response, explicit thinking/agent states, tool approval, queue/progress and optional voice control. Clearly label mock/local behavior; never imply an external model is connected unless configured and tested.
+- Diagnostics/data: event replay, log filtering, version history, capacity/storage telemetry, release gates and network diagnosis. Label sample data.
+- Publishing-only patterns: bento, hero, CTA, testimonials, pricing, phone input, product hotspots and mini-player are conditional site-builder/published-preview components, not permanent clutter in the core editor.
+- ThreeUI's public package is React/Three.js-oriented; Lucian snippets are HTML/CSS/JS. Do not install either blindly into the existing vanilla prototype. Verify exact component availability, package/framework compatibility and code/asset/font licenses before reuse. Prefer framework-native ports and minimal dependencies.
+- Repository audit baseline: main currently contains NEON_CREATIVE_STUDIO_PB1_LANDSCAPE_FIXED (6).html as a single-file prototype (one inline script; no modular app source in that file). Preserve it as a reference and migrate incrementally into the required modular source tree; do not keep growing a monolithic HTML file.
+- Current status: Lucian 93 USER-APPROVED; ThreeUI references SELF-APPROVED; this integration register and prompts DOCUMENTED. Application code IMPLEMENTED/VERIFIED: NOT CLAIMED. Only mark implementation or verification with actual source changes and test evidence.
+- Detailed catalog mapping, exact IDs, reference links, license gates and staging order: NEON_TRINER_UI_INTEGRATION.md.
+
 7. SAME FEATURES IN ALL THREE PERFORMANCE PROFILES
 MOBILE, BALANCED and ULTRA are resource/rendering profiles, not different feature editions. Preserve the same approved module inventory, navigation, story and core interactions. Do not automatically cut features or silently switch to a Lite edition. Change implementation strategy, quality, resolution, cache and resource budgets only. When hardware cannot support an effect, retain the feature through a fallback and explain the limitation.
 
