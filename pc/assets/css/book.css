@@ -291,3 +291,34 @@ body.in-chapter .book-world{opacity:1;visibility:visible;transform:none}
 .world-page[data-page="engineering"] .chapter-hero h1 em{background-image:linear-gradient(110deg,#83d9e7,#9cb5f4,#fff)}
 .world-page[data-page="future"] .future-content h1 em{background-image:linear-gradient(110deg,#f2d18e,#d4a6ef,#9ed9ef)}
 @media(max-width:700px){.reader-actions{width:100%;padding:5px;border-radius:13px;backdrop-filter:blur(12px)}.reader-actions button{border-radius:8px}.world-page::before{background-size:40px 40px;opacity:.1}}
+
+
+
+/* COMPACT FEEDBACK DOCK · three independent ratings, keyboard-first */
+.rating-panel{position:fixed;z-index:50;left:50%;bottom:max(16px,env(safe-area-inset-bottom));width:min(480px,calc(100vw - 28px));padding:15px 17px 13px;border:1px solid rgba(225,235,248,.23);border-radius:17px;background:linear-gradient(145deg,rgba(29,36,48,.96),rgba(7,10,15,.97));color:#f4f6fb;box-shadow:0 22px 80px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(24px) saturate(145%);transform:translate(-50%,24px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s var(--ease),transform .4s var(--spring),visibility .3s}
+.rating-panel.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.rating-panel-head,.rating-panel-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rating-panel-head{font:8px "DM Mono",monospace;letter-spacing:.16em;color:#aab8cb}
+.rating-panel-head button{width:26px;height:26px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.07);color:#f4f6fb;font-size:17px;line-height:1}
+.rating-step{padding:7px 2px 9px}
+.rating-overline{font:8px "DM Mono",monospace;letter-spacing:.15em;color:#a9b8cb}
+.rating-step h2{margin:6px 0 3px;font-size:17px;line-height:1.35;font-weight:700;color:#fff}
+.rating-step p{margin:0;color:#b8c3d1;font-size:10px;line-height:1.6}
+.rating-stars{display:flex;gap:8px;margin:10px 0 5px}
+.rating-stars button{padding:0;border:0;background:transparent;color:#596577;font-size:27px;line-height:1;transition:color .15s,transform .18s}
+.rating-stars button:hover,.rating-stars button.is-selected{color:#f0c879;text-shadow:0 0 17px rgba(240,200,121,.28)}
+.rating-stars button:hover{transform:translateY(-2px) scale(1.08)}
+.rating-feedback{min-height:14px;color:#9eacbf;font:8px "DM Mono",monospace;letter-spacing:.05em}
+.rating-panel-foot{border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
+.rating-panel-foot>span{font:8px "DM Mono",monospace;letter-spacing:.1em;color:#8998ac}
+.rating-panel-foot button{border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:9px 16px;background:linear-gradient(110deg,#e8dfcf,#d9e6f3);color:#151b24;font:700 10px "DM Mono",monospace;letter-spacing:.1em;transition:opacity .2s,transform .2s}
+.rating-panel-foot button:disabled{opacity:.32;cursor:not-allowed}
+.rating-panel-foot button:not(:disabled):hover{transform:translateY(-2px)}
+.rating-panel-foot button span{margin-left:8px}
+@media(max-width:700px){
+ .rating-panel{bottom:max(9px,env(safe-area-inset-bottom));padding:12px 13px 10px;border-radius:14px}
+ .rating-step h2{font-size:15px}.rating-step p{font-size:9px}
+ .rating-stars{gap:10px;margin:8px 0 4px}.rating-stars button{font-size:25px}
+ .rating-panel-foot button{padding:8px 14px}
+}
+@media(prefers-reduced-motion:reduce){.rating-panel,.rating-stars button,.rating-panel-foot button{transition:none}}
