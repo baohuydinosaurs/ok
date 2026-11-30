@@ -195,7 +195,262 @@ Approved in this initial record:
 - Preserve the accepted book design.
 - Official motto: "Hy Sinh Hiệu Năng,Đổi Hiệu Ứng." / "Sacrifice Performance, Change Effects."
 
-Future additions:
-Append each newly agreed effect or interaction below with its date, exact description, scope/page, and approval status. Never silently overwrite previous entries.
+============================================================
+10. APPROVED EFFECT PROPOSALS #001–#050
+============================================================
 
-[APPEND NEWLY APPROVED EFFECTS BELOW THIS LINE]
+Approval date: 2026-11-30
+User decision: APPROVED all 50 proposals #001 through #050.
+Rejected items: None.
+Additional notes from user: None.
+Status: APPROVED REQUIREMENTS. NOT YET A CLAIM OF IMPLEMENTATION OR VERIFICATION.
+
+A. BOOK, PAGE PHYSICS, AND NAVIGATION
+
+#001 — Magnetic Book Levitation
+The book levitates with subtle tilt and rotation responding to pointer movement, with dynamic shadows and cover reflections.
+
+#002 — Hyperreal Page Physics
+Individual pages bend and turn with convincing curvature, lag, contact shadows, and physical-style motion rather than rotating as flat cards.
+
+#003 — Infinite Edge Light
+Bright white light travels along the page edges, with intensity responding to camera angle and layered page geometry.
+
+#004 — Holographic Page Projection
+When the book opens, selected introduction content may rise above the paper as layered 3D holographic elements.
+
+#005 — Deep Page Dive
+When a page is selected, the camera pushes toward the page, passes through its content plane, and transitions into the new website environment. This complements, and must preserve, the required gradual camera zoom and continued zoom after the new page appears.
+
+#006 — Paper-to-Particle Transition
+A page can disintegrate into luminous particles, which then reassemble into the next page's interface. Use as a transition treatment, not as a replacement for the required old-page fade and destination reveal.
+
+#007 — Living Cover Engraving
+The NEON TRINER cover lettering has dimensional engraved/metallic depth, with a moving light sweep and pointer-responsive highlights.
+
+#008 — Atmospheric Dust
+Fine luminous dust particles move around the book with depth, density, and direction influenced by the environment.
+
+#009 — Interactive Page Curl
+Users can drag a page corner to turn it; curvature, shadows, and response follow pointer or touch position.
+
+#010 — Portal Between Pages
+A distinct 3D portal may appear during page navigation, with the camera moving through it into the selected page's environment.
+
+B. 2D/3D WEBSITE INTERFACE
+
+#011 — Liquid Glass Morphing
+Glass-like interface cards deform fluidly, refract the background, and morph smoothly between states.
+
+#012 — Spatial UI Layers
+Interface components occupy multiple 3D planes with meaningful depth, spacing, and shadows.
+
+#013 — 3D Typography Explosion
+Headings enter in layered sequences; letters have extrusion, depth, and individual lighting treatments.
+
+#014 — Particle Cursor Trail
+The pointer leaves a luminous particle trail with delayed, fluid motion.
+
+#015 — Chromatic Glitch
+Controlled RGB separation, image distortion, and visual noise are used for selected interactions or transitions, not as constant disruptive noise.
+
+#016 — Volumetric God Rays
+Volumetric light shafts pass through the scene and respond to camera and object placement.
+
+#017 — Infinite Parallax
+Multiple background and foreground layers move independently to create deep spatial environments.
+
+#018 — Energy Ribbon System
+3D luminous ribbons flow and curve around content, responding to interaction and environmental forces.
+
+#019 — Wireframe Reconstruction
+Objects form from wireframe meshes and transition into finished materials.
+
+#020 — Cinematic Scroll Journey
+Scrolling can control camera movement, objects, and 3D environments rather than merely translating page content vertically.
+
+C. ADVANCED INTERACTION
+
+#021 — Gravity Field
+Objects are attracted to or repelled from pointer position through a controllable force field.
+
+#022 — Time Dilation
+Motion slows around an interaction point while the rest of the scene continues at a different temporal rate. Must remain readable and not impair navigation.
+
+#023 — Magnetic UI
+Buttons and selected controls subtly attract toward the pointer, with restrained movement that preserves click accuracy and accessibility.
+
+#024 — Fluid Simulation
+Interactive fluid-like motion responds to pointer input. Use a suitable GPU/shader implementation where practical.
+
+#025 — Interactive Shatter
+Selected objects can break into fragments on activation, with controlled reassembly or recovery so the interface remains usable.
+
+#026 — Soft Body Physics
+Soft objects deform under drag or touch and return naturally, with bounded motion and clear interaction affordances.
+
+#027 — Light Painting
+Users can draw luminous trails in 3D space; provide a clear way to clear/reset the drawing.
+
+#028 — Audio Reactive Visuals
+Visuals respond to audio only when the user enables the audio experience; respect browser autoplay restrictions and provide sound controls.
+
+#029 — Gesture Navigation
+Supported devices may use touch/gesture input for navigation and effect control, with conventional controls retained as fallback.
+
+#030 — Secret Interaction System
+Hidden interactions, secret input sequences, and Easter eggs reward exploration without blocking essential navigation.
+
+D. HIGH-END VISUAL EFFECTS
+
+#031 — Raymarching Worlds
+Shader-generated 3D environments using raymarching for selected scenes where quality and device support justify the cost.
+
+#032 — Volumetric Clouds
+Volumetric clouds add atmospheric depth to suitable chapter environments.
+
+#033 — Procedural Terrain
+Algorithmically generated 3D terrain supports selected environments and interactive scenes.
+
+#034 — Real-time Reflections
+Scene reflections update dynamically where practical; use appropriate quality tiers and avoid unnecessary reflection passes.
+
+#035 — Caustics Lighting
+Focused/refracted light patterns create moving optical caustics on suitable surfaces.
+
+#036 — Fractal Universe
+Animated fractal geometry provides recursive visual structures in appropriate content sections.
+
+#037 — Chromatic Refraction
+Refractive materials can separate wavelengths and create controlled chromatic optical effects.
+
+#038 — Dynamic Shadow Casting
+Shadows update as objects and lights move, with careful control of shadow quality and scene performance.
+
+#039 — Volumetric Particles
+Particles occupy a true 3D volume with depth, density, and spatial motion rather than a flat overlay.
+
+#040 — Procedural Material Morph
+Materials morph between metallic, glass, liquid, and energy-like appearances using shader-driven transitions.
+
+E. SIGNATURE / DISTINCTIVE EFFECTS
+
+#041 — Living Background
+The background evolves in response to page content, scene state, and time, while preserving text legibility.
+
+#042 — Reality Fold
+The interface space folds like a 3D sheet, creating a spatial transition between selected content states.
+
+#043 — Dimensional Split
+A page separates into multiple spatial layers, revealing depth and independently moving components.
+
+#044 — Infinite Corridor
+A 3D corridor extends as the camera moves forward, used as a navigation or chapter-transition environment.
+
+#045 — Portal Windows
+Windows reveal separate 3D environments or scenes, with clear interaction and return behavior.
+
+#046 — Reactive Architecture
+3D architectural structures change shape or respond to user input and scene state.
+
+#047 — Liquid Typography
+Typography deforms with fluid-like motion while remaining readable at rest and during interaction.
+
+#048 — Particle Typography
+Text can assemble from or dissolve into thousands of particles, with legibility and reduced-motion alternatives considered.
+
+#049 — Multi-layer Bloom
+Bloom uses multiple controlled intensity/threshold layers to create nuanced highlights without washing out the interface.
+
+#050 — Cinematic Finale
+Each chapter may end with its own designed visual showcase/transition, consistent with that chapter's identity and the site's navigation system.
+
+============================================================
+11. COMPATIBILITY, OVERLAP, AND IMPLEMENTATION ARCHITECTURE
+============================================================
+
+Review performed before recording approval:
+- No proposal is an exact duplicate of another. All 50 are retained as individually approved effects.
+- Several proposals share implementation foundations or can visually overlap. These are grouped below to avoid redundant engines, duplicate render passes, and competing controls. Grouping does NOT remove or revoke any approved effect.
+
+11.1 Shared implementation families
+
+I. Book physics and page transition:
+#001, #002, #003, #005, #006, #009, #010.
+Use one coordinated book/page state model and transition orchestrator. Page-curl physics, book levitation, edge lighting, camera dive, particle transition, and portal passage are composable treatments. Avoid running conflicting page-turn and portal transitions simultaneously.
+
+II. Holographic and spatial interface:
+#004, #012, #017, #019, #043, #045, #046.
+Share a spatial scene/layout system, depth layers, and scene lifecycle. Use the same coordinate conventions and interaction routing.
+
+III. Glass, refraction, and optical lighting:
+#011, #016, #034, #035, #037, #049.
+Share material and lighting infrastructure where practical. These are distinct visual effects, not duplicate features: glass deformation, light shafts, reflections, caustics, chromatic refraction, and layered bloom have different outputs.
+
+IV. Particle and energy systems:
+#008, #014, #018, #027, #039, #048.
+Share particle buffers, GPU update paths, emitter lifecycle, and pointer/audio inputs where practical. Cursor trails, ribbons, light painting, volumetric particles, dust, and particle typography remain distinct behaviors.
+
+V. Motion, camera, and environment:
+#020, #031, #032, #033, #036, #041, #044.
+Share camera timeline, scene loading, procedural environment management, and transition hooks. Do not force all chapters to use the same environment.
+
+VI. Physics and interaction:
+#021, #022, #023, #024, #025, #026, #029, #030.
+Use a unified interaction/event layer and shared time/force abstractions where possible. Keep effect-specific behavior modular and prevent physics systems from fighting over the same object.
+
+VII. Typography and material transformation:
+#007, #013, #015, #037, #040, #047.
+Share typography/material shader utilities where practical. Preserve independent visual controls for cover engraving, 3D headings, glitch, chromatic refraction, material morphing, and liquid text.
+
+VIII. Chapter presentation:
+#028, #030, #050.
+Coordinate optional audio, secret interactions, and chapter finales with each chapter's state and navigation. Audio remains opt-in.
+
+11.2 Important overlap resolutions
+- #005 Deep Page Dive and #010 Portal Between Pages are compatible sequential/alternative transition layers. Do not let either bypass the required camera zoom, old-page fade, new-page reveal, and continued camera zoom.
+- #006 Paper-to-Particle Transition and #019 Wireframe Reconstruction can be composed as successive stages, but avoid duplicate particle/mesh rebuilds for the same object.
+- #014 Particle Cursor Trail and #018 Energy Ribbon System can share motion trails but must remain visually distinguishable: small trailing particles versus broad flowing 3D ribbons.
+- #016 Volumetric God Rays and #032 Volumetric Clouds can share atmospheric lighting, but clouds are environment geometry/volume and god rays are light shafts.
+- #011 Liquid Glass Morphing, #034 Real-time Reflections, and #037 Chromatic Refraction can share material infrastructure but are separate material/optics behaviors.
+- #017 Infinite Parallax and #020 Cinematic Scroll Journey share scroll/camera signals but serve different purposes: layered depth response versus scroll-driven scene/camera progression.
+- #021 Gravity Field and #023 Magnetic UI both attract objects toward a pointer, but #021 is a scene-level force field and #023 is a restrained control-level affordance.
+- #024 Fluid Simulation and #026 Soft Body Physics both deform forms, but fluid simulation models flowing media while soft-body physics deforms bounded objects.
+- #025 Interactive Shatter and #006 Paper-to-Particle Transition both fragment visuals, but one is a user-triggered object interaction and the other is a page-navigation transition.
+- #028 Audio Reactive Visuals must be opt-in and cannot assume microphone access. Prefer audio playback analysis when the user enables sound; request microphone permission only if a feature explicitly needs it.
+- #031 Raymarching Worlds, #034 Real-time Reflections, #038 Dynamic Shadow Casting, #039 Volumetric Particles, and #049 Multi-layer Bloom can be GPU-intensive. They remain approved for the PC-first experience; implement adaptive quality controls rather than deleting them from the design.
+- #029 Gesture Navigation supplements, and never replaces, mouse, keyboard, touch controls, or accessible navigation.
+- #030 Secret Interaction System and #050 Cinematic Finale must never block or trap normal users from reaching page content.
+
+11.3 Implementation constraints
+- Prefer shared render infrastructure and reusable shader/material libraries over one unrelated renderer per effect.
+- Manage GPU resources, render targets, event listeners, and animation loops with explicit lifecycle/disposal.
+- Use instancing/batching and GPU simulation for large particle/geometry workloads where suitable.
+- Avoid redundant full-screen post-processing passes; combine compatible optical effects where quality remains acceptable.
+- Avoid multiple independent systems controlling the same camera or transform at once. Use one camera/transition timeline with composable tracks.
+- Provide quality profiles for mobile/balanced/ultra as implementation strategy, while preserving the full PC-first target. A lower profile adapts rendering cost; it must not redefine the approved visual concept.
+- Include reduced-motion and accessible input alternatives without removing the intended rich-motion PC experience.
+- Respect browser autoplay, audio, pointer-lock, and permission rules.
+- These are architecture and compatibility notes, not evidence that implementation or performance tests have occurred.
+
+============================================================
+12. STATUS AND FUTURE APPEND-ONLY LOG
+============================================================
+
+Current approved effect count: 50 (#001–#050).
+Rejected in this approval batch: None.
+Compatibility review: Completed at proposal/architecture level.
+Exact duplicates found: None.
+Implementation status: NOT VERIFIED / NOT CLAIMED.
+Runtime performance status: NOT TESTED / NOT CLAIMED.
+Browser/device compatibility status: NOT TESTED / NOT CLAIMED.
+
+For every future approved addition, append a dated entry with:
+- Exact effect ID and name.
+- User-approved description and intended page/scope.
+- Compatibility/overlap review.
+- Dependencies or constraints.
+- Approval status.
+- Separate implementation and verification status.
+
+[APPEND FUTURE APPROVED EFFECTS BELOW THIS LINE]
