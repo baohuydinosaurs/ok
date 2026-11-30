@@ -11,11 +11,21 @@ function updateNavigation(){
  $("#world-kicker").textContent=labels[i];$("#world-page-number").textContent=n+" / "+total;
  $("#page-progress").textContent=n+" / "+total;$("#page-prev").disabled=i===0;$("#page-next").disabled=i===pages.length-1;
 }
+function animatePageItems(target){
+ const scroller=$(".page-scroll",target);
+ const selector=".section-meta,.chapter-card,.principle-grid article,.visual-tile,.engineering-grid article,.ecosystem-grid article,.future-steps>div,.story-columns,.manifesto-grid,.vision-quote blockquote";
+ const items=$(selector,target);
+ if(reduceMotion){items.forEach(el=>el.classList.add("reveal-item","is-revealed"));return;}
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("is-revealed");observer.unobserve(entry.target);}
+ }),{root:scroller,threshold:.12,rootMargin:"0px 0px -30px 0px"});
+ items.forEach((el,i)=>{if(el.classList.contains("is-revealed"))return;el.classList.add("reveal-item");el.style.setProperty("--reveal-delay",Math.min(i%4,3)*75+"ms");observer.observe(el);});
+}
 function revealPage(page){
  const target=$('[data-page="'+page+'"]');if(!target)return;
  target.classList.remove("is-exiting");target.classList.add("is-active");
  const scroller=$(".page-scroll",target);if(scroller)scroller.scrollTop=0;
- current=page;updateNavigation();
+ animatePageItems(target);current=page;updateNavigation();
 }
 function setProductDetails(key){
  const data={
@@ -72,7 +82,14 @@ async function boot(){
   host.innerHTML='<section class="load-error"><h1>Không thể mở nội dung sách</h1><p>Vui lòng tải lại trang. Nếu lỗi tiếp tục, kiểm tra kết nối tới tệp pages.html.</p></section>';
   return;
  }
- host.addEventListener("click",e=>{
+ host.addEventListener("pointermove",e=>{
+  if(!matchMedia("(pointer:fine)").matches)return;
+  const card=e.target.closest(".chapter-card");if(!card)return;
+  const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  card.style.transform="perspective(850px) rotateX("+(-y*5).toFixed(2)+"deg) rotateY("+(x*6).toFixed(2)+"deg) translateY(-5px)";
+},{passive:true});
+host.addEventListener("pointerleave",e=>{const card=e.target.closest?.(".chapter-card");if(card)card.style.transform="";},true);
+host.addEventListener("click",e=>{
   const open=e.target.closest("[data-open-page]");if(open){e.preventDefault();navigate(open.dataset.openPage);return;}
   const home=e.target.closest("[data-home]");if(home){e.preventDefault();goHome();return;}
   const choice=e.target.closest(".product-choice");if(choice)setProductDetails(choice.dataset.product);
