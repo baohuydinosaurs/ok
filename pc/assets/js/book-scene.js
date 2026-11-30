@@ -96,7 +96,7 @@ export async function mountBookScene({canvas,onReady=()=>{},onFallback=()=>{}}){
   if(!opened)return;
   const targetZ=4.7-Math.min(index,6)*.035;
   const targetX=.1+Math.min(index,6)*.025;
-  tween(t=>{camera.position.z=6.95+(targetZ-6.95)*t;camera.position.x=targetX*t;camera.position.y=.08*Math.sin(t*Math.PI);camera.lookAt(targetX*.4,0,0);},reduceMotion?1:850);
+  return tween(t=>{camera.position.z=6.95+(targetZ-6.95)*t;camera.position.x=targetX*t;camera.position.y=.08*Math.sin(t*Math.PI);camera.lookAt(targetX*.4,0,0);},reduceMotion?1:850);
  }
  function resize(){if(disposed||!renderer)return;const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(document.documentElement);
@@ -117,6 +117,6 @@ export async function mountBookScene({canvas,onReady=()=>{},onFallback=()=>{}}){
  return{
   openBook,zoomToPage,
   setVisible(value){visible=!!value;if(visible)start();else stop();},
-  dispose(){if(disposed)return;disposed=true;stop();animationToken++;resizeObserver.disconnect();window.removeEventListener("pointermove",pointerMove);window.removeEventListener("resize",resize);geometrySet.forEach(g=>g.dispose());materialSet.forEach(m=>m.dispose());textureSet.forEach(t=>t.dispose());renderer?.dispose();}
+  dispose(){if(disposed)return;disposed=true;stop();animationToken++;resizeObserver.disconnect();window.removeEventListener("pointermove",pointerMove);window.removeEventListener("resize",resize);geometrySet.forEach(g=>g.dispose());const allMaterials=new Set();scene?.traverse(object=>{if(object.material){if(Array.isArray(object.material))object.material.forEach(m=>allMaterials.add(m));else allMaterials.add(object.material);}});allMaterials.forEach(m=>m.dispose());textureSet.forEach(t=>t.dispose());renderer?.dispose();}
  };
 }
