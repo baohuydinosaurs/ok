@@ -96,7 +96,12 @@ document.getElementById("back").addEventListener("click",goHome);
 const dossier="https://raw.githubusercontent.com/baohuydinosaurs/ok/main/NEON_TRINER_IDEA_DOSSIER.html";
 fetch(dossier).then(r=>{if(!r.ok)throw Error("Dossier unavailable");return r.text()}).then(html=>{
  const doc=new DOMParser().parseFromString(html,"text/html");
- source=[...doc.querySelectorAll("main section")].filter(s=>s.querySelector("h2,h3"));
+ source=[...doc.querySelectorAll("main h2")].map(h=>{
+ const card=doc.createElement("section");card.append(h.cloneNode(true));
+ let n=h.nextElementSibling;
+ while(n&&n.tagName!=="H2"){card.append(n.cloneNode(true));n=n.nextElementSibling}
+ return card;
+});
 }).catch(()=>{source=[]});
 })();
 </script>
