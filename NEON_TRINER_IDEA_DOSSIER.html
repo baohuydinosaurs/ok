@@ -3509,4 +3509,42 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
 <li>SELF-APPROVED + DOCUMENTED; IMPLEMENTED/VERIFIED chỉ được ghi khi có code và bằng chứng kiểm thử thực tế.</li>
 </ul></section>
 
+
+<section id="ui-reference-integration">
+<h2>15 · ThreeUI + Lucian — hệ thống tham chiếu giao diện và quyết định tích hợp</h2>
+<p><strong>Trạng thái:</strong> 93 mục Lucian USER-APPROVED; 10 trang ThreeUI SELF-APPROVED làm tham chiếu hình ảnh/tương tác; bộ quyết định được DOCUMENTED trong ba prompt, dossier và <code>NEON_TRINER_UI_INTEGRATION.md</code>. Chưa tuyên bố IMPLEMENTED hoặc VERIFIED trong ứng dụng.</p>
+<h3>Nguyên tắc chọn lọc</h3>
+<ul>
+<li>Không nhập nguyên thư viện 480 phần tử Lucian hay toàn bộ website ThreeUI. Chỉ dùng 93 mục Lucian đã được duyệt và 10 tham chiếu ThreeUI đã chọn; không mở thêm batch.</li>
+<li>Hợp nhất thành một design system, component layer và state model dùng chung. Không tạo component trùng lặp chỉ vì khác tên trong catalog.</li>
+<li>ThreeUI là package React/Three.js-oriented; Lucian cung cấp snippet HTML/CSS/JS. Phải port theo framework thực tế, kiểm tra dependency, hiệu năng và license của từng asset/font trước khi tái sử dụng.</li>
+<li>Marketing/commerce/social-proof chỉ xuất hiện trong module website builder hoặc preview khi cần, không chen vào workspace lập trình cốt lõi.</li>
+</ul>
+<h3>10 tham chiếu ThreeUI tự chọn</h3>
+<ol>
+<li><a href="https://threeui.com/hero/dark-souls-holo-card/ashen-one">Ashen One Holo Card</a> — thẻ tài nguyên holographic.</li>
+<li><a href="https://threeui.com/landing-pages/saltmere">Saltmere</a> — trình bày scene/canvas không gian.</li>
+<li><a href="https://threeui.com/landing-pages/kage-landing-page">Kage Landing Page</a> — intro điện ảnh và phân cấp nội dung.</li>
+<li><a href="https://threeui.com/hero/bestsellers-book-showcase">Bestsellers Book Showcase</a> — thư viện preset/tài nguyên.</li>
+<li><a href="https://threeui.com/motion-design/codex-astra">Codex Astra</a> — ngôn ngữ hình ảnh AI Core.</li>
+<li><a href="https://threeui.com/three-js/studio-glass">Studio Glass</a> — bề mặt workspace và chiều sâu.</li>
+<li><a href="https://threeui.com/motion-design/meng-timeline">Meng Timeline</a> — timeline clip/animation.</li>
+<li><a href="https://threeui.com/motion-design/emberline-signal">Emberline Signal</a> — trạng thái xử lý và kinetic typography.</li>
+<li><a href="https://threeui.com/landing-pages/vanta-rift-landing-page">Vanta Rift</a> — portal navigation và chuyển cảnh.</li>
+<li><a href="https://threeui.com/css/animated-top-dock/glass">Animated Top Dock / Glass</a> — dock quick-action có fallback cảm ứng.</li>
+</ol>
+<h3>Ánh xạ 93 mục Lucian</h3>
+<p>Toàn bộ ID và tên chính xác đã được đối chiếu với catalog chính thức và phân nhóm trong <code>NEON_TRINER_UI_INTEGRATION.md</code>. Thứ tự triển khai: P0 shell/editor; P1 AI/workflow/diagnostics; P2 publishing/site-builder. P0/P1/P2 là thứ tự triển khai, không phải xóa hay thu hồi các mục đã duyệt.</p>
+<h3>Kiểm tra hiện trạng nguồn</h3>
+<p>Ở baseline được kiểm tra, repository có <code>NEON_CREATIVE_STUDIO_PB1_LANDSCAPE_FIXED (6).html</code> là prototype một file với một script inline, không phải source tree modular theo kiến trúc NEON TRINER. Giữ prototype làm mốc tham chiếu; chuyển dần hành vi sang source modular có contract và test, không tiếp tục phình file HTML đơn.</p>
+<h3>License, hiệu năng và nghiệm thu</h3>
+<ul>
+<li>ThreeUI Community có mã nguồn MIT nhưng phải xác minh component cụ thể thuộc Community hay Pro/Beta; license hình ảnh, font và asset được kiểm tra riêng.</li>
+<li>Lucian công bố mã phần tử MIT; giữ attribution/license notice theo yêu cầu. Không tự động lấy toàn bộ 480 phần tử.</li>
+<li>Touch-first, keyboard/focus, reduced motion, contrast, text scaling, safe area, virtual keyboard và portrait fallback phải được giữ.</li>
+<li>Ba profile có cùng tính năng; chỉ thay ngân sách tài nguyên/chất lượng. Lazy-load 3D/shader, quản lý context loss và disposal.</li>
+<li><strong>APPROVED/DOCUMENTED không đồng nghĩa IMPLEMENTED/VERIFIED.</strong> Chỉ đổi trạng thái khi có code thật và bằng chứng test.</li>
+</ul>
+</section>
+
 </body></html>
