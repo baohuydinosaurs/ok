@@ -1,0 +1,201 @@
+NEON TRINER PC
+MASTER EFFECTS & EXPERIENCE SPECIFICATION
+Repository: baohuydinosaurs/ok
+File: neon_triner_pc.txt
+Purpose: Canonical append-only record of effects and interaction requirements explicitly agreed for the NEON TRINER website.
+
+============================================================
+0. DOCUMENT RULES
+============================================================
+
+1. This file records NEON TRINER website requirements only.
+2. NEVER mix in requirements, storylines, scenes, or effects belonging to the user's separate film-simulation project.
+3. Only add an effect to the APPROVED section after the user and assistant have explicitly agreed on it.
+4. When a new effect is agreed, append it to this file. Do not silently replace, erase, or rewrite earlier approved requirements.
+5. Keep proposed, unconfirmed, implemented, and verified items clearly separated. A proposal is NOT an approval. An approved requirement is NOT proof of implementation.
+6. Never claim IMPLEMENTED or VERIFIED unless the source code has actually been changed/read back and the relevant behavior has been tested.
+7. Preserve the accepted 3D book design. Do not redesign or materially alter it without the user's approval.
+8. The user's exact official motto is:
+   Vietnamese: "Hy Sinh Hiệu Năng,Đổi Hiệu Ứng."
+   English: "Sacrifice Performance, Change Effects."
+
+============================================================
+1. CORE PRODUCT VISION
+============================================================
+
+NEON TRINER is a premium, public-facing official website intended for real users and commercial use. It must not feel like an ordinary website with a decorative book placed on top. The book is the main navigation gateway into a collection of fully realized website experiences.
+
+The user prioritizes rich visual effects and motion over conservative performance optimization, especially on powerful PCs. Be ambitious with 2D, 3D, camera movement, lighting, materials, shaders, particles, transitions, and interactive responses. Do not arbitrarily remove effects merely to make the PC experience lightweight. Still build responsibly so the experience can be adapted for mobile and less capable devices without compromising the intended PC-first presentation.
+
+Each inner page/chapter should have its own visual identity, palette, atmosphere, content layout, imagery, motion language, and interaction mechanics. Avoid making every chapter look like the same template with different text. Effects may be layered and combined; there is no fixed small effect-count ceiling.
+
+============================================================
+2. APPROVED BOOK / ENTRY EXPERIENCE
+============================================================
+
+2.1 Initial state
+- The first screen presents a fully closed 3D book.
+- The book cover title is exactly: "NEON TRINER".
+- The author credit is exactly: "BaoHuy".
+- The book's characteristic appearance is a black cover with bright white luminous page edges.
+- Preserve the accepted book design and its overall visual appearance unless the user explicitly approves a redesign.
+- The book should have convincing 3D depth, material, lighting, shadows, thickness, spine, and perspective.
+
+2.2 Opening the book
+- Clicking/tapping the cover opens the book with a convincing 3D cover/page-turn animation.
+- The first revealed inner page is an introduction page.
+- The introduction page must be deliberately designed, not a plain text dump.
+- The user specifically wants the assistant to draw/create visual elements for the introduction page and compose the accompanying content. Include illustrations, designed sections, headings, imagery, and readable copy.
+
+============================================================
+3. APPROVED PAGE-TO-WEBSITE CAMERA TRANSITION
+============================================================
+
+This transition is a core interaction and must apply to every selectable page, not only one showcase page.
+
+Required sequence:
+1. The user selects/clicks any page in the book.
+2. The camera begins a gradual, smooth zoom toward the selected page.
+3. The old book/page view fades away progressively.
+4. The newly selected page's website experience appears during the transition.
+5. The camera continues zooming after the new experience begins to appear.
+6. The camera finally settles at a framing that gives the user a clear, comprehensive view of the new website page.
+
+Important:
+- The camera must not stop zooming as soon as the new page first appears.
+- The old page must fade as part of the transition.
+- The destination must be a genuine website view, not merely a magnified paper texture or a flat screenshot pasted onto a page.
+- Apply the same overall transition logic to all other selectable pages. Individual chapters may have distinct transition styling while preserving this required sequence.
+- Motion should feel deliberate, cinematic, smooth, and spatially coherent.
+
+============================================================
+4. APPROVED INNER-PAGE EXPERIENCE
+============================================================
+
+Every inner page is a real website experience with:
+- Actual, meaningful page content.
+- Carefully designed layout and typography.
+- Relevant imagery and custom visual illustrations.
+- 2D and 3D visual elements.
+- Purposeful animation and motion.
+- Interactive components that genuinely respond to user input.
+- A distinct visual identity and atmosphere appropriate to that page/chapter.
+
+Do not treat inner pages as static book-page mockups. The book is the navigation and transition metaphor; after transition, the destination must function and read like a real website page.
+
+============================================================
+5. APPROVED VISUAL EFFECT DIRECTION
+============================================================
+
+The user has approved an expansive, combinable visual-effects direction for NEON TRINER. The following are approved effect families / design principles, not a claim that every effect has already been coded:
+
+A. 3D, spatial depth, and camera
+- 3D objects and layered interface depth.
+- Camera perspective and controlled camera movement.
+- Parallax and spatial depth.
+- Cinematic camera fly-through / spatial transitions where suitable.
+- Layered composition with convincing foreground, middle-ground, and background.
+
+B. Light, materials, and optical effects
+- Bloom and multi-layer glow.
+- Volumetric lighting / light beams.
+- Reflections and refraction.
+- Rich material treatments, including glass-like / liquid-glass visual language where suitable.
+- Multiple coordinated palettes and tonal combinations; do not restrict the whole site to only two colors. The black cover and bright white page edges remain the book's defining identity.
+
+C. Particles, energy, and physical response
+- Particle systems.
+- Energy/light effects.
+- Physics-inspired movement and collision responses.
+- Light trails and moving luminous elements where appropriate.
+
+D. Environments and atmosphere
+- Spatial environments with distinct atmosphere.
+- Galaxies, nebulae, portals, and dimensional visual motifs may be used where they fit the specific chapter's own identity.
+- Do not import a separate film project's plot or scene sequence into the website merely because a visual motif overlaps.
+
+E. Transformations and transitions
+- Morphing / shape transformation.
+- Disintegration and reconstruction.
+- Cinematic transitions with depth and camera motion.
+- Effects should connect meaningfully to the page content and the user's navigation action.
+
+F. Interactive visual feedback
+- Interface elements should react visibly and purposefully to user interaction.
+- Depth, lighting, motion, and visual feedback can respond to pointer, hover, click, drag, or other relevant inputs.
+- Include hidden interactions, surprises, and secret discoveries where appropriate.
+- Effects can be layered and combined rather than treated as isolated one-effect-per-element decorations.
+
+G. Sound
+- Synchronized sound design may accompany visual effects and interactions where appropriate.
+- Sound must respect user control and browser autoplay restrictions; do not force unexpected audio playback.
+
+H. Chapter identity
+- Each chapter/page should have its own world, palette, effect system, interaction style, and motion identity.
+- Avoid repetitive template-like chapters.
+- Shared design language should maintain brand coherence while allowing substantial visual variety.
+
+============================================================
+6. TECHNICAL CREATIVE DIRECTION
+============================================================
+
+The following technologies are suitable implementation directions for the approved visual goals; their mention does not mean they are already implemented:
+- Three.js / WebGL for 3D scenes and spatial experiences.
+- Custom GLSL shaders for bespoke visual materials and effects.
+- Particle systems and physics-inspired simulation.
+- Bloom, glow, depth, reflection, and refraction pipelines.
+- Camera animation and layered motion design.
+- 2D and 3D animation working together.
+
+Use the technology that best achieves the intended visual result. Do not add technology as decoration or claim a feature works merely because a library is imported.
+
+============================================================
+7. DELIVERY / QUALITY EXPECTATIONS
+============================================================
+
+Because this is intended to become the user's official public and monetized website:
+- Treat visual polish, content quality, consistency, and reliability as release requirements.
+- No unfinished placeholder copy or empty visual sections in a release build.
+- Test the book opening, page selection, camera zoom, old-page fade, new-page reveal, and final framing.
+- Test every page's actual interactions.
+- Check responsive behavior, with PC as the primary visual target and mobile still usable.
+- Check loading behavior, asset failures, console/runtime errors, and navigation recovery.
+- Keep the project maintainable and extensible as more pages and effects are added.
+- Do not report a test as passed unless it was actually performed and its result observed.
+
+============================================================
+8. EXPLICITLY NOT APPROVED / DO NOT MISLABEL
+============================================================
+
+The following items must not be represented as approved NEON TRINER effects based on the available agreement record:
+
+- Any storyline or sequence from the separate film-simulation project, including its Big Bang / Singularity / evolution / DNA / galaxy / supernova narrative. The film project is separate and must not be used as the website's effect specification.
+- "Digital Genesis" as a named, agreed website-opening sequence. This name was previously asserted without reliable confirmation and is NOT an approved requirement.
+- "Cinematic Text Hyperfocus" / "Cinematic Text Focus" as a finalized approved feature. A hover-to-focus text effect was discussed as a proposal, but it was not confirmed as approved. Do not move it into the approved list unless the user explicitly approves it.
+- "NEON EFFECT ENGINE" as an implemented feature. It was described as a future architectural vision, not an implemented system.
+- Any fixed particle count, shader preset, named effect pack, or detailed sequence not explicitly confirmed by the user.
+
+This exclusion list exists to prevent past project-mixing and unsupported claims. It does not prohibit the user from approving any of these ideas in the future.
+
+============================================================
+9. APPEND-ONLY APPROVAL LOG
+============================================================
+
+2026-11-30 — Initial canonical record created from the user's explicit NEON TRINER requirements and retrievable prior approvals.
+
+Approved in this initial record:
+- Closed black 3D book as the website's entry screen.
+- Cover title "NEON TRINER" and author "BaoHuy".
+- Bright white luminous page edges.
+- Clicking the cover opens the book to a designed and illustrated introduction page.
+- Selecting any page triggers gradual camera zoom, old-page fade, new website reveal, and continued camera zoom until the new page is comprehensively framed.
+- Every inner page is a genuine website experience with content, imagery, effects, and motion.
+- Rich combinable 2D/3D effects, spatial depth, camera, bloom/glow, volumetric light, reflections/refraction, particles/energy/physics, spatial environments, morphing/disintegration/reconstruction, interaction feedback, synchronized sound where appropriate, and distinct chapter identities.
+- PC-first visual ambition; effects are prioritized over conservative optimization.
+- Preserve the accepted book design.
+- Official motto: "Hy Sinh Hiệu Năng,Đổi Hiệu Ứng." / "Sacrifice Performance, Change Effects."
+
+Future additions:
+Append each newly agreed effect or interaction below with its date, exact description, scope/page, and approval status. Never silently overwrite previous entries.
+
+[APPEND NEWLY APPROVED EFFECTS BELOW THIS LINE]
