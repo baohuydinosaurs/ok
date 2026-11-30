@@ -275,3 +275,19 @@ body.in-chapter .book-world{opacity:1;visibility:visible;transform:none}
  .reader-hint{font-size:7px;line-height:1.5;max-width:90%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){.book-reader,.reader-actions button,.reader-chapters button{transition:none}}
+
+
+/* ThreeUI-inspired art direction: diagonal type, glass dock, matrix texture and editorial number plates. */
+.reader-actions{padding:8px;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(8,12,18,.58));box-shadow:0 18px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.18);backdrop-filter:blur(22px) saturate(145%)}
+.reader-actions button{border-radius:10px}
+.reader-chapters button{border-radius:999px;backdrop-filter:blur(16px)}
+.world-page::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at 65% 28%,#000,transparent 72%)}
+.world-page[data-page="intro"]::before,.world-page[data-page="vision"]::before,.world-page[data-page="studio"]::before,.world-page[data-page="capabilities"]::before{background-image:linear-gradient(rgba(30,35,44,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(30,35,44,.11) 1px,transparent 1px)}
+.chapter-card .chapter-num{display:grid;place-items:center;width:34px;height:34px;border:1px solid currentColor;border-radius:50%;background:rgba(255,255,255,.34);font-size:9px}
+.chapter-index .chapter-card:nth-child(1) .chapter-num{color:#b36d49}.chapter-index .chapter-card:nth-child(2) .chapter-num{color:#477ea9}.chapter-index .chapter-card:nth-child(3) .chapter-num{color:#9366b5}.chapter-index .chapter-card:nth-child(4) .chapter-num{color:#398d83}.chapter-index .chapter-card:nth-child(5) .chapter-num{color:#9a8547}.chapter-index .chapter-card:nth-child(6) .chapter-num{color:#657db9}
+.intro-title em,.chapter-hero h1 em,.product-chapter-head h1 em,.future-content h1 em{background:linear-gradient(110deg,currentColor 10%,#b48a68 45%,#718eb7 78%,currentColor 96%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.world-page[data-page="studio"] .chapter-hero h1 em{background-image:linear-gradient(110deg,#7e5da7,#c17cae,#658bb8)}
+.world-page[data-page="products"] .product-chapter-head h1 em{background-image:linear-gradient(110deg,#8de3ce,#e8e0ad,#8ab8ef)}
+.world-page[data-page="engineering"] .chapter-hero h1 em{background-image:linear-gradient(110deg,#83d9e7,#9cb5f4,#fff)}
+.world-page[data-page="future"] .future-content h1 em{background-image:linear-gradient(110deg,#f2d18e,#d4a6ef,#9ed9ef)}
+@media(max-width:700px){.reader-actions{width:100%;padding:5px;border-radius:13px;backdrop-filter:blur(12px)}.reader-actions button{border-radius:8px}.world-page::before{background-size:40px 40px;opacity:.1}}
