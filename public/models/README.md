@@ -1,19 +1,28 @@
 # Saltmere GLB specimen set
 
-Eight independent binary glTF 2.0 assets generated for the NEON TRINER Saltmere observatory gallery.
+Eight independent GLB 2.0 models power the Saltmere specimen gallery:
 
-| File | Specimen | Model form |
-|---|---|---|
-| `tideglass-shell.glb` | Tideglass | Ribbed tidal shell |
-| `pelagic-abyssal-orb.glb` | Pelagic | Abyssal orb with inner core and orbital bands |
-| `lithic-sediment-stack.glb` | Lithic | Layered sediment stack |
-| `aster-radial-bloom.glb` | Aster | Eight-petal radial bloom |
-| `nacre-pearl-fan.glb` | Nacre | Layered pearl fan |
-| `cairn-mineral-stack.glb` | Cairn | Balanced mineral cairn |
-| `drift-seed-pod.glb` | Drift | Seed pod with paired wing forms |
-| `coral-branching-specimen.glb` | Coral | Branching coral specimen |
+| GLB | Specimen |
+|---|---|
+| tideglass-shell.glb | Ribbed tidal shell |
+| pelagic-abyssal-orb.glb | Abyssal orb with inner core and orbital bands |
+| lithic-sediment-stack.glb | Layered sediment stack |
+| aster-radial-bloom.glb | Radial petal bloom |
+| nacre-pearl-fan.glb | Layered nacre fan |
+| cairn-mineral-stack.glb | Irregular mineral cairn |
+| drift-seed-pod.glb | Seed pod and wing forms |
+| coral-branching-specimen.glb | Branching coral |
 
-- Format: GLB / glTF 2.0, one named mesh per file.
-- Each file contains vertex positions, normals, triangle indices, and a PBR metallic-roughness material.
-- The models are original low-poly procedural meshes authored for this project, not downloaded ThreeUI source assets.
-- The gallery uses one shared WebGL renderer with scissored card viewports to avoid creating eight WebGL contexts.
+## Runtime material pipeline
+
+The gallery loads each GLB independently, then builds three project-authored PBR maps on-device: albedo, tangent-space normal, and roughness. They are packed into shared atlases so eight materials can share GPU textures. Quality levels choose per-specimen atlas tile resolution:
+
+- LIGHT: 128 px
+- MEDIUM: 256 px
+- STRONG: 384 px
+- ULTRA: 768 px
+- SUPER ULTRA: 1024 px
+
+Mobile devices cap texture tiles at 512 px and cap pixel ratio. STRONG and above subdivide and subtly displace mesh geometry within a triangle budget. Models load lazily with at most two concurrent requests; one WebGL renderer serves all card viewports. The download action exports the currently textured and refined specimen as a standalone GLB.
+
+The sculpt and material detail are procedural, not photogrammetry or a physically scanned asset. This delivers textured, art-directed 3D forms without claiming scanned photorealism.

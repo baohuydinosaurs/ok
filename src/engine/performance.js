@@ -1,1 +1,12 @@
-export const profiles={'LIGHT':{dpr:1,particles:90,exposure:1.02},'MEDIUM':{dpr:1.35,particles:220,exposure:1.08},'STRONG':{dpr:1.65,particles:420,exposure:1.12},'ULTRA':{dpr:2,particles:760,exposure:1.16},'SUPER ULTRA':{dpr:2.5,particles:1250,exposure:1.22}};const KEY='neon-triner-quality-v1';export function getProfile(){return profiles[localStorage.getItem(KEY)]||profiles.MEDIUM}export function getProfileName(){return localStorage.getItem(KEY)||'MEDIUM'}export function chooseProfile(n){if(profiles[n]){localStorage.setItem(KEY,n);location.reload()}}export function createFPSMeter(fn){let n=0,last=performance.now(),alive=true,id;function tick(t){if(!alive)return;n++;if(t-last>=500){fn(Math.round(n*1000/(t-last)));n=0;last=t}id=requestAnimationFrame(tick)}id=requestAnimationFrame(tick);return()=>{alive=false;cancelAnimationFrame(id)}}
+export const profiles={
+ LIGHT:{dpr:1,particles:55,exposure:1.02,textureTile:128},
+ MEDIUM:{dpr:1.2,particles:110,exposure:1.06,textureTile:256},
+ STRONG:{dpr:1.5,particles:190,exposure:1.1,textureTile:384},
+ ULTRA:{dpr:1.8,particles:320,exposure:1.14,textureTile:768},
+ 'SUPER ULTRA':{dpr:2.2,particles:520,exposure:1.18,textureTile:1024}
+};
+const KEY='neon-triner-quality-v2';
+export function getProfileName(){const n=localStorage.getItem(KEY);return profiles[n]?n:'MEDIUM';}
+export function getProfile(){return profiles[getProfileName()];}
+export function chooseProfile(n){if(profiles[n]&&n!==getProfileName()){localStorage.setItem(KEY,n);location.reload();}}
+export function getRenderBudget(p){const mobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);return{mobile,dpr:Math.min(devicePixelRatio||1,p.dpr,mobile?1.35:2.2),textureTile:mobile?Math.min(p.textureTile,512):p.textureTile};}
