@@ -19,3 +19,7 @@
 .glb-download{display:inline-flex;margin:8px 0 18px;padding:10px 14px;border:1px solid #9ce9df66;border-radius:4px;color:#bdfbf1;text-decoration:none;font:9px 'DM Mono';letter-spacing:.12em;background:#9ce9df0c}
 .glb-download:hover{background:#9ce9df20}
 @media(max-width:760px){.product-shape.model-view{height:128px}.specimen-loading{font-size:8px;max-width:90%;white-space:normal;text-align:center}}
+
+.glb-item-download{display:inline-flex;margin-top:8px;color:#9ce9df;text-decoration:none;font:8px 'DM Mono';letter-spacing:.1em;border-bottom:1px solid #9ce9df55;padding-bottom:3px}
+.glb-item-download:hover{color:#eafffb;border-color:#eafffb}
+.model-error{display:block;padding:45px 5px 0;text-align:center;font:8px 'DM Mono';color:#ffb1a7}
