@@ -366,7 +366,7 @@ const qualityButtons=[...document.querySelectorAll('.perf-mode')],qualityLabel=$
 function applyQuality(name,announce=true){
  const p=qualityProfiles[name]||qualityProfiles.medium,deviceDpr=window.devicePixelRatio||1;
  renderer.setPixelRatio(Math.max(.7,Math.min(2,deviceDpr*p.dpr)));renderer.setSize(innerWidth,innerHeight,false);
- dustGeo.setDrawRange(0,p.dust);dustMat.opacity=p.dustOpacity;
+ dustGeo.setDrawRange(0,p.dust);dust.material.opacity=p.dustOpacity;
  trailGeo.setDrawRange(0,p.trail);trailMat.opacity=p.trailOpacity;trailMat.size=p.trailSize;
  qualityButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quality===name)));
  if(qualityLabel)qualityLabel.textContent=p.label;
