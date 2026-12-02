@@ -14,7 +14,7 @@ const SHAPES=[
   () => new THREE.IcosahedronGeometry(1.05,1)
 ];
 
-export function mountWorldScene(host,chapter,onRender){
+export function mountWorldScene(host,chapter,onRender,profile={dpr:1.2,particles:90,exposure:1.08}){
   const canvas=document.createElement('canvas');
   host.tabIndex=0;host.setAttribute('role','group');host.setAttribute('aria-label','Interactive 3D model of '+chapter.title+'. Use arrow keys to rotate and plus or minus to zoom.');
   canvas.className='world-3d-canvas';
@@ -48,17 +48,19 @@ export function mountWorldScene(host,chapter,onRender){
   const key=new THREE.DirectionalLight('#ffffff',2.2);key.position.set(3,4,5);
   const fill=new THREE.PointLight(chapter.accent,18,9);fill.position.set(-3,-1,2);
   scene.add(ambient,key,fill);
-  const positions=new Float32Array(90*3);
-  for(let i=0;i<90;i++){const radius=2.3+Math.random()*1.4,angle=Math.random()*Math.PI*2;positions[i*3]=Math.cos(angle)*radius;positions[i*3+1]=(Math.random()-.5)*3;positions[i*3+2]=Math.sin(angle)*radius;}
+  const mobile=matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+  const particleCount=Math.max(36,Math.min(profile.particles||90,mobile?120:220));
+  const positions=new Float32Array(particleCount*3);
+  for(let i=0;i<particleCount;i++){const radius=2.3+Math.random()*1.4,angle=Math.random()*Math.PI*2;positions[i*3]=Math.cos(angle)*radius;positions[i*3+1]=(Math.random()-.5)*3;positions[i*3+2]=Math.sin(angle)*radius;}
   const particleGeometry=new THREE.BufferGeometry();particleGeometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
   const particleMaterial=new THREE.PointsMaterial({color:'#d9fff8',size:.022,transparent:true,opacity:.65,depthWrite:false});
   const particles=new THREE.Points(particleGeometry,particleMaterial);scene.add(particles);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,profile.dpr||1.2,mobile?1.35:1.8));
   renderer.setClearColor(0,0);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.08;
+  renderer.toneMappingExposure=profile.exposure||1.08;
   let alive=true,raf=0,last=0,dragging=false,lastX=0,lastY=0;
   function resize(){const rect=host.getBoundingClientRect();const w=Math.max(1,Math.round(rect.width)),h=Math.max(1,Math.round(rect.height));camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
   const observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;
