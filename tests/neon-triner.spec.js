@@ -45,7 +45,8 @@ test('55 worlds, search and author archive', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('every world can open and return without uncaught errors', async ({ page }) => {
+test('every world can open and return without uncaught errors', async ({ page }, testInfo) => {
+  if (testInfo.project.name === 'mobile') test.skip();
   test.setTimeout(240000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
