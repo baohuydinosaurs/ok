@@ -51,6 +51,8 @@ test('every world can open and return without uncaught errors', async ({ page })
     await expect(card).toBeVisible();
     await card.click();
     await expect(page.locator('.chapter-hero h1')).toBeVisible();
+    await expect(page.locator('.chapter-content .info-card small').filter({ hasText: /0[1-3] \/ FIELD/ })).toHaveCount(3);
+    await expect(page.locator('.chapter-content')).not.toContainText('key concepts, evidence, visual references');
     await returnToCatalog(page);
   }
   expect(errors).toEqual([]);
@@ -60,6 +62,10 @@ test('pagination reaches the final world', async ({ page }) => {
   test.setTimeout(120000);
   await page.goto('/');
   await revealIntro(page);
+  await page.locator('#sound-toggle').click();
+  await expect(page.locator('#sound-toggle')).toHaveAttribute('aria-pressed', 'false');
+  await page.locator('#sound-toggle').click();
+  await expect(page.locator('#sound-toggle')).toHaveAttribute('aria-pressed', 'true');
   for (let i = 0; i < 27; i++) {
     await page.locator('#next').click();
     await expect(page.locator('#page-count')).toHaveText(String(Math.min((i + 1) * 2 + 1, 55)).padStart(2, '0') + ' / 55');
