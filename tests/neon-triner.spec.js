@@ -121,6 +121,9 @@ test('NEON Web Foundry exposes its ten workbenches', async ({ page }) => {
   await expect(page.locator('#chapter-view')).toContainText('DISCOVERED');
   await expect(page.locator('#chapter-view')).toContainText('VERIFIED');
   await expect(page.locator('#chapter-view')).toContainText('TESTING & PERFORMANCE');
+  await expect(page.locator('.resource-table > div')).toHaveCount(10);
+  await expect(page.locator('#chapter-view')).toContainText('Motionary');
+  await expect(page.locator('#chapter-view')).toContainText('Awesome Web Shaders');
 });
 
 test('world field check accepts the correct answer and explains it', async ({ page }) => {
