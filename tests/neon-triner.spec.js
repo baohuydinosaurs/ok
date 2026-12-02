@@ -1,5 +1,60 @@
-import{test,expect}from'@playwright/test';
-test('55 worlds, search and author archive',async({page})=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');await expect(page).toHaveTitle(/NEON TRINER/i);await page.locator('#open-book').click();await page.locator('#catalog-open').click();await expect(page.locator('.catalog-card')).toHaveCount(55);await page.locator('#catalog-search').fill('BaoHuy');await expect(page.locator('.catalog-card')).toHaveCount(1);await page.locator('.catalog-card').click();await expect(page.locator('#chapter-view')).toContainText('RESOURCE VAULT');await page.locator('#back-book').click();expect(errors).toEqual([])});
-test('every world can open and return without uncaught errors',async({page})=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');await page.locator('#open-book').click();await page.locator('#catalog-open').click();for(let id=1;id<=55;id++){await page.locator('.catalog-card[data-id="'+id+'"]').click();await expect(page.locator('.chapter-hero h1')).toBeVisible();await page.locator('#back-book').click();await page.locator('#catalog-open').click()}expect(errors).toEqual([])});
-test('pagination reaches the final world',async({page})=>{test.setTimeout(120000);await page.goto('/');await page.locator('#open-book').click();for(let i=0;i<53;i++){await page.locator('#next').click();await expect(page.locator('#page-count')).toHaveText(String(i+2).padStart(2,'0')+' / 55');await page.waitForTimeout(850)}await expect(page.locator('#right-leaf')).toContainText('The Puzzle Society')});
-test('performance island exposes five profiles',async({page})=>{await page.goto('/');await page.locator('.island-bar').click();await expect(page.locator('.island-panel')).toBeVisible();await expect(page.locator('[data-profile]')).toHaveCount(5)});
+import { test, expect } from '@playwright/test';
+
+async function returnToCatalog(page) {
+  await page.locator('#back-book').click();
+  await expect(page.locator('#chapter-view')).toHaveCSS('visibility', 'hidden');
+  await page.locator('#catalog-open').click();
+  await expect(page.locator('#catalog-overlay')).toBeVisible();
+}
+
+test('55 worlds, search and author archive', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await expect(page).toHaveTitle(/NEON TRINER/i);
+  await page.locator('#open-book').click();
+  await page.locator('#catalog-open').click();
+  await expect(page.locator('.catalog-card')).toHaveCount(55);
+  await page.locator('#catalog-search').fill('BaoHuy');
+  await expect(page.locator('.catalog-card')).toHaveCount(1);
+  await page.locator('.catalog-card').click();
+  await expect(page.locator('#chapter-view')).toContainText('RESOURCE VAULT');
+  await returnToCatalog(page);
+  expect(errors).toEqual([]);
+});
+
+test('every world can open and return without uncaught errors', async ({ page }) => {
+  test.setTimeout(240000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await page.locator('#open-book').click();
+  await page.locator('#catalog-open').click();
+  for (let id = 1; id <= 55; id++) {
+    const card = page.locator('.catalog-card[data-id="' + id + '"]');
+    await expect(card).toBeVisible();
+    await card.click();
+    await expect(page.locator('.chapter-hero h1')).toBeVisible();
+    await returnToCatalog(page);
+  }
+  expect(errors).toEqual([]);
+});
+
+test('pagination reaches the final world', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.goto('/');
+  await page.locator('#open-book').click();
+  for (let i = 0; i < 53; i++) {
+    await page.locator('#next').click();
+    await expect(page.locator('#page-count')).toHaveText(String(i + 2).padStart(2, '0') + ' / 55');
+    await page.waitForTimeout(850);
+  }
+  await expect(page.locator('#right-leaf')).toContainText('The Puzzle Society');
+});
+
+test('performance island exposes five profiles', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.island-bar').click();
+  await expect(page.locator('.island-panel')).toBeVisible();
+  await expect(page.locator('[data-profile]')).toHaveCount(5);
+});
