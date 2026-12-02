@@ -54,6 +54,7 @@ test('every world can open and return without uncaught errors', async ({ page })
     await card.click();
     await expect(page.locator('.chapter-hero h1')).toBeVisible();
     await expect(page.locator('.chapter-content .info-card small').filter({ hasText: /0[1-3] \/ FIELD/ })).toHaveCount(3);
+    await expect(page.locator('.field-check .field-choice')).toHaveCount(3);
     await expect(page.locator('.chapter-content')).not.toContainText('key concepts, evidence, visual references');
     await returnToCatalog(page);
   }
@@ -120,4 +121,14 @@ test('NEON Web Foundry exposes its ten workbenches', async ({ page }) => {
   await expect(page.locator('#chapter-view')).toContainText('DISCOVERED');
   await expect(page.locator('#chapter-view')).toContainText('VERIFIED');
   await expect(page.locator('#chapter-view')).toContainText('TESTING & PERFORMANCE');
+});
+
+test('world field check accepts the correct answer and explains it', async ({ page }) => {
+  await page.goto('/');
+  await revealIntro(page);
+  await page.locator('#catalog-open').click();
+  await page.locator('.catalog-card[data-id="1"]').click();
+  await page.locator('.field-check [data-choice="0"]').click();
+  await expect(page.locator('.field-feedback')).toContainText('Correct.');
+  await expect(page.locator('.field-check .field-choice:disabled')).toHaveCount(3);
 });
