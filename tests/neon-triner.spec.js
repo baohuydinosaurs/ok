@@ -188,3 +188,19 @@ test('WebGL-disabled browsers keep the book and field guide usable', async ({ pa
   await expect(page.locator('.field-check')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('storage-restricted browsers retain a working performance control', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      get() { throw new DOMException('Storage access denied', 'SecurityError'); }
+    });
+  });
+  await page.goto('/');
+  await revealIntro(page);
+  await page.locator('.island-bar').click();
+  await expect(page.locator('[data-profile]')).toHaveCount(5);
+  expect(errors).toEqual([]);
+});
