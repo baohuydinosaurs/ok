@@ -340,3 +340,4 @@ export const chapters=entries.map((e,i)=>({id:i+1,num:String(i+1).padStart(2,'0'
 export const REQUIREMENT_COUNT=55;
 if(chapters.length!==REQUIREMENT_COUNT)throw new Error("NEON TRINER must contain exactly 55 worlds.");
 if(fieldwork.length!==REQUIREMENT_COUNT||activities.length!==REQUIREMENT_COUNT||chapters.some(ch=>ch.sections.length!==3||new Set(ch.sections.map(section=>section[0])).size!==3||ch.activity.choices.length!==3))throw new Error("Every NEON TRINER world must have three field guides and one interactive knowledge check.");
+if(new Set(fieldwork.flat().map(section=>section[0])).size!==165||new Set(activities.map(item=>item.title)).size!==55||new Set(chapters.map(ch=>ch.accent)).size!==55)throw new Error("Every world must have unique field-guide titles, a unique activity and its own accent color.");
