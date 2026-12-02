@@ -81,11 +81,13 @@ function pageSound(intensity=1){
   audioContext??=new AC();if(audioContext.state==='suspended')audioContext.resume();
   const now=audioContext.currentTime,buffer=audioContext.createBuffer(1,Math.floor(audioContext.sampleRate*.22),audioContext.sampleRate),data=buffer.getChannelData(0);
   for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,2.2);
+  const variant=soundVariant++%3;
+  const lift=audioContext.createOscillator(),liftGain=audioContext.createGain();lift.type='triangle';lift.frequency.setValueAtTime([330,390,280][variant],now);lift.frequency.exponentialRampToValueAtTime(150,now+.055);liftGain.gain.setValueAtTime(.0001,now);liftGain.gain.exponentialRampToValueAtTime(.025,now+.006);liftGain.gain.exponentialRampToValueAtTime(.0001,now+.06);lift.connect(liftGain).connect(audioContext.destination);lift.start(now);lift.stop(now+.065);
   const noise=audioContext.createBufferSource();noise.buffer=buffer;
-  const filter=audioContext.createBiquadFilter();filter.type='lowpass';filter.frequency.setValueAtTime(2300+Math.min(1.8,intensity)*900,now);filter.frequency.exponentialRampToValueAtTime(420,now+.2);
-  const gain=audioContext.createGain();gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055*Math.min(1.5,intensity),now+.018);gain.gain.exponentialRampToValueAtTime(.0001,now+.22);
-  noise.connect(filter).connect(gain).connect(audioContext.destination);noise.start(now);noise.stop(now+.23);
-  const osc=audioContext.createOscillator(),settle=audioContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(soundVariant++%3===0?180:145,now+.18);osc.frequency.exponentialRampToValueAtTime(72,now+.34);settle.gain.setValueAtTime(.0001,now+.18);settle.gain.exponentialRampToValueAtTime(.025,now+.2);settle.gain.exponentialRampToValueAtTime(.0001,now+.36);osc.connect(settle).connect(audioContext.destination);osc.start(now+.18);osc.stop(now+.37);
+  const filter=audioContext.createBiquadFilter();filter.type='lowpass';filter.frequency.setValueAtTime(2300+Math.min(1.8,intensity)*900,now+.035);filter.frequency.exponentialRampToValueAtTime(420,now+.25);
+  const gain=audioContext.createGain();gain.gain.setValueAtTime(.0001,now+.035);gain.gain.exponentialRampToValueAtTime(.055*Math.min(1.5,intensity),now+.055);gain.gain.exponentialRampToValueAtTime(.0001,now+.25);
+  noise.connect(filter).connect(gain).connect(audioContext.destination);noise.start(now+.035);noise.stop(now+.26);
+  const osc=audioContext.createOscillator(),settle=audioContext.createGain();osc.type='sine';osc.frequency.setValueAtTime([180,155,135][variant],now+.22);osc.frequency.exponentialRampToValueAtTime(72,now+.38);settle.gain.setValueAtTime(.0001,now+.22);settle.gain.exponentialRampToValueAtTime(.025,now+.24);settle.gain.exponentialRampToValueAtTime(.0001,now+.4);osc.connect(settle).connect(audioContext.destination);osc.start(now+.22);osc.stop(now+.41);
  }catch(error){console.debug('Page audio unavailable',error);}
 }
 document.querySelector('#sound-toggle')?.addEventListener('click',e=>{soundEnabled=!soundEnabled;e.currentTarget.textContent=soundEnabled?'SOUND ON':'SOUND OFF';e.currentTarget.setAttribute('aria-pressed',String(soundEnabled));});
