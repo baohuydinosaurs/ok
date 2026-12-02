@@ -147,6 +147,7 @@
 
 .desktop-shell{display:none}
 @media(min-width:1100px){
+ .book-stage{pointer-events:none}.book,.open-book{pointer-events:auto}
  .desktop-shell{display:block;position:fixed;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 24%,#1a4152aa,transparent 36%),linear-gradient(145deg,#101b2b55,#07101bcc)}
  .desktop-shortcuts{position:absolute;top:94px;left:20px;display:grid;gap:15px;width:100px;pointer-events:auto}
  .desktop-shortcut{display:grid;justify-items:center;gap:5px;padding:10px 4px;border:1px solid transparent;border-radius:8px;background:transparent;color:#e6eff8;text-shadow:0 1px 5px #000;cursor:pointer}
