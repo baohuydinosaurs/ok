@@ -117,3 +117,14 @@
 .field-choice:disabled{cursor:default;opacity:.9}
 .field-feedback{min-height:22px;font-size:11px!important;color:#9ce9df!important}
 @media(max-width:760px){.field-choices{grid-template-columns:1fr}.field-choice{min-height:52px;padding:11px}}
+
+@media(min-width:761px) and (max-width:1099px){
+ .book{width:min(900px,92vw);height:min(560px,60vw)}
+ .chapter-view{inset:42px 16px 58px;border:1px solid #ffffff20;border-radius:10px;box-shadow:0 20px 60px #000b}
+ .chapter-nav{top:0}
+ .chapter-content{grid-template-columns:repeat(6,minmax(0,1fr));padding:24px 5vw 9vh;gap:13px}
+ .info-card,.info-card:nth-child(3n+1),.info-card:nth-child(3n+2){grid-column:span 3}
+ .field-check,.foundry-overview{grid-column:1/-1!important}
+ .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .book-nav{bottom:14px}
+}
