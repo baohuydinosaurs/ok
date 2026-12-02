@@ -135,3 +135,12 @@
 .change-before{display:grid;gap:7px;padding:14px;border-radius:8px;background:#ffffff08;border:1px solid #ffffff20;border-left:3px solid #e6a28e!important}
 .change-before b{font:9px 'DM Mono';letter-spacing:.12em;color:#e6a28e}
 .change-before span{font-size:11px;line-height:1.7;color:#aeb9cb}
+
+.world-3d-card{grid-column:1/-1!important}
+.world-3d-stage{position:relative;width:100%;height:clamp(210px,32vw,340px);overflow:hidden;border:1px solid #ffffff22;border-radius:10px;background:radial-gradient(ellipse at 50% 48%,#162d3b99,transparent 58%),linear-gradient(135deg,#0a111c,#05080e);touch-action:none;cursor:grab;outline:none}
+.world-3d-stage:focus-visible{border-color:#9ce9df;box-shadow:0 0 0 2px #9ce9df55}
+.world-3d-stage:after{content:'DRAG · ROTATE / SCROLL · ZOOM';position:absolute;right:12px;bottom:10px;font:8px 'DM Mono';letter-spacing:.14em;color:#9ce9df99;pointer-events:none}
+.world-3d-canvas{display:block;width:100%;height:100%;touch-action:none}
+.world-3d-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#aab8c8;font-size:12px;text-align:center}
+.world-3d-unavailable{cursor:default}
+@media(max-width:760px){.world-3d-stage{height:230px}.world-3d-stage:after{font-size:7px}}
