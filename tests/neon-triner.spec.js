@@ -169,3 +169,22 @@ test('reduced-motion preference skips the cinematic wait', async ({ page }) => {
   await page.mouse.up();
   await expect(page.locator('#book-nav')).toBeVisible({ timeout: 2000 });
 });
+
+test('WebGL-disabled browsers keep the book and field guide usable', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+      if (String(type).startsWith('webgl')) return null;
+      return original.call(this, type, ...args);
+    };
+  });
+  await page.goto('/');
+  await revealIntro(page);
+  await page.locator('#catalog-open').click();
+  await page.locator('.catalog-card[data-id="1"]').click();
+  await expect(page.locator('.world-3d-stage')).toContainText('3D preview is unavailable');
+  await expect(page.locator('.field-check')).toBeVisible();
+  expect(errors).toEqual([]);
+});
