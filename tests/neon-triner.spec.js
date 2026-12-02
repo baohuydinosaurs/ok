@@ -55,6 +55,10 @@ test('every world can open and return without uncaught errors', async ({ page })
     await expect(page.locator('.chapter-hero h1')).toBeVisible();
     await expect(page.locator('.chapter-content .info-card small').filter({ hasText: /0[1-3] \/ FIELD/ })).toHaveCount(3);
     await expect(page.locator('.field-check .field-choice')).toHaveCount(3);
+    if (id !== 9) {
+      await expect(page.locator('[data-world-scene]')).toHaveAttribute('role', 'group');
+      await expect(page.locator('[data-world-scene]')).toHaveAttribute('tabindex', '0');
+    }
     await expect(page.locator('.chapter-content')).not.toContainText('key concepts, evidence, visual references');
     await returnToCatalog(page);
   }
