@@ -1,6 +1,7 @@
 export function detectCapabilities() {
   const canvas = document.createElement('canvas');
-  const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+  let gl = null;
+  try { gl = canvas.getContext('webgl2') || canvas.getContext('webgl'); } catch { /* Restricted WebGL is a supported fallback state. */ }
   let gpu = gl ? 'GPU details restricted by browser' : 'WebGL unavailable';
 
   if (gl) {
