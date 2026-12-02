@@ -128,3 +128,10 @@
  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .book-nav{bottom:14px}
 }
+
+.commit-details{margin-top:16px;border-top:1px solid #ffffff20;padding-top:12px}
+.commit-details summary{cursor:pointer;color:#9ce9df;font:9px 'DM Mono';letter-spacing:.12em}
+.commit-details a{color:#a9d9d3;text-decoration:none;font-size:10px}
+.change-before{display:grid;gap:7px;padding:14px;border-radius:8px;background:#ffffff08;border:1px solid #ffffff20;border-left:3px solid #e6a28e!important}
+.change-before b{font:9px 'DM Mono';letter-spacing:.12em;color:#e6a28e}
+.change-before span{font-size:11px;line-height:1.7;color:#aeb9cb}
