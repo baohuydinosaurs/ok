@@ -99,3 +99,25 @@ test('mobile and desktop layouts stay within viewport', async ({ page }) => {
     await page.locator('#close').click();
   }
 });
+
+test('C drag reveals the curtain from the opposite direction', async ({ page }) => {
+  await page.goto('/');
+  const handle = page.locator('.intro-handle[data-direction="1"]');
+  const box = await handle.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 90, box.y + box.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await expect(page.locator('#book-nav')).toBeVisible({ timeout: 10000 });
+});
+
+test('NEON Web Foundry exposes its ten workbenches', async ({ page }) => {
+  await page.goto('/');
+  await revealIntro(page);
+  await page.locator('#catalog-open').click();
+  await page.locator('.catalog-card[data-id="50"]').click();
+  await expect(page.locator('#chapter-view')).toContainText('NEON INTEGRATION LAB');
+  await expect(page.locator('#chapter-view')).toContainText('DISCOVERED');
+  await expect(page.locator('#chapter-view')).toContainText('VERIFIED');
+  await expect(page.locator('#chapter-view')).toContainText('TESTING & PERFORMANCE');
+});
