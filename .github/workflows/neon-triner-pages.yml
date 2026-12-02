@@ -1,7 +1,5 @@
 name: Build and deploy NEON TRINER
 on:
-  push:
-    branches: [neon-triner/modular-rebuild]
   workflow_dispatch:
 permissions:
   contents: read
