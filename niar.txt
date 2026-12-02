@@ -2,7 +2,7 @@ NIAR MINE | THE LIVING TOWER
 MASTER PROJECT PROMPT & CONSOLIDATED PRODUCT / TECHNICAL SPECIFICATION
 File: niar.txt
 Document type: Handoff brief for an independent game studio / technical team
-Version: 1.0 – Consolidated from requirements and decisions discussed with the project owner
+Version: 1.1 – Final owner-clarification pass for external Labs / development-team handoff
 Status: Product specification and proposed architecture. This document is NOT evidence that any feature has been implemented or tested.
 
 ======================================================================
@@ -182,7 +182,10 @@ Commercial spaces must not be empty decorative shells. Where feasible, NPC staff
 - Expensive cap.
 - Designer sneakers.
 - Accessories appropriate to the outfit.
-- Backpack is dropped / not worn as part of the default look.
+- Backpack is not worn in the default avatar outfit.
+- When the backpack is shown, equipped, inspected, or implemented as an inventory item, use the first owner-approved silver-gray streetwear backpack reference as the authoritative design.
+- Backpack appearance: matte gray, youthful streetwear styling, graphic details, and a clean fabric finish. Do not add metallic shine, techwear straps, tactical styling, or redesign the approved silhouette.
+- Do not substitute a generic backpack or invent a different model. If the exact reference image is unavailable to the team, mark the asset as awaiting owner-supplied reference rather than fabricating a replacement.
 - Clothing must show fabric weight, seams, folds, stretch, contact, roughness, and believable fit. Do not make garments look painted onto the body.
 
 Use licensed or original assets. Brand references describe the intended style; do not use counterfeit logos or unlicensed brand assets in a commercial release.
@@ -203,7 +206,7 @@ The player is a free-roaming owner / observer. Support:
 - Personal phone carried by the player.
 - Premium cigarette pack and lighter carried in a trouser pocket, with realistic object interaction if implemented.
 - Smoking should be an optional simulated behavior with context and consequences; do not moralize, glorify, or make it the center of the game.
-- Backpack remains dropped by default.
+- Backpack remains unequipped / dropped by default. Its approved silver-gray design remains available as the exact reference if the player later equips or inspects it.
 
 4.5 Phone target
 Reference target: black Samsung Galaxy S26 Ultra, 1 TB.
@@ -214,8 +217,10 @@ Phone functions should include:
 - Camera interface.
 - Calls and call history.
 - Notifications.
-- Messaging.
-- Contacts.
+- Messaging with one-to-one chats and the required live group categories: low-level staff, high-level staff, external staff, leadership, senior staff, whole company, department-specific groups, and project / meeting groups.
+- Contacts and role-aware contact discovery.
+- Calls, call history, incoming-call handling, and contextual call notifications.
+- Media and document sharing where supported, including permission-aware access and message attachments.
 - Company announcements.
 - Personal and work-related apps.
 - A TikTok-like short-video feed focused primarily on dance, fashion, music, lifestyle, and entertainment.
@@ -403,6 +408,9 @@ Features:
 - Attachments or shared documents where supported.
 - Contextual NPC replies.
 - Autonomous NPC-to-NPC conversations based on current world state.
+- Messages and group conversations must be able to start, continue, and resolve without the player manually triggering every exchange.
+- Conversations, calls, shared media, documents, read states, and notifications must respect membership, role permissions, confidentiality, and persistent world state.
+- Messaging activity must be driven by relevant world events, schedules, projects, meetings, relationships, and NPC decisions; it must not become random spam.
 - Relevant company announcements and event notices.
 - NPCs should not all speak at once or flood the player with meaningless messages.
 - Conversation content should reflect relationships, role permissions, ongoing tasks, recent events, and group membership.
@@ -1263,5 +1271,33 @@ F. Requirement traceability
 - No requirement may disappear silently.
 
 Then begin implementation with the real project foundation and a playable integrated vertical slice. Keep the owner informed with actual artifacts, build evidence, test output, and honest status. Do not stop after producing another proposal document.
+
+======================================================================
+32. FINAL LABS HANDOFF AND EXECUTION CONTRACT
+======================================================================
+
+This document is the consolidated source of truth for the NIAR MINE project. Treat the owner-approved requirements and explicit hard constraints as binding. Treat proposed architecture as a proposal to validate, not as an already implemented system.
+
+Before doing work:
+- Read all 32 sections, including every open item and non-negotiable rule.
+- Do not answer from only the title, a short summary, or selected excerpts.
+- Do not merge NIAR MINE with 800 AI.
+- Do not silently remove, simplify, reinterpret, or replace requirements.
+- If two statements appear to conflict, identify the conflict and preserve the more specific owner-approved clarification. Ask only when the conflict cannot be resolved from this document.
+
+Execution expectations:
+- Start by checking what tools, runtime, filesystem, engine, and build capabilities are actually available in the current Labs environment.
+- State clearly whether the environment can create and run a genuine UE5 project. Do not imply that a browser sandbox, generated code snippet, Three.js scene, or static mockup is a UE5 project.
+- If UE5 is unavailable in the current environment, still produce the most useful concrete, portable development artifacts that the environment can genuinely create: architecture files, data schemas, source modules, test specifications, project scaffolding, and setup scripts. Label every artifact and limitation accurately, and keep UE5 as the final production target.
+- Prioritize a small but genuinely integrated playable vertical slice. It must demonstrate real player movement and interaction, a representative tower/campus area, a working NPC schedule/activity loop, persistence, and a testable build path. Do not fake unimplemented systems through decorative UI.
+- Keep the project modular and maintainable. Provide complete files with paths, not disconnected fragments or pseudocode presented as working code.
+- After each implementation milestone, run the available tests or build checks and report the exact commands, outputs, failures, and environment limitations. Never invent successful builds, tests, assets, or performance measurements.
+- Preserve the zero-budget constraint. Do not purchase assets, subscribe to services, start paid cloud jobs, deploy publicly, or incur charges. Use free/local options and clearly flag anything that would require payment or owner approval.
+- Do not change account settings, publish, deploy, or expose private project data.
+- If sign-in, human verification, missing permissions, or an owner-only action blocks progress, stop at that boundary and report exactly what is needed. Do not bypass it.
+- Keep a requirement-to-artifact-to-test traceability table so every requirement remains visible through implementation.
+- At handoff, provide the actual files / repository changes, exact run instructions, tested status, known limitations, and the next concrete implementation step.
+
+The first reply must be concise but substantive: confirm that the entire specification has been read; identify the available execution environment; state whether genuine UE5 project creation/building is possible there; list the first concrete artifacts to be created; and identify any blocker. Then begin producing real work rather than returning only another high-level proposal.
 
 END OF MASTER PROMPT
