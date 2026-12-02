@@ -100,6 +100,8 @@ test('mobile and desktop layouts stay within viewport', async ({ page }) => {
   await revealIntro(page);
   for (const [index, viewport] of [{ width: 390, height: 844 }, { width: 1365, height: 900 }].entries()) {
     await page.setViewportSize(viewport);
+    if (index === 0) await expect(page.locator('.desktop-shell')).toBeHidden();
+    else await expect(page.locator('.desktop-shell')).toBeVisible();
     const dimensions = await page.evaluate(() => ({
       width: document.documentElement.scrollWidth,
       viewport: document.documentElement.clientWidth
@@ -205,4 +207,14 @@ test('storage-restricted browsers retain a working performance control', async (
   await page.locator('.island-bar').click();
   await expect(page.locator('[data-profile]')).toHaveCount(5);
   expect(errors).toEqual([]);
+});
+
+test('desktop shortcuts open worlds directly', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await revealIntro(page);
+  await page.locator('.desktop-shortcut[data-desktop-world="50"]').click();
+  await expect(page.locator('.chapter-hero h1')).toHaveText('NEON WEB FOUNDRY');
+  await page.locator('#back-book').click();
+  await expect(page.locator('#chapter-view')).toHaveCSS('visibility', 'hidden');
 });
