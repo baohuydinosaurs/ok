@@ -77,8 +77,10 @@ test('pagination reaches the final world', async ({ page }) => {
   await revealIntro(page);
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#page-count')).toHaveText('03 / 55');
+  await page.waitForTimeout(850);
   await page.keyboard.press('ArrowLeft');
   await expect(page.locator('#page-count')).toHaveText('01 / 55');
+  await page.waitForTimeout(850);
   const bookBox = await page.locator('#book').boundingBox();
   await page.mouse.move(bookBox.x + bookBox.width / 2, bookBox.y + bookBox.height / 2);
   await page.mouse.down();
