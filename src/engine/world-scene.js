@@ -33,8 +33,10 @@ export function mountWorldScene(host,chapter,onRender,profile={dpr:1.2,particles
   const camera=new THREE.PerspectiveCamera(34,1,.1,40);
   camera.position.set(0,.15,4.5);
   const geometry=SHAPES[(chapter.id-1)%SHAPES.length]();
+  geometry.scale(1+(chapter.id%5)*.035,1+(chapter.id%7)*.022,1+(chapter.id%3)*.045);
   const material=new THREE.MeshPhysicalMaterial({color:chapter.accent,metalness:.58,roughness:.24,clearcoat:.9,clearcoatRoughness:.16,emissive:chapter.accent,emissiveIntensity:.09});
   const model=new THREE.Mesh(geometry,material);
+  model.rotation.set((chapter.id%7)*.11,(chapter.id%11)*.17,(chapter.id%5)*.09);
   scene.add(model);
   const edgeGeometry=new THREE.EdgesGeometry(geometry,28);
   const edgeMaterial=new THREE.LineBasicMaterial({color:'#e8fffb',transparent:true,opacity:.26});
@@ -42,7 +44,7 @@ export function mountWorldScene(host,chapter,onRender,profile={dpr:1.2,particles
   model.add(edges);
   const ringMaterial=new THREE.MeshBasicMaterial({color:chapter.accent,transparent:true,opacity:.5});
   const ring=new THREE.Mesh(new THREE.TorusGeometry(1.42,.008,6,100),ringMaterial);
-  ring.rotation.set(.9,.25,.4);
+  ring.rotation.set(.55+(chapter.id%5)*.17,.25+(chapter.id%7)*.11,.2+(chapter.id%3)*.16);
   scene.add(ring);
   const ambient=new THREE.HemisphereLight('#d9f4ff','#101827',1.45);
   const key=new THREE.DirectionalLight('#ffffff',2.2);key.position.set(3,4,5);
