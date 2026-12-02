@@ -144,3 +144,20 @@
 .world-3d-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#aab8c8;font-size:12px;text-align:center}
 .world-3d-unavailable{cursor:default}
 @media(max-width:760px){.world-3d-stage{height:230px}.world-3d-stage:after{font-size:7px}}
+
+.desktop-shell{display:none}
+@media(min-width:1100px){
+ .desktop-shell{display:block;position:fixed;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 24%,#1a4152aa,transparent 36%),linear-gradient(145deg,#101b2b55,#07101bcc)}
+ .desktop-shortcuts{position:absolute;top:94px;left:20px;display:grid;gap:15px;width:100px;pointer-events:auto}
+ .desktop-shortcut{display:grid;justify-items:center;gap:5px;padding:10px 4px;border:1px solid transparent;border-radius:8px;background:transparent;color:#e6eff8;text-shadow:0 1px 5px #000;cursor:pointer}
+ .desktop-shortcut:hover,.desktop-shortcut:focus-visible{background:#b5d9f01c;border-color:#b5d9f044;outline:none}
+ .desktop-shortcut span{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:linear-gradient(145deg,#34546a,#17293c);border:1px solid #c3efff66;box-shadow:0 7px 20px #0007;color:#c6f4ef;font-size:22px}
+ .desktop-shortcut b{font:10px Manrope;text-align:center}
+ .desktop-taskbar{position:absolute;left:0;right:0;bottom:0;height:42px;display:flex;align-items:center;gap:16px;padding:0 14px;background:#0a111ddf;border-top:1px solid #ffffff25;backdrop-filter:blur(22px);pointer-events:auto;color:#dce7f4}
+ .desktop-taskbar button{height:29px;padding:0 12px;border:1px solid #ffffff1e;border-radius:6px;background:#ffffff0b;color:#dce7f4;font:9px 'DM Mono';cursor:pointer}
+ .desktop-taskbar button:hover{background:#9ce9df22;border-color:#9ce9df66}
+ .desktop-taskbar-brand{font:9px 'DM Mono';letter-spacing:.14em;color:#9ce9df}
+ .desktop-taskbar>div{display:flex;gap:6px}
+ .desktop-tray{margin-left:auto;font:8px 'DM Mono';letter-spacing:.1em;color:#91a7bd}
+ .chapter-view{bottom:62px}
+}
