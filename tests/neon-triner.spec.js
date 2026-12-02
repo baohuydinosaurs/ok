@@ -35,6 +35,8 @@ test('55 worlds, search and author archive', async ({ page }) => {
   await expect(page.locator('.catalog-card')).toHaveCount(1);
   await page.locator('.catalog-card').click();
   await expect(page.locator('#chapter-view')).toContainText('RESOURCE VAULT');
+  await expect(page.locator('.author-avatar')).toBeVisible();
+  await expect.poll(() => page.locator('.author-avatar').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   await returnToCatalog(page);
   expect(errors).toEqual([]);
 });
