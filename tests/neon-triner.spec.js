@@ -1,6 +1,12 @@
 import { test, expect } from '@playwright/test';
 
+async function waitForWorldEntrance(page) {
+  await expect(page.locator('#chapter-view')).toHaveCSS('transform', 'none');
+  await expect(page.locator('#chapter-view')).toHaveCSS('opacity', '1');
+}
+
 async function returnToCatalog(page) {
+  await waitForWorldEntrance(page);
   await page.locator('#back-book').click();
   await expect(page.locator('#chapter-view')).toHaveCSS('visibility', 'hidden');
   await page.locator('#catalog-open').click();
@@ -57,4 +63,19 @@ test('performance island exposes five profiles', async ({ page }) => {
   await page.locator('.island-bar').click();
   await expect(page.locator('.island-panel')).toBeVisible();
   await expect(page.locator('[data-profile]')).toHaveCount(5);
+});
+
+test('mobile and desktop layouts stay within viewport', async ({ page }) => {
+  await page.goto('/');
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1365, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    const dimensions = await page.evaluate(() => ({
+      width: document.documentElement.scrollWidth,
+      viewport: document.documentElement.clientWidth
+    }));
+    expect(dimensions.width).toBeLessThanOrEqual(dimensions.viewport + 1);
+    await page.locator('#open-book').click();
+    await expect(page.locator('#book-nav')).toBeVisible();
+    await page.locator('#close').click();
+  }
 });
