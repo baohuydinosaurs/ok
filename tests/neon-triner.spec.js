@@ -5,6 +5,16 @@ async function waitForWorldEntrance(page) {
   await expect(page.locator('#chapter-view')).toHaveCSS('opacity', '1');
 }
 
+async function revealIntro(page) {
+  const handle = page.locator('.intro-handle[data-direction="-1"]');
+  const box = await handle.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 90, box.y + box.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await expect(page.locator('#book-nav')).toBeVisible({ timeout: 10000 });
+}
+
 async function returnToCatalog(page) {
   await waitForWorldEntrance(page);
   await page.locator('#back-book').click();
@@ -18,7 +28,7 @@ test('55 worlds, search and author archive', async ({ page }) => {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
   await expect(page).toHaveTitle(/NEON TRINER/i);
-  await page.locator('#open-book').click();
+  await revealIntro(page);
   await page.locator('#catalog-open').click();
   await expect(page.locator('.catalog-card')).toHaveCount(55);
   await page.locator('#catalog-search').fill('BaoHuy');
@@ -50,9 +60,10 @@ test('pagination reaches the final world', async ({ page }) => {
   test.setTimeout(120000);
   await page.goto('/');
   await page.locator('#open-book').click();
-  for (let i = 0; i < 53; i++) {
+  await revealIntro(page);
+  for (let i = 0; i < 27; i++) {
     await page.locator('#next').click();
-    await expect(page.locator('#page-count')).toHaveText(String(i + 2).padStart(2, '0') + ' / 55');
+    await expect(page.locator('#page-count')).toHaveText(String(Math.min((i + 1) * 2 + 1, 55)).padStart(2, '0') + ' / 55');
     await page.waitForTimeout(850);
   }
   await expect(page.locator('#right-leaf')).toContainText('The Puzzle Society');
@@ -60,6 +71,7 @@ test('pagination reaches the final world', async ({ page }) => {
 
 test('performance island exposes five profiles', async ({ page }) => {
   await page.goto('/');
+  await revealIntro(page);
   await page.locator('.island-bar').click();
   await expect(page.locator('.island-panel')).toBeVisible();
   await expect(page.locator('[data-profile]')).toHaveCount(5);
@@ -67,6 +79,7 @@ test('performance island exposes five profiles', async ({ page }) => {
 
 test('mobile and desktop layouts stay within viewport', async ({ page }) => {
   await page.goto('/');
+  await revealIntro(page);
   for (const viewport of [{ width: 390, height: 844 }, { width: 1365, height: 900 }]) {
     await page.setViewportSize(viewport);
     const dimensions = await page.evaluate(() => ({
@@ -74,7 +87,6 @@ test('mobile and desktop layouts stay within viewport', async ({ page }) => {
       viewport: document.documentElement.clientWidth
     }));
     expect(dimensions.width).toBeLessThanOrEqual(dimensions.viewport + 1);
-    await page.locator('#open-book').click();
     await expect(page.locator('#book-nav')).toBeVisible();
     await page.locator('#close').click();
   }
