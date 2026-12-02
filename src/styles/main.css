@@ -100,3 +100,8 @@
 .change-fixed{border-left:3px solid #8ed8b4!important}.change-fixed b{color:#8ed8b4}
 .change-open{border-left:3px solid #e6b97a!important}.change-open b{color:#e6b97a}
 @media(max-width:760px){.author-avatar{width:82px;height:104px}.resource-table{grid-template-columns:1fr}}
+
+.status-integrated,.status-discovered{display:inline-flex;width:max-content;font:8px 'DM Mono';letter-spacing:.12em;padding:6px 8px;border-radius:3px}
+.status-integrated{color:#a8e7c5;background:#8ed8b41a;border:1px solid #8ed8b455}
+.status-discovered{color:#f0c78d;background:#e6b97a18;border:1px solid #e6b97a55}
+.foundry-overview{grid-column:1/-1!important}
