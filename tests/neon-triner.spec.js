@@ -44,7 +44,7 @@ test('every world can open and return without uncaught errors', async ({ page })
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await page.locator('#open-book').click();
+  await revealIntro(page);
   await page.locator('#catalog-open').click();
   for (let id = 1; id <= 55; id++) {
     const card = page.locator('.catalog-card[data-id="' + id + '"]');
@@ -59,7 +59,6 @@ test('every world can open and return without uncaught errors', async ({ page })
 test('pagination reaches the final world', async ({ page }) => {
   test.setTimeout(120000);
   await page.goto('/');
-  await page.locator('#open-book').click();
   await revealIntro(page);
   for (let i = 0; i < 27; i++) {
     await page.locator('#next').click();
@@ -80,13 +79,14 @@ test('performance island exposes five profiles', async ({ page }) => {
 test('mobile and desktop layouts stay within viewport', async ({ page }) => {
   await page.goto('/');
   await revealIntro(page);
-  for (const viewport of [{ width: 390, height: 844 }, { width: 1365, height: 900 }]) {
+  for (const [index, viewport] of [{ width: 390, height: 844 }, { width: 1365, height: 900 }].entries()) {
     await page.setViewportSize(viewport);
     const dimensions = await page.evaluate(() => ({
       width: document.documentElement.scrollWidth,
       viewport: document.documentElement.clientWidth
     }));
     expect(dimensions.width).toBeLessThanOrEqual(dimensions.viewport + 1);
+    if (index > 0) await page.locator('#open-book').click();
     await expect(page.locator('#book-nav')).toBeVisible();
     await page.locator('#close').click();
   }
