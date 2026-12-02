@@ -105,3 +105,15 @@
 .status-integrated{color:#a8e7c5;background:#8ed8b41a;border:1px solid #8ed8b455}
 .status-discovered{color:#f0c78d;background:#e6b97a18;border:1px solid #e6b97a55}
 .foundry-overview{grid-column:1/-1!important}
+
+.field-check{grid-column:1/-1!important}
+.field-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0}
+.field-choice{display:flex;align-items:flex-start;gap:10px;text-align:left;min-height:64px;padding:13px;border:1px solid #ffffff28;border-radius:8px;background:#ffffff08;color:#eaf2fb;font:11px/1.55 Manrope;transition:border-color .2s,background .2s,transform .2s}
+.field-choice span{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#9ce9df18;color:#9ce9df;font:10px 'DM Mono'}
+.field-choice:hover:not(:disabled){border-color:#9ce9df88;transform:translateY(-2px)}
+.field-choice.is-correct{border-color:#8ed8b4;background:#8ed8b41a}
+.field-choice.is-correct span{background:#8ed8b4;color:#07140e}
+.field-choice.is-wrong{border-color:#e6a28e;background:#e6a28e18}
+.field-choice:disabled{cursor:default;opacity:.9}
+.field-feedback{min-height:22px;font-size:11px!important;color:#9ce9df!important}
+@media(max-width:760px){.field-choices{grid-template-columns:1fr}.field-choice{min-height:52px;padding:11px}}
