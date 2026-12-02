@@ -54,3 +54,5 @@
 @keyframes curtainSplit{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
 @media(max-width:760px){.intro-mobile-hint{display:block!important}.intro-handles{gap:12px}.intro-handle{width:82px;height:82px}.intro-instructions>small{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.intro-curtain,.intro-black,.intro-instructions,.intro-spotlight{transition:none!important;animation:none!important}.intro-curtain.curtain-opening .intro-black{clip-path:inset(0 0 0 100%)}}
+
+.book.intro-zoom{transform:rotateX(9deg) rotateZ(-.5deg) scale(1.12);filter:drop-shadow(0 65px 65px #000f)}
