@@ -139,3 +139,29 @@ test('world field check accepts the correct answer and explains it', async ({ pa
   await expect(page.locator('.field-feedback')).toContainText('Correct.');
   await expect(page.locator('.field-check .field-choice:disabled')).toHaveCount(3);
 });
+
+test('all eight GLB specimens are available', async ({ page }) => {
+  await page.goto('/');
+  await revealIntro(page);
+  await page.locator('#catalog-open').click();
+  await page.locator('.catalog-card[data-id="9"]').click();
+  const links = page.locator('.glb-item-download');
+  await expect(links).toHaveCount(8);
+  for (const href of await links.evaluateAll(items => items.map(item => item.href))) {
+    const response = await page.request.get(href);
+    expect(response.status()).toBe(200);
+    expect(Number(response.headers()['content-length'])).toBeGreaterThan(1000);
+  }
+});
+
+test('reduced-motion preference skips the cinematic wait', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const handle = page.locator('.intro-handle[data-direction="-1"]');
+  const box = await handle.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 90, box.y + box.height / 2, { steps: 4 });
+  await page.mouse.up();
+  await expect(page.locator('#book-nav')).toBeVisible({ timeout: 2000 });
+});
