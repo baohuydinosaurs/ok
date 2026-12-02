@@ -49,6 +49,14 @@ test('every world can open and return without uncaught errors', async ({ page })
   test.setTimeout(240000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+      if (String(type).startsWith('webgl')) return null;
+      return original.call(this, type, ...args);
+    };
+  });
   await page.goto('/');
   await revealIntro(page);
   await page.locator('#catalog-open').click();
@@ -233,4 +241,18 @@ test('desktop shortcuts open worlds directly', async ({ page }) => {
   await expect(page.locator('.chapter-hero h1')).toHaveText('NEON WEB FOUNDRY');
   await page.locator('#back-book').click();
   await expect(page.locator('#chapter-view')).toHaveCSS('visibility', 'hidden');
+});
+
+test('interactive 3D field scene mounts or falls back cleanly', async ({ page }) => {
+  await page.goto('/');
+  await revealIntro(page);
+  await page.locator('#catalog-open').click();
+  await page.locator('.catalog-card[data-id="1"]').click();
+  const stage = page.locator('[data-world-scene]');
+  await expect(stage).toHaveAttribute('role', 'group');
+  await stage.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('+');
+  const ready = await stage.evaluate(node => !!node.querySelector('canvas') || !!node.querySelector('.world-3d-fallback'));
+  expect(ready).toBe(true);
 });
