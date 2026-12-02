@@ -16,6 +16,7 @@ const SHAPES=[
 
 export function mountWorldScene(host,chapter,onRender){
   const canvas=document.createElement('canvas');
+  host.tabIndex=0;host.setAttribute('role','group');host.setAttribute('aria-label','Interactive 3D model of '+chapter.title+'. Use arrow keys to rotate and plus or minus to zoom.');
   canvas.className='world-3d-canvas';
   canvas.setAttribute('aria-label',chapter.title+' interactive 3D model');
   host.append(canvas);
@@ -67,9 +68,10 @@ export function mountWorldScene(host,chapter,onRender){
   function move(event){if(!dragging)return;const dx=event.clientX-lastX,dy=event.clientY-lastY;lastX=event.clientX;lastY=event.clientY;model.rotation.y+=dx*.009;model.rotation.x+=dy*.009;}
   function up(){dragging=false;}
   function wheel(event){camera.position.z=THREE.MathUtils.clamp(camera.position.z+Math.sign(event.deltaY)*.28,3.2,7);camera.updateProjectionMatrix();}
-  host.addEventListener('pointerdown',down);host.addEventListener('pointermove',move);host.addEventListener('pointerup',up);host.addEventListener('pointercancel',up);host.addEventListener('wheel',wheel,{passive:true});
+  function key(event){const step=.12;if(event.key==='ArrowLeft')model.rotation.y-=step;else if(event.key==='ArrowRight')model.rotation.y+=step;else if(event.key==='ArrowUp')model.rotation.x-=step;else if(event.key==='ArrowDown')model.rotation.x+=step;else if(event.key==='+'||event.key==='=')camera.position.z=Math.max(3.2,camera.position.z-.25);else if(event.key==='-')camera.position.z=Math.min(7,camera.position.z+.25);else return;event.preventDefault();camera.updateProjectionMatrix();}
+  host.addEventListener('pointerdown',down);host.addEventListener('pointermove',move);host.addEventListener('pointerup',up);host.addEventListener('pointercancel',up);host.addEventListener('wheel',wheel,{passive:true});host.addEventListener('keydown',key);
   function render(time){if(!alive)return;raf=requestAnimationFrame(render);if(document.hidden||time-last<32)return;last=time;if(!reduced&&!dragging){model.rotation.y+=.0035;model.rotation.x+=.0015;ring.rotation.z-=.0018;particles.rotation.y+=.0007;}renderer.render(scene,camera);onRender?.();}
   raf=requestAnimationFrame(render);
-  const cleanup=()=>{if(!alive)return;alive=false;cancelAnimationFrame(raf);observer?.disconnect();if(!observer)removeEventListener('resize',resize);host.removeEventListener('pointerdown',down);host.removeEventListener('pointermove',move);host.removeEventListener('pointerup',up);host.removeEventListener('pointercancel',up);host.removeEventListener('wheel',wheel);geometry.dispose();edgeGeometry.dispose();material.dispose();edgeMaterial.dispose();ring.geometry.dispose();ringMaterial.dispose();particleGeometry.dispose();particleMaterial.dispose();renderer.dispose();renderer.forceContextLoss?.();canvas.remove();};
+  const cleanup=()=>{if(!alive)return;alive=false;cancelAnimationFrame(raf);observer?.disconnect();if(!observer)removeEventListener('resize',resize);host.removeEventListener('pointerdown',down);host.removeEventListener('pointermove',move);host.removeEventListener('pointerup',up);host.removeEventListener('pointercancel',up);host.removeEventListener('wheel',wheel);host.removeEventListener('keydown',key);geometry.dispose();edgeGeometry.dispose();material.dispose();edgeMaterial.dispose();ring.geometry.dispose();ringMaterial.dispose();particleGeometry.dispose();particleMaterial.dispose();renderer.dispose();renderer.forceContextLoss?.();canvas.remove();};
   return cleanup;
 }
