@@ -150,7 +150,7 @@ test('all eight GLB specimens are available', async ({ page }) => {
   for (const href of await links.evaluateAll(items => items.map(item => item.href))) {
     const response = await page.request.get(href);
     expect(response.status()).toBe(200);
-    expect(Number(response.headers()['content-length'])).toBeGreaterThan(1000);
+    expect((await response.body()).byteLength).toBeGreaterThan(1000);
   }
 });
 
