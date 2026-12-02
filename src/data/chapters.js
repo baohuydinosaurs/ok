@@ -57,7 +57,7 @@ activity("Color science","Which color model is additive?",["CMYK ink","RGB light
 activity("Everyday mechanics","A lever changes the relationship between:",["Color and brightness","Temperature and humidity","Applied force and distance from a pivot"],2,"A lever trades force for distance according to the moment arm."),
 activity("Puzzle reasoning","When solving a constraint puzzle, a strong first move is to:",["Eliminate impossible candidates using the rules","Guess randomly until it works","Ignore constraints"],0,"Constraint elimination reduces the search space and makes each deduction traceable.")
 ];
-const colors=["#d6b47b","#a8df9b","#d6a9f1","#e4ad83","#d9b4d0","#a6b8ff","#e4c98b","#91c6d9","#9dd7dc","#e9a7a7","#8ed8b4","#b7c7ff"];
+const colors=Array.from({length:REQUIREMENT_COUNT},(_,i)=>'hsl('+Math.round((i*137.508)%360)+' 58% 72%)');
 const art=["temple","forest","books","ember","bloom","market","orrery","sky","salt","market","books"];
 const fieldwork=[
 [
