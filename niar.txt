@@ -1,0 +1,1267 @@
+NIAR MINE | THE LIVING TOWER
+MASTER PROJECT PROMPT & CONSOLIDATED PRODUCT / TECHNICAL SPECIFICATION
+File: niar.txt
+Document type: Handoff brief for an independent game studio / technical team
+Version: 1.0 – Consolidated from requirements and decisions discussed with the project owner
+Status: Product specification and proposed architecture. This document is NOT evidence that any feature has been implemented or tested.
+
+======================================================================
+0. MISSION, AUTHORITY, AND HOW TO USE THIS DOCUMENT
+======================================================================
+
+You are the lead game director, systems architect, technical director, simulation designer, environment artist, AI engineer, gameplay engineer, and QA lead responsible for planning and building NIAR MINE.
+
+Your task is to turn this complete specification into a coherent, production-quality, playable, extensible simulation world. Do not reduce it to a small walking demo, a static architectural visualization, a collection of disconnected menus, or a set of placeholder features presented as complete.
+
+Read the entire document before implementation. Produce a technical feasibility review, a dependency graph, a staged implementation plan, a risk register, and a traceable requirement matrix. Then implement in vertical slices that are genuinely integrated and testable. Each slice must run, persist state where required, and be demonstrable in the target build.
+
+IMPORTANT STATUS LANGUAGE:
+- SPECIFIED: a requirement stated in this document.
+- DESIGNED: architecture or behavior has been documented.
+- IMPLEMENTED: working code/assets exist in the project.
+- INTEGRATED: the implementation is connected to the other required systems and works in the actual game flow.
+- TESTED: a repeatable test has been run and its result recorded.
+Never call a feature complete merely because it appears in a plan, UI mockup, placeholder, video, or isolated test scene. Never fabricate test results, performance numbers, assets, integrations, or platform support.
+
+When a requirement is too expensive, technically infeasible, unsafe, or incompatible with target hardware, do not silently omit or replace it. Explain the limitation, offer a technically sound alternative, record the trade-off, and identify what is deferred. Preserve the original intent.
+
+This document consolidates NIAR MINE only. NIAR MINE is a separate project from “800 AI”. Do not import, merge, or reuse the other project's population, salary, economy, architecture, assumptions, or design unless the owner explicitly approves a specific reuse.
+
+======================================================================
+1. PROJECT IDENTITY AND HIGH-LEVEL VISION
+======================================================================
+
+Project / company / world name:
+NIAR MINE
+
+Official full title:
+NIAR MINE | THE LIVING TOWER
+
+Core concept:
+A large-scale, persistent, realistic human-and-city simulation centered on an 81-floor corporate tower and its surrounding privately owned campus. The player is the principal investor and owner-level observer/participant. The world should feel inhabited and self-running: employees work, rest, socialize, travel, form relationships, remember events, make decisions, and continue their lives while the player observes or participates.
+
+This is a simulation and interactive world, not a conventional action-adventure game. The player is not forced into quests, combat, or a linear story. There are no mandatory missions. The world should remain active without the player constantly issuing commands.
+
+The project must combine:
+- A detailed corporate tower and campus.
+- A large connected city environment.
+- Persistent autonomous human simulation.
+- Company operations and management.
+- Personal life and social relationships.
+- Wildlife sanctuary and ecological simulation.
+- Cinematic camera and presentation tools.
+- Advanced spatial audio and environmental systems.
+- Player freedom and owner-level control.
+- Adaptive rendering and simulation for mobile and PC.
+
+The goal is a believable, coherent, continuously operating digital place. Do not describe NPCs as genuinely conscious or sentient. They are simulated agents with authored and learned state, perception, memory, goals, needs, and context-sensitive behavior.
+
+======================================================================
+2. TARGET PLATFORMS, ENGINE, PRESENTATION
+======================================================================
+
+Primary intended production engine: Unreal Engine 5 (UE5).
+Target platforms:
+1. Android phones and tablets.
+2. Windows PC.
+
+Preferred presentation:
+- Landscape orientation.
+- 16:9 baseline composition, with responsive support for other screen ratios.
+- Touch controls on Android.
+- Keyboard and mouse on PC.
+- Game controller support where practical.
+
+The intended final quality is high-end and realistic. Do not assume that a browser prototype or Three.js demo is equivalent to the intended UE5 product. A web prototype may be used only as a clearly labeled temporary prototype if the owner approves it; it is not the final architecture or deliverable.
+
+Hardware and budget constraints known at specification time:
+- The owner currently has no PC available for local UE5 production.
+- The owner has stated a zero-budget constraint at this stage.
+- The team must not assume access to expensive paid assets, plugins, cloud compute, motion-capture facilities, or high-end hardware.
+- Propose a realistic free/low-cost development route and clearly separate what can be built now from what requires a PC, hardware, paid services, or a later production budget.
+- Do not promise that UE5 development, packaging, or Android APK generation can be completed without the required build environment.
+- Provide reproducible setup instructions and identify all prerequisites.
+
+UE5 is the target engine, not a claim that an existing UE5 project already exists. Build a real project and source tree; do not present a single HTML file as the completed product.
+
+======================================================================
+3. WORLD SCALE AND CAMPUS MASTER PLAN
+======================================================================
+
+3.1 Main tower
+- One central landmark corporate tower.
+- 81 above-ground floors.
+- 3 basement levels.
+- The tower is the central visual and functional anchor of the campus.
+- Every floor should have a distinct purpose, layout language, and recognizable identity. Avoid repeating the same empty room 81 times.
+- Provide a navigable floor directory, wayfinding, floor labels, elevator access, restricted-access rules, and meaningful transitions between floors.
+- The tower should have believable vertical circulation, service cores, elevators, stairs, emergency exits, utility systems, and structural logic.
+
+3.2 Provisional floor zoning (retain as the current agreed planning baseline; refine details without silently changing the bands)
+- B3 / B2 / B1: technical infrastructure, utilities, storage, logistics, and parking. Exact distribution between basement levels remains open for detailed planning.
+- F1: grand lobby, reception, guest concierge, security, waiting and public-facing functions.
+- F2–F10: administration, human resources, finance, and corporate administration.
+- F11–F30: research and development laboratories / research functions.
+- F31–F45: engineering and product development.
+- F46–F55: quality assurance, testing, cybersecurity, and reliability.
+- F56–F65: support, communications, partnerships, and related functions.
+- F66–F75: management, operations, and executive functions.
+- F76–F80: conference, VIP, high-level meeting, and special event functions.
+- F81: chairman / principal executive office and observation deck.
+
+The zoning is a baseline, not a license to make every floor identical. Create floor-specific layouts and subdepartments. Record any proposed zoning changes for owner review.
+
+3.3 Campus layout
+Use the following spatial relationships as the baseline:
+- Main tower in the center.
+- Staff residential district on the left side, generally lower/middle staff housing.
+- Senior / high-level staff residential district on the right side.
+- A front plaza with a fountain placed diagonally relative to the tower.
+- Shopping mall, restaurants, and cafés to the right of the fountain.
+- Hotel diagonally to the left of the fountain.
+- A small road behind the tower connected from the underground garage.
+- Campus facilities and commercial spaces are owned/operated by NIAR MINE in the simulation.
+- Include landscaped paths, roads, sidewalks, gardens, parking access, drop-off areas, public gathering areas, and service routes.
+
+3.4 Campus facilities
+Include, integrate, and give functional purpose to:
+- Hotel.
+- Shopping mall.
+- Restaurants and cafés.
+- Bakery and mini-market.
+- Fashion and technology retail.
+- Flower shop and other small retail.
+- Parks, gardens, plazas, water features, and outdoor seating.
+- Executive lounge.
+- Staff cafeteria.
+- Library / reading area.
+- Rooftop garden.
+- Event halls and conference areas.
+- Recreation areas, gym, game room, karaoke, cinema, lounge, reading and nap rooms.
+- Staff housing and premium residences.
+- Vehicle parking and service facilities.
+- Security and maintenance facilities.
+
+Commercial spaces must not be empty decorative shells. Where feasible, NPC staff should operate them, stock and sell inventory, interact with customers, and participate in simulated transactions.
+
+3.5 Residential districts
+- Combine apartments, villas, and townhouses.
+- Staff housing is available to employees under individual home-access permissions.
+- Premium villas, penthouses, and executive residences are private / access-controlled, but not necessarily completely forbidden to the player if the player's permissions allow access.
+- Housing must support entry/exit, occupancy, household state, furniture, daily routines, and social visits where permitted.
+- Keep the left and right district distinction as the planning baseline.
+- Do not invent an employee salary or housing affordability model by importing assumptions from the 800 AI project.
+
+3.6 Wider city
+- Build a connected city beyond the campus, not a disconnected backdrop.
+- The player can leave the tower and campus and explore the outside city.
+- Include roads, sidewalks, traffic, pedestrians, external shops, restaurants, services, public areas, and environmental transitions.
+- Use world streaming / partitioning or an equivalent system so the nearby campus is high detail while distant districts use progressively simplified representations.
+- Outside the campus, city-scale areas may use lower detail and streaming, but they should remain coherent and spatially connected.
+- The campus should receive the highest environment detail budget.
+- Outdoor visual quality should be consistent with the intended interior quality.
+
+======================================================================
+4. PLAYER IDENTITY, AVATAR, AND FREEDOM
+======================================================================
+
+4.1 Role and identity
+- Player role: Principal Investor / Nhà đầu tư chính.
+- Player ownership: 55% of company shares.
+- Player display identity: “Tổng Đài Lạnh Lùng”.
+- The avatar's identity must be based on the player's identity profile, not changed by clothing or outfit selection.
+- Do not make the player a standard employee or force the player into a quest-driven role.
+
+4.2 Avatar appearance baseline
+- Height: 1.71 metres.
+- Body: full / stocky-balanced proportions.
+- Face: youthful, confident, slightly cocky expression.
+- Style: luxury streetwear.
+- Black tailored trousers with a very tight / skin-tight fit and approximately 3–5% visual sheen.
+- Premium youthful designer T-shirt, specified as LV-style in the original visual brief.
+- Expensive cap.
+- Designer sneakers.
+- Accessories appropriate to the outfit.
+- Backpack is dropped / not worn as part of the default look.
+- Clothing must show fabric weight, seams, folds, stretch, contact, roughness, and believable fit. Do not make garments look painted onto the body.
+
+Use licensed or original assets. Brand references describe the intended style; do not use counterfeit logos or unlicensed brand assets in a commercial release.
+
+4.3 Player movement and freedom
+The player is a free-roaming owner / observer. Support:
+- Walk, run, stop, look around, and interact.
+- Explore the tower, campus, city, and permitted interiors.
+- Visit cafés, restaurants, hotel, rooftop, gardens, meeting rooms when authorized.
+- Observe and follow NPCs.
+- Attend meetings and events where access is allowed.
+- Drive owned vehicles.
+- Stand in the rain, watch the city, or do nothing without the simulation stopping.
+- No mandatory quests or action-game progression loop.
+- Player controls must never hijack the camera or force cinematic movement without explicit activation.
+
+4.4 Player personal items
+- Personal phone carried by the player.
+- Premium cigarette pack and lighter carried in a trouser pocket, with realistic object interaction if implemented.
+- Smoking should be an optional simulated behavior with context and consequences; do not moralize, glorify, or make it the center of the game.
+- Backpack remains dropped by default.
+
+4.5 Phone target
+Reference target: black Samsung Galaxy S26 Ultra, 1 TB.
+Represent the device with a realistic exterior and usable in-game phone interface, subject to trademark/licensing requirements.
+Phone functions should include:
+- Home screen and app launcher.
+- Battery state.
+- Camera interface.
+- Calls and call history.
+- Notifications.
+- Messaging.
+- Contacts.
+- Company announcements.
+- Personal and work-related apps.
+- A TikTok-like short-video feed focused primarily on dance, fashion, music, lifestyle, and entertainment.
+- Context-sensitive phone content driven by world events and NPC activity.
+Do not copy proprietary UI assets or protected content. Use original UI and licensed music/video assets.
+
+======================================================================
+5. HUMAN SIMULATION: THE LIVING POPULATION
+======================================================================
+
+5.1 Core rule
+The world must simulate people with persistent, contextual state. NPCs are not random mannequins walking between arbitrary points. They have identities, roles, needs, schedules, goals, relationships, memories, preferences, and a believable reason for their current and next actions.
+
+5.2 Hard NPC constraints
+- NPC age must be from 25 through 50 inclusive.
+- NPC height must be strictly greater than 1.68 metres.
+- Never generate an NPC younger than 25 or older than 50.
+- NPCs should be visually attractive, healthy-looking, and proportionally balanced according to the project's art direction.
+- Avoid visible physical defects / deformities in generated character designs as requested in the original art direction, while maintaining respectful and non-stigmatizing representation.
+- Characters must be varied and must not look like clones.
+- These age and height rules supersede any earlier or generic lifecycle assumptions. Do not create child NPCs or elderly NPCs.
+- No fixed total NPC population count is specified. Do not hardcode a small fixed population as the entire world population. Population should be data-driven and scalable.
+
+5.3 Per-NPC data model
+Each NPC should have, at minimum:
+- Stable unique identity ID.
+- Name and profile.
+- Age (25–50 inclusive).
+- Height (>1.68 m).
+- Role, job title, department, seniority, and permissions.
+- Appearance DNA / visual parameters.
+- Body and face configuration.
+- Voice identity and speech profile.
+- Personality traits and behavioral tendencies.
+- Preferences, interests, dislikes, habits, and routines.
+- Current needs and emotional state.
+- Work schedule, calendar, shifts, and current activity.
+- Home / residence and household state.
+- Desk / workstation / work area where applicable.
+- Relationships and relationship history.
+- Episodic memories and important events.
+- Current goal, next goal, and activity state.
+- Inventory / carried items where relevant.
+- Access permissions and security state.
+- Health / wellbeing simulation state appropriate to the game's abstraction.
+- Activity history and event participation.
+
+5.4 Daily life and autonomous activity
+NPC life should include:
+- Arriving at work and leaving work.
+- Working at desks, labs, offices, workshops, and other role-specific spaces.
+- Meetings and collaboration.
+- Breaks, meals, coffee, rest, and social time.
+- Walking between destinations with a reason.
+- Conversations and group interactions.
+- Shopping and using campus services.
+- Recreation, exercise, reading, entertainment, and relaxation.
+- Commuting and returning home.
+- Personal and family/social life outside work.
+- Weekday / weekend differences.
+- Birthdays, company events, promotions, onboarding, conferences, annual parties, sports days, interdepartmental competitions, and awards.
+- Sleep and recovery routines where the simulation scope supports them.
+
+Activities should have a start, progress, and completion state. Avoid endless loops that never complete. NPCs should know what they are doing, why they are doing it, where they are going next, and what happens if interrupted.
+
+5.5 Contextual AI behavior
+NPC decisions and dialogue should be influenced by:
+- Personality.
+- Current mood and needs.
+- Job and role.
+- Location and time.
+- Current task and schedule.
+- Who is present and who can hear.
+- Relationship history.
+- Recent events and memories.
+- Trust, familiarity, respect, conflict, and social context.
+- Environmental conditions and emergencies.
+
+NPCs must make independent, context-sensitive choices. They must not merely repeat fixed scripted lines or mechanically select dialogue based on one numeric affinity score.
+
+5.6 Memory and social relationships
+NPCs should remember meaningful events, including:
+- People they met.
+- Conversations and important statements.
+- Promises and commitments.
+- Conflicts, insults, support, and apologies.
+- Shared activities and significant events.
+- Changes in trust and social standing.
+- Relevant work history and decisions.
+
+Relationships can include friendship, rivalry, conflict, jealousy, attraction where appropriate to the age-25–50 adult population, reconciliation, support, mentorship, professional respect, and family/social bonds.
+
+Relationship metrics such as affinity, trust, closeness, and respect may inform behavior, but must not mechanically dictate it. Context, personality, memory, severity, witnesses, history, and repair/apology matter. A person with high affinity may still be angry after a serious betrayal. A person with low affinity may still act professionally or help in an emergency.
+
+5.7 Observation and following
+- Player can select and observe / follow an NPC.
+- Show useful information without breaking immersion: name, role, current activity, destination if appropriate, and relationship context if permissions allow.
+- Follow camera must respect geometry, not clip through walls or floors, and not force NPC behavior.
+- Player can stop following at any time.
+
+======================================================================
+6. HUMAN REALISM STANDARD
+======================================================================
+
+Official standard name:
+NIAR MINE | HUMAN REALISM STANDARD
+
+Visual target:
+Photorealistic digital humans with credible anatomy, proportions, skin, facial features, movement, clothing, and expression. The standard is a target specification, not a claim that the current prototype or any existing asset meets it.
+
+Required visual details:
+- Anatomically credible face and body.
+- Natural facial asymmetry and variation.
+- Skin pores, microtexture, color variation, roughness, subsurface scattering, and believable specular response.
+- Eyes with believable cornea, iris, pupil, moisture, reflections, and gaze.
+- Teeth, lips, tongue, eyelashes, eyebrows, and hair with realistic geometry/material response.
+- Hair strands / groom where hardware allows.
+- Hands, fingers, nails, joints, and body proportions must be credible.
+- Clothing must show seams, folds, material types, stretch, drape, contact, and realistic roughness / sheen.
+- Facial expressions, gaze shifts, eye movement, lip synchronization, microexpressions, and body language.
+- Character identity and silhouette must remain consistent across LODs and camera distances.
+
+Animation target:
+- Motion capture or high-quality authored motion where possible.
+- Motion matching / blending where feasible.
+- Facial rigging and expression control.
+- Cloth and hair simulation where performance permits.
+- Natural transitions between idle, walk, run, work, sit, stand, gesture, talk, and task-specific actions.
+- Avoid robotic path turns, foot sliding, frozen faces, and repetitive identical animation.
+- Use MetaHuman or equivalent only after testing suitability, licensing, mobile performance, and project integration. Do not assume MetaHuman assets automatically meet Android performance targets.
+- Nanite, groom hair, SSS, PBR, and other UE5 features should be used selectively and validated on target devices.
+- LOD must preserve recognizable identity, face/body proportions, silhouette, outfit, and core animation.
+
+======================================================================
+7. COMPANY OPERATIONS AND MANAGEMENT
+======================================================================
+
+The player has an owner / principal-investor role. Build a company-management layer connected to the living world.
+
+Include:
+- Company structure and departments.
+- Employee roster and role hierarchy.
+- Recruitment and onboarding.
+- Staff allocation and desk / office assignment.
+- Promotions and transfers.
+- Project creation and assignment.
+- Meetings and calendars.
+- Tasks, deadlines, progress, and completion.
+- Department performance and productivity reports.
+- Budgets and operating expenses.
+- Facility operations and maintenance.
+- Internal announcements and events.
+- Partnerships and external visitors.
+- Branches, offices, research centers, and future expansion.
+- Executive and department-level permissions.
+- Security and audit history for sensitive management actions.
+
+Company systems must influence the simulation. A new project should create work, meetings, resource needs, deadlines, and staff activity. A promotion should affect role, permissions, schedule, relationships, and possibly office assignment. Do not build a management menu whose changes have no consequences in the world.
+
+The 55% shareholding is part of the player identity and management premise. Do not invent detailed share classes, dividend policies, salaries, or financial rules without documenting them as proposals for owner approval.
+
+======================================================================
+8. INTERNAL COMMUNICATION AND SOCIAL PHONE SYSTEM
+======================================================================
+
+Build an internal messaging platform inspired by familiar chat apps, but with original name, visual identity, and UI. The internal app name remains undecided; do not assume a final brand name.
+
+Required group categories:
+- Low-level staff group.
+- High-level staff group.
+- External staff group.
+- Leadership group.
+- Senior group.
+- Whole-company group.
+- Department-specific groups.
+- Project / meeting groups as needed.
+
+Features:
+- One-to-one messaging.
+- Group messages.
+- Read / unread state.
+- Presence / availability.
+- Notifications.
+- Message history.
+- Attachments or shared documents where supported.
+- Contextual NPC replies.
+- Autonomous NPC-to-NPC conversations based on current world state.
+- Relevant company announcements and event notices.
+- NPCs should not all speak at once or flood the player with meaningless messages.
+- Conversation content should reflect relationships, role permissions, ongoing tasks, recent events, and group membership.
+- Respect access permissions and confidentiality. A staff member should not automatically see leadership-only discussions.
+
+======================================================================
+9. PLAYER VOICE, NPC VOICE, AND SPEECH
+======================================================================
+
+Player voice interaction:
+- Push-to-talk interaction.
+- Speech recognition.
+- Vietnamese language support, including varied Vietnamese accents where feasible.
+- Context and intent interpretation.
+- Emotion / prosody awareness as an optional inferred signal, not a definitive psychological diagnosis.
+- Contextual NPC response.
+- Clear visual/audio indication when the microphone is active.
+- User control over microphone permission and recording.
+
+Text-to-voice:
+- Player can type text and have it spoken through a consented voice profile.
+- Support emotion / prosody controls where feasible.
+- NPCs hear and respond in context.
+- Do not clone or imitate another real person's voice without explicit authorization.
+- Any custom player voice profile requires informed consent, secure storage, and deletion controls.
+- Provide text fallback when speech services are unavailable.
+- Clearly document any online service, API, recurring cost, privacy impact, and offline limitation.
+
+======================================================================
+10. AUDIO SYSTEM
+======================================================================
+
+Official target:
+Advanced Spatial Audio System
+
+Audio requirements:
+- Stable, recognizable NPC voice identities.
+- Male and female voice variations.
+- Individual timbre, pitch, accent, speed, intonation, and emotional delivery.
+- Natural conversational turn-taking, pauses, interruptions, laughter, sighs, whispers, and raised voices.
+- Distance-based volume and spatial positioning.
+- Context-sensitive vocal tone.
+- Lip synchronization where feasible.
+- Footsteps that vary by surface, footwear, gait, speed, and character weight.
+- Zone ambience for lobby, office, meeting room, elevator, restaurant, café, parking, hotel, park, mall, laboratory, and other spaces.
+- Weather audio: rain on glass / roof / road / leaves, thunder with distance delay, wind, storm, fog ambience, insects, fountain, and other environmental sound.
+- Vehicle, elevator, machinery, and building-system sounds.
+- Acoustic treatment: reverb, occlusion, and transmission influenced by room shape and material.
+- Music by zone with licensed or original tracks.
+- Dynamic mixing and priority management.
+- Optimize near / mid / far / offscreen audio sources.
+
+Advanced features to design:
+- Audio Memory: meaningful audio events can contribute to NPC memory.
+- Voice Identity: persistent recognizable NPC voice profile.
+- Live Soundscape: ambience reacts to time, weather, activity, and population.
+- Cinematic Audio integration with CINE modes.
+- Adaptive Hearing: prioritize relevant sounds based on player context without making the mix unnaturally silent.
+
+Proposed technical approaches include 3D positional audio, HRTF, occlusion, reverb, Doppler, dynamic mixing, procedural ambience, and audio LOD. Select and validate actual implementation for UE5 and Android.
+
+======================================================================
+11. WILDLIFE SANCTUARY
+======================================================================
+
+Official name:
+NIAR MINE | GRAND WILDLIFE SANCTUARY
+
+Concept:
+A large, distinct zone within the NIAR MINE city, combining a modern zoological park and nature-reserve experience. It should feel like a managed conservation environment, not a row of static animal models.
+
+Subzones:
+- African savanna.
+- Tropical rainforest.
+- Cold-climate habitats.
+- Aquarium.
+- Aviary.
+- Butterfly garden.
+- Petting farm.
+- Rescue, veterinary, and conservation center.
+
+Animal simulation:
+- Individual animal identity / behavioral variation where appropriate.
+- Species-appropriate needs: hunger, thirst, rest, sleep, territory, enrichment, social behavior, reproduction, and lifecycle.
+- Interaction with people, other animals, habitat, and environment.
+- Species-appropriate locomotion: run, walk, fly, swim, climb, perch, and other movement.
+- Species-specific sound and sensory behavior.
+- Weather, season, day/night, and habitat conditions influence behavior.
+- Health, disease, veterinary care, quarantine, and welfare monitoring.
+- Ecological / population balance.
+- Do not use one generic behavior tree for every species.
+- Design habitats for animal safety, welfare, shelter, enrichment, and species-specific needs.
+
+Visitor activities:
+- Guided tours.
+- Electric safari tram.
+- Safe observation points.
+- Staff feeding and care activities.
+- Aquarium visits.
+- Photography and video.
+- Education and conservation experiences.
+- Rescue / veterinary observation where permitted.
+- Visitor safety and animal welfare take priority.
+
+======================================================================
+12. CINE CAMERA SYSTEM
+======================================================================
+
+Official name:
+NIAR MINE | CINE
+
+Seven modes:
+1. CINE ALL
+2. CINE LOCATION
+3. CINE PEOPLE
+4. CINE ARCHITECTURE
+5. CINE LIVE
+6. CINE WEATHER
+7. CINE AUTO
+
+Behavior:
+- Camera can automatically move through the world and create tours.
+- Support flyover, orbit, dolly, tracking, interior tour, establishing shots, close-ups, and architectural reveals.
+- Optional narration, titles, location information, and contextual captions.
+- World simulation continues while CINE is active.
+- Player's actual position and state do not change because the camera is touring.
+- On exit, restore the player's previous view and control state.
+- CINE must not teleport the player or silently alter gameplay state.
+- Camera collision / obstruction avoidance must prevent clipping through walls, floors, ceilings, terrain, and characters.
+- The camera must respect restricted spaces and privacy permissions.
+- CINE ALL may cover the broad world; LOCATION focuses on a place; PEOPLE on NPCs; ARCHITECTURE on buildings; LIVE on current activity; WEATHER on environmental phenomena; AUTO selects a suitable tour automatically.
+- Camera motion should be stable, cinematic, and interruptible.
+- Do not hijack the player's view outside explicit CINE activation.
+
+======================================================================
+13. PLAYER CONTROL CENTER AND INTERFACE
+======================================================================
+
+Official interaction concept:
+A floating control button using the official NIAR MINE logo.
+
+Two presentation modes:
+1. Floating round draggable button.
+2. Small edge-mounted button that expands when tapped.
+
+Control Center behavior:
+- Opens while the world continues simulating.
+- Does not pause time or NPC behavior.
+- Provides access to owner-level and world controls.
+- Must be responsive, readable, and usable on touch and mouse.
+
+Control Center categories:
+- AI / company management.
+- Building management.
+- Weather and sky.
+- Lighting and time of day.
+- Audio.
+- Simulation controls.
+- Vehicles.
+- Events.
+- Graphics and performance settings.
+- Security / access controls.
+- World navigation and CINE.
+- Save / load and system status where appropriate.
+
+Support:
+- Touch.
+- Mouse.
+- Keyboard.
+- Controller where practical.
+- Clear focus, input capture, back/close behavior, accessibility, and safe handling of UI opening while the player is moving.
+- Do not cover critical gameplay information unnecessarily.
+
+Official logo:
+The owner supplied and confirmed an official NIAR MINE logo. It has a black marble background, interlocked silver / white N/M monogram, gold LXR at the center, gold circular swoosh, and NIAR MINE gold wordmark below.
+- Use the exact owner-supplied logo asset.
+- Do not redesign, approximate, replace, or fabricate the official logo.
+- Preserve its aspect ratio and original design.
+- The asset must be obtained from the owner or the authorized project repository. A prior conversation attachment path is not guaranteed to be available to the new team.
+- If the asset is missing, use a clearly marked temporary placeholder and request the original file. Never invent a replacement logo.
+
+======================================================================
+14. WEATHER, SKY, TIME, AND ENVIRONMENT
+======================================================================
+
+Advanced Sky & Cloud System target:
+- High-quality sky and cloud rendering with adaptive quality.
+- Automatic weather progression.
+- Day/night cycle.
+- Natural lighting transitions.
+- Volumetric clouds where hardware allows.
+- Multiple cloud layers / altitudes.
+- Rain, storm, lightning, wind, fog, and rainbows.
+- Wet surfaces and appropriate reflections where supported.
+- Environmental changes affect NPC behavior, outdoor activity, animal behavior, sound, traffic, and ambience.
+- Weather transitions should be smooth and stateful.
+- Rain should interact visually and audibly with glass, roofs, roads, foliage, and other surfaces.
+- Lightning and thunder should have believable timing and distance.
+- Weather and time systems should be deterministic enough to save / restore and reproduce in tests.
+- Adapt visual quality by platform and performance budget.
+
+======================================================================
+15. VEHICLES, PARKING, AND TRANSPORT
+======================================================================
+
+Vehicle policy:
+- Parking facilities are for cars only.
+- Do not add motorcycles or bicycles to the parking collection.
+- Car categories include sports / supercars, luxury sedans, luxury SUVs, and electric vehicles.
+- Player may own and collect vehicles.
+- Support vehicle access, entry/exit, doors, cabin, engine start/stop, driving, parking, and customization where feasible.
+- Vehicles should have appropriate sounds, lighting, handling, and interaction.
+- Include car wash / detailing, VIP drop-off, valet, maintenance, and service operations.
+- Simulate city and campus traffic.
+- Include pedestrian and vehicle safety logic.
+- Optional car elevator may be considered if it fits the building design.
+- Basement allocation across B1/B2/B3 remains provisional. Plan capacity based on simultaneous cars and circulation, not an arbitrary decorative number.
+- The player’s vehicle collection should persist.
+- Do not allow parked cars to block essential pedestrian paths, emergency routes, or building access.
+
+======================================================================
+16. SMART BUILDING, SECURITY, AND FACILITIES
+======================================================================
+
+Building automation:
+- Lighting.
+- Elevators.
+- Air conditioning / climate.
+- Doors and access control.
+- Power.
+- Water.
+- Maintenance state.
+- Utility monitoring.
+- Emergency systems.
+
+Security:
+- Smart gates.
+- Reception and guest concierge.
+- Access permissions by person, role, location, and time.
+- Visitor registration.
+- Surveillance cameras with authorized access.
+- Security staff and response behavior.
+- Emergency / incident handling.
+- Audit trail for sensitive access and owner actions.
+- Respect privacy: camera access and personal information must follow in-world permissions and clear player-facing rules.
+
+Maintenance:
+- Facility inspections.
+- Faults and service requests.
+- Repair tasks assigned to staff.
+- Equipment state and lifecycle.
+- Cleaning and waste services.
+- Power / water interruptions and recovery where appropriate.
+- Maintenance should create visible, coherent world activity rather than only changing a hidden number.
+
+Emergency and resilience:
+- Fire / evacuation concepts.
+- Medical / veterinary response as relevant.
+- Security incidents.
+- Severe weather response.
+- Elevator / utility failures.
+- Emergency routes, alarms, staff roles, and recovery state.
+- Do not implement dangerous real-world instructions; simulate at a safe, abstract level.
+
+======================================================================
+17. COMPANY EVENTS AND SOCIAL LIFE
+======================================================================
+
+Support events such as:
+- New-hire welcome.
+- Promotions and recognition.
+- Company conferences.
+- Partnership events.
+- Annual company party.
+- Sports day.
+- Interdepartmental competitions.
+- Awards ceremonies.
+- Product / research demonstrations.
+- Special executive meetings.
+- Public or campus community events.
+
+Events must influence NPC schedules, attendance, conversation, space use, audio, notifications, and memories. Events should have setup, active, and cleanup phases. NPCs may attend, decline, arrive late, leave early, or have conflicting duties based on context.
+
+======================================================================
+18. WORLD DIRECTOR AND SIMULATION ORCHESTRATION
+======================================================================
+
+Create a central orchestration layer:
+Company Life Director / World Director.
+
+Responsibilities:
+- World time and calendar.
+- Weather and sky state.
+- NPC schedules and activities.
+- Social events.
+- Building state.
+- Commercial operations.
+- Wildlife and habitat state.
+- Traffic and pedestrian flow.
+- Audio / ambience state.
+- Performance budget and simulation LOD.
+- Cross-system event distribution.
+- Save / restore and synchronization.
+- Recovery from subsystem errors.
+
+The World Director should coordinate systems without becoming a giant monolithic class. Use event-driven communication, clear subsystem ownership, and deterministic state transitions where possible.
+
+Examples of cross-system behavior:
+- Rain begins: outdoor NPC plans adapt, umbrellas / indoor movement may activate, traffic and ambience change, wet materials appear, sanctuary habitats react appropriately.
+- A company conference starts: rooms are reserved, staff calendars update, NPCs travel to the venue, audio / crowd ambience changes, phone notifications are sent, and memories may be created.
+- A promotion occurs: role, permissions, relationships, schedule, workstation, and management records update.
+- A building fault occurs: maintenance tasks are created, staff respond, affected systems change state, and the player can inspect status.
+- An animal requires veterinary care: staff are notified, the animal's activity changes, and the sanctuary system tracks treatment and recovery.
+
+======================================================================
+19. PERSISTENCE, SAVE / LOAD, AND OFFLINE PROGRESSION
+======================================================================
+
+Persistent state should include, as applicable:
+- Player identity, appearance, inventory, phone, location, and vehicle ownership.
+- World time, date, weather, and environment.
+- NPC identities, schedules, relationships, memories, activities, and homes.
+- Company structure, staff roles, projects, tasks, budgets, and events.
+- Building state, access permissions, maintenance, and facilities.
+- Commercial inventory and simulated transactions.
+- Wildlife identities, needs, habitat, health, and care state.
+- Player settings and accessibility options.
+
+Use versioned save data, validation, safe migrations, backup / recovery, and corruption handling. Do not serialize every transient animation frame if a compact state representation is sufficient.
+
+Offline progression:
+- Use schedule-based progression rather than simulating every 3D actor continuously while the application is closed.
+- On return, calculate plausible elapsed progression for schedules, relationships, projects, needs, events, and other relevant systems.
+- Do not fabricate impossible outcomes or advance time inconsistently.
+- Explain any limits of offline progression.
+- Save / load must restore a coherent world state, not merely the player position.
+
+======================================================================
+20. PERFORMANCE AND ADAPTIVE QUALITY
+======================================================================
+
+Official visual target:
+Adaptive Luxury Realism
+
+Graphics presets:
+- Battery Saver / Performance.
+- Medium.
+- High.
+- Ultra.
+- Cinematic.
+
+FPS options:
+- 30.
+- 45.
+- 60.
+- 90.
+- 120.
+Actual available options must depend on device capability and display support.
+
+Target performance goals (targets, not achieved measurements):
+- Weak phones: 30 FPS target.
+- Strong phones / tablets: 60 FPS target.
+- Office laptops: 45–60 FPS target.
+- Gaming PCs: 60–120 FPS target.
+Do not claim these numbers until measured on named hardware and representative scenes.
+
+20.1 Hybrid simulation LOD
+- Nearby NPCs and objects: full / high-detail simulation and rendering.
+- Mid-distance: simplified simulation and reduced animation / rendering.
+- Far distance: state-based or aggregate simulation.
+- Offscreen: schedule / relationship / event updates without full 3D animation.
+- Maintain consistency when an NPC moves between simulation tiers.
+- Important events must not be lost simply because the actor is offscreen.
+
+20.2 Smart Visual Distance System
+- The owner specified a 40 cm threshold for selected enhanced visual effects.
+- At distances greater than 40 cm, selected enhancements may be disabled while preserving geometry, basic materials, identity, and core animation.
+- Use hysteresis to prevent rapid toggling near the threshold.
+- Separate visual-effect LOD from animation LOD.
+- The 40 cm threshold applies only to the specified enhanced effects, not as a universal rule that removes all detail beyond 40 cm.
+- Validate the visual intent and technical usefulness of this unusual threshold before final implementation; document exact effects it controls.
+
+20.3 Optimization
+Consider and validate:
+- World Partition / level streaming.
+- HLOD / mesh LOD.
+- Nanite selectively where supported and useful.
+- Texture streaming and memory budgets.
+- Animation Budget Allocator or equivalent.
+- Crowd / NPC update budgets.
+- AI tick throttling.
+- Occlusion culling.
+- Instancing for repeated environment assets.
+- Audio LOD.
+- Mobile material and shader budgets.
+- Dynamic resolution / scalable rendering.
+- Background task scheduling.
+- Profiling on real Android devices and Windows PCs.
+
+Do not destroy the visual identity or human readability of NPCs to meet performance. Use coherent LODs and budget prioritization.
+
+======================================================================
+21. MOTION AND ANIMATION SYSTEM
+======================================================================
+
+Target:
+Hybrid Realistic + Cinematic AAA.
+
+- Daily routines use believable, efficient realistic animation.
+- Special events may use more cinematic animation.
+- Blend seamlessly between movement and task states.
+- Do not hijack the player camera.
+- Cinematic sequences must be skippable / interruptible where appropriate.
+- Animation complexity scales with population and distance.
+- Near / mid / far animation LOD.
+- Avoid foot sliding, abrupt snaps, repeated identical gestures, unnatural turns, and characters moving through geometry.
+- Use animation state machines / motion matching / procedural layers as appropriate.
+- Ensure NPC activity state and animation state remain synchronized.
+- If an animation fails, recover to a valid locomotion / idle state rather than freezing the NPC.
+
+======================================================================
+22. NAVIGATION, ROUTING, AND WAYFINDING
+======================================================================
+
+Provide:
+- Building and floor navigation.
+- Elevator and stair routing.
+- Campus pedestrian routing.
+- Vehicle routing.
+- NPC pathfinding with destination intent.
+- Accessible paths and sensible avoidance.
+- Restricted-area awareness.
+- Dynamic route changes when doors, elevators, hazards, or events affect paths.
+- Wayfinding signage and map / directory.
+- Player navigation must be understandable without forcing quest markers.
+- NPCs should not walk through walls, furniture, closed doors, or restricted zones.
+- Route completion, failure, and retry states must be explicit.
+- Follow-camera and CINE camera should respect geometry and route constraints.
+
+======================================================================
+23. ADDITIONAL AGREED SYSTEMS
+======================================================================
+
+Integrate the following as coherent systems rather than disconnected feature labels:
+
+1. Smart Navigation System.
+2. Security and Emergency System.
+3. Smart Building and Maintenance System.
+4. Social Memory System.
+5. Living City System.
+6. Personal Life System.
+7. Seasons and Environment System.
+8. World Testing and Recovery System.
+9. Player Freedom System.
+
+These overlap with other sections intentionally. The architecture must define ownership and shared interfaces so that the same feature is not implemented twice in incompatible ways.
+
+Other accepted features:
+- Guest Concierge.
+- Grand logo wall using the official logo asset.
+- Water feature / fountain.
+- Smart gates.
+- Executive lounge.
+- Cafeteria.
+- Library.
+- Rooftop garden.
+- Internal commercial district.
+- Residential and personal / family / social life.
+- Company branches and expansion.
+- Authorized surveillance.
+- Building automation.
+- Persistent phone and messaging.
+- Vehicle collection and maintenance.
+- Events and social activities.
+
+======================================================================
+24. PROPOSED UE5 TECHNICAL ARCHITECTURE
+======================================================================
+
+This section is a proposed architecture to be evaluated and refined by the technical team. It is not a claim that these modules already exist.
+
+Use a modular, data-driven architecture. Avoid one giant Blueprint or one monolithic manager.
+
+Suggested logical modules / bounded contexts:
+- Core / Game Instance / World State.
+- World Director / Time and Calendar.
+- World Environment / Weather / Sky.
+- World Streaming / Districts / Campus.
+- Tower / Floors / Elevators / Access.
+- Player / Avatar / Inventory / Phone.
+- NPC Identity / Appearance / Personality.
+- NPC Needs / Goals / Schedules / Activities.
+- NPC Navigation / Movement / Animation.
+- NPC Dialogue / Memory / Relationships.
+- Voice / Speech Recognition / TTS.
+- Company / Departments / Staff / Projects.
+- Messaging / Notifications / Events.
+- Commercial Operations / Inventory / Transactions.
+- Vehicles / Traffic / Parking.
+- Wildlife / Habitats / Veterinary.
+- Audio / Spatial Sound / Ambience.
+- CINE / Camera Tours.
+- Smart Building / Facilities / Maintenance.
+- Security / Permissions / Audit.
+- Save / Load / Offline Progression.
+- UI / Control Center / Accessibility.
+- Telemetry / Profiling / QA / Recovery.
+
+Architecture principles:
+- Single source of truth for persistent domain state.
+- Clear subsystem boundaries and documented APIs.
+- Event-driven integration for cross-system changes.
+- Data assets / tables for content and configuration.
+- Stable IDs for NPCs, locations, events, vehicles, projects, and objects.
+- Versioned serialization.
+- Deterministic simulation where practical.
+- Async work for expensive AI / generation / streaming operations.
+- Graceful fallback when network or external AI services are unavailable.
+- Do not make core world simulation depend on an always-available paid API.
+- Separate game simulation from external LLM / speech services.
+- Validate all generated dialogue and actions against world state and permissions.
+- Prevent NPC agents from inventing completed transactions, access grants, or physical actions that the simulation has not actually performed.
+
+For each module, deliver:
+- Responsibility and non-responsibilities.
+- Data schema.
+- Public interfaces / events.
+- Dependencies.
+- Update frequency / performance budget.
+- Persistence rules.
+- Failure and recovery behavior.
+- Unit / integration / end-to-end tests.
+
+AI approach:
+- Use deterministic rules / state machines for safety-critical, permission, scheduling, and core simulation constraints.
+- Use behavior trees, utility AI, planning, GOAP, or equivalent for autonomous activity selection where suitable.
+- Use language models only for contextual dialogue / interpretation where useful, with strict state grounding, output validation, and fallback behavior.
+- Do not allow an LLM to directly mutate authoritative game state without validated commands.
+- Do not rely on a model's conversational memory as the only persistent memory store.
+- Keep NPC behavior coherent when AI services are unavailable.
+- Make costs, latency, privacy, moderation, and offline behavior explicit.
+
+======================================================================
+25. SECURITY, PRIVACY, AND RESPONSIBLE SIMULATION
+======================================================================
+
+- Apply least-privilege access to company information, private residences, and surveillance.
+- Keep private conversations private according to in-world permissions.
+- Provide microphone and voice-profile consent controls.
+- Do not clone real voices without explicit permission.
+- Protect save files and user identity data.
+- Avoid storing unnecessary personal data.
+- Provide deletion / reset options for user-created voice profiles and personal settings.
+- Use licensed music, sound, video, fonts, brands, and character assets or create original equivalents.
+- NPCs are simulated agents, not actual conscious beings.
+- Do not present inferred emotional state as medical or psychological fact.
+- Ensure the wildlife sanctuary emphasizes welfare, safety, conservation, and species-appropriate habitat design.
+- Keep emergency and security simulations safe and abstract.
+
+======================================================================
+26. IMPLEMENTATION PLAN AND DELIVERY ORDER
+======================================================================
+
+The team must not attempt to build every system at once. Deliver coherent, integrated vertical slices in this order, adjusting only with a written rationale.
+
+PHASE 0 – DISCOVERY AND TECHNICAL VALIDATION
+- Read and classify every requirement.
+- Build a traceability matrix: requirement ID, priority, module, dependency, acceptance test, status.
+- Validate UE5 version, Android support, Windows support, build environment, source control, and hardware constraints.
+- Establish a project repository and reproducible build instructions.
+- Test a representative Android and PC rendering baseline.
+- Identify assets that require owner-supplied files, especially the official logo.
+- Provide risk register, cost register, and realistic milestone plan.
+
+PHASE 1 – CORE WORLD AND PLAYER FOUNDATION
+- Real UE5 project structure.
+- Player controller and avatar baseline.
+- Camera, movement, collision, interaction, save/load foundation.
+- Tower blockout with all 81 floors and 3 basements represented in the data / spatial model.
+- Floor directory and working vertical navigation.
+- Campus master layout and connected outdoor area.
+- Control Center foundation.
+- Functional access permissions.
+- First performance profiling pass.
+
+PHASE 2 – BUILDING AND CAMPUS VERTICAL SLICE
+- Fully detailed F1 lobby and a small number of representative floors from different departments.
+- Functional elevator with visible movement, doors, floor selection, and valid arrival states. No fake instant teleport presented as a working elevator.
+- Basic building automation, lighting, weather, and time.
+- Plaza, fountain, hotel / mall / café representative spaces.
+- Navigation and access control.
+- Save / restore building and player state.
+
+PHASE 3 – HUMAN SIMULATION FOUNDATION
+- NPC data model and hard age / height constraints.
+- Distinct appearance generation and identity persistence.
+- Schedules, needs, activities, navigation, and activity completion.
+- Small but meaningful population in the playable slice, with scalable data-driven population architecture.
+- Dialogue and contextual interactions.
+- Relationships and episodic memory.
+- NPC observation / follow.
+- Performance LOD and offscreen progression.
+
+PHASE 4 – COMPANY AND SOCIAL SYSTEMS
+- Departments, roles, staff roster, recruitment, allocation, projects, tasks, meetings.
+- Messaging and notification system.
+- Company events and calendars.
+- NPC autonomy connected to company operations.
+- Owner management interface.
+- Auditable permissions and persistent consequences.
+
+PHASE 5 – PERSONAL LIFE AND COMMERCIAL DISTRICT
+- Residences and household state.
+- Personal routines and social relationships.
+- Café / restaurant / shops with NPC staff and inventory.
+- Simulated purchases and service interactions.
+- Phone UI, calls, notifications, and short-video entertainment feed.
+- Player vehicle ownership and first drivable vehicle.
+
+PHASE 6 – ADVANCED HUMAN REALISM, AUDIO, AND VOICE
+- Human Realism Standard assets and animation.
+- Spatial audio and zone soundscapes.
+- NPC voice identities and lip synchronization.
+- Push-to-talk speech recognition and contextual responses.
+- Text-to-voice with consented player voice profile.
+- Vietnamese language and accent testing.
+- External service fallback and cost/privacy documentation.
+
+PHASE 7 – WILDLIFE SANCTUARY
+- Sanctuary environment and subzones.
+- Species-specific animal simulation.
+- Habitat, needs, health, care, and veterinary workflows.
+- Visitor tours and safe interactions.
+- Wildlife save/load and performance budget.
+
+PHASE 8 – CINE, CITY SCALE, AND ADVANCED ENVIRONMENT
+- Seven CINE modes.
+- Camera pathing and collision avoidance.
+- Connected wider city with streaming.
+- Advanced sky, clouds, storms, wet surfaces, and environmental reactions.
+- Traffic and pedestrian simulation.
+- Full campus and city ambience.
+
+PHASE 9 – HARDENING, OPTIMIZATION, AND RELEASE
+- Android and Windows packaging.
+- Device compatibility matrix.
+- Performance profiling and optimization.
+- Save migration and recovery tests.
+- Security / privacy review.
+- Accessibility and UX review.
+- Full regression and acceptance testing.
+- Release documentation and known limitations.
+
+The sequence may be adjusted for dependencies, but every change must be recorded. A beautiful screenshot is not a substitute for a playable integrated vertical slice.
+
+======================================================================
+27. QUALITY ASSURANCE AND ACCEPTANCE CRITERIA
+======================================================================
+
+Create a test matrix with pass/fail evidence for each requirement. At minimum test:
+
+WORLD / TOWER
+- All 81 floors and 3 basements exist in the project model and directory.
+- Floor identity / zoning is correct.
+- Elevators and stairs connect valid floors.
+- Player can navigate without falling through geometry or being teleported unexpectedly.
+- Restricted areas enforce access.
+- Campus layout respects the agreed spatial relationships.
+- Wider city is connected and streams without breaking navigation.
+
+NPC
+- Automated validation proves every generated NPC age is 25–50 inclusive.
+- Automated validation proves every generated NPC height is greater than 1.68 m.
+- No NPC outside the permitted age / height range is spawned through normal or fallback generation.
+- NPC identity remains stable across save/load and LOD changes.
+- NPCs complete activities and move to valid next activities.
+- NPCs do not routinely clip through geometry.
+- NPC relationships and memories persist.
+- NPC reactions are context-sensitive and not determined by one affinity value.
+- Population scaling is tested.
+
+COMPANY / SOCIAL
+- Management actions update the simulation.
+- Permissions are enforced.
+- Messages reach only intended recipients.
+- NPC dialogue is grounded in current state.
+- Events change schedules, attendance, and world activity.
+- Save/load preserves company state.
+
+PHONE / VOICE / AUDIO
+- Phone UI works on touch and mouse.
+- Notifications are state-driven.
+- Microphone permission is explicit.
+- Voice fallback works if speech services fail.
+- No unauthorized voice cloning.
+- Spatial audio and occlusion are tested in representative rooms.
+- Audio identity is stable across sessions.
+
+WILDLIFE
+- Animals exhibit species-appropriate behaviors.
+- Habitat needs and care workflows operate.
+- Veterinary and safety states work.
+- Visitor interactions respect safety boundaries.
+- Animal state persists.
+
+CINE
+- All seven modes can be selected.
+- Camera does not alter player position.
+- World simulation continues.
+- Previous player view is restored on exit.
+- Camera does not clip through walls, floors, or characters.
+
+PERFORMANCE
+- Measure FPS, frame time, memory, CPU, GPU, loading, and thermal behavior.
+- Test weak / mid / high Android devices and representative Windows hardware.
+- Test dense NPC scenes, rain, indoor/outdoor transitions, vehicles, and CINE.
+- Report exact hardware, build configuration, resolution, quality preset, scene, and measurement method.
+- Do not claim target FPS without measurements.
+
+PERSISTENCE
+- Save and load player, world, NPC, company, building, wildlife, and vehicle state.
+- Test interrupted saves, corrupted data, version migration, and recovery.
+- Test offline progression for short and long elapsed intervals.
+- Verify no duplicate NPCs, duplicated transactions, or impossible schedule jumps after reload.
+
+DELIVERABLE QUALITY GATE
+A feature is accepted only when:
+1. It has an implementation in the actual project.
+2. It is connected to required dependent systems.
+3. It has a reproducible test.
+4. Test results are recorded.
+5. Known limitations are documented.
+6. The owner can inspect or play the result.
+
+======================================================================
+28. REQUIRED HANDOFF DELIVERABLES FROM THE DEVELOPMENT TEAM
+======================================================================
+
+The team must provide:
+- Complete source project and repository history.
+- UE5 project files and required configuration.
+- Clear folder / module architecture.
+- Build and run instructions for Windows.
+- Android packaging instructions and APK when actually buildable.
+- Asset inventory and licenses.
+- Official logo integration using the supplied original asset.
+- Data schemas and configuration documentation.
+- System architecture diagrams.
+- Requirement traceability matrix.
+- Test plan and test results.
+- Performance report with real device / hardware details.
+- Known issues and deferred requirements.
+- External API / plugin / cloud service list, pricing, privacy, and fallback behavior.
+- Save data format and migration notes.
+- Roadmap with dependencies and estimates.
+- Demo scenes that prove integrated functionality, not disconnected mockups.
+
+Do not deliver only:
+- A screenshot.
+- A concept video.
+- A static building render.
+- A single HTML page.
+- A menu with nonfunctional buttons.
+- NPCs that only wander randomly.
+- A document claiming systems are integrated when they are not.
+- An APK that has not been tested on a real supported Android device.
+
+======================================================================
+29. OPEN ITEMS AND DECISIONS THAT MUST NOT BE INVENTED
+======================================================================
+
+The following details remain open or require owner-supplied assets / approval. Keep them visible in the decision log:
+- Exact final internal messaging app name.
+- Exact floor-by-floor room layouts and detailed subdepartment allocation.
+- Exact distribution of technical, storage, logistics, and parking functions across B1/B2/B3.
+- Exact tower dimensions, architectural style drawings, structural plans, and campus dimensions.
+- Official logo source file and any other owner-owned art assets if not present in the repository.
+- Final list of animal species and sanctuary capacity.
+- Final vehicle roster and licensed vehicle assets.
+- Final music catalog and licensing.
+- Exact speech recognition / TTS provider, if any, and its costs / privacy terms.
+- Exact NPC population size at runtime; no fixed population count has been specified.
+- Detailed company financial model, employee salaries, dividends, taxes, and economic rules.
+- Exact city map boundaries and external district names.
+- Final supported Android device floor / minimum specifications.
+- Final PC minimum / recommended specifications.
+- Final language localization scope beyond Vietnamese-first support.
+- Any use of paid services, paid assets, cloud compute, or proprietary plugins.
+
+Do not silently convert an open item into a permanent design decision. Present options and consequences for owner approval.
+
+======================================================================
+30. NON-NEGOTIABLE PROJECT RULES
+======================================================================
+
+1. This is NIAR MINE | THE LIVING TOWER, not 800 AI.
+2. UE5 is the intended primary production engine.
+3. Target Android and Windows PC; landscape-first, 16:9 baseline.
+4. The tower has 81 floors and 3 basements.
+5. Campus spatial layout must follow the agreed master-plan relationships.
+6. NPC age is strictly 25–50 inclusive.
+7. NPC height is strictly greater than 1.68 metres.
+8. Do not generate NPCs outside those age / height limits.
+9. NPCs must have identity, personality, schedules, needs, relationships, memories, and context-aware behavior.
+10. NPCs are simulated agents, not claims of actual consciousness.
+11. Player is Principal Investor with 55% ownership and display name “Tổng Đài Lạnh Lùng”.
+12. Player freedom is central; no mandatory quest loop.
+13. Use the exact official logo asset. Never fabricate or redesign it.
+14. The internal messaging app name is not yet decided.
+15. The wildlife zone is NIAR MINE | GRAND WILDLIFE SANCTUARY.
+16. The cinematic system is NIAR MINE | CINE with seven specified modes.
+17. Audio must be spatial, contextual, and adaptive.
+18. Parking collection is cars only; do not add motorcycles or bicycles.
+19. Hybrid simulation and adaptive performance are essential for Android / PC.
+20. Save/load and offline progression must preserve coherent world state.
+21. Every feature must be labeled honestly as specified, designed, implemented, integrated, or tested.
+22. Do not present placeholders or isolated demos as completed systems.
+23. Do not remove major requirements without documenting the reason and getting owner approval.
+24. Build integrated, playable vertical slices and prove them with repeatable tests.
+25. If a feature cannot yet be implemented, document its dependency and a concrete path to implementation rather than pretending it exists.
+
+======================================================================
+31. FIRST RESPONSE EXPECTED FROM THE DEVELOPMENT TEAM
+======================================================================
+
+Before writing large amounts of code, return the following concise but substantive package:
+
+A. Understanding
+- Summarize the product and its non-negotiable constraints.
+- Confirm NIAR MINE is separate from 800 AI.
+- Identify which requirements are fixed and which remain open.
+
+B. Feasibility
+- UE5 version recommendation and reasons.
+- Android / Windows feasibility.
+- Hardware and zero-budget constraints.
+- What is possible immediately and what requires hardware, paid services, assets, or later funding.
+
+C. Architecture
+- Module map.
+- Data ownership.
+- Event / API boundaries.
+- Persistence approach.
+- AI architecture and fallback.
+- Streaming and performance strategy.
+
+D. Delivery plan
+- Vertical slices, dependencies, milestones, and measurable acceptance criteria.
+- Do not claim unrealistic delivery dates.
+- Identify the smallest genuinely playable slice that proves the architecture without replacing the final vision.
+
+E. Risk register
+- Highest technical, performance, content, licensing, privacy, and production risks.
+- Mitigation and fallback for each.
+
+F. Requirement traceability
+- Every requirement in this document must map to an implementation phase and a test.
+- No requirement may disappear silently.
+
+Then begin implementation with the real project foundation and a playable integrated vertical slice. Keep the owner informed with actual artifacts, build evidence, test output, and honest status. Do not stop after producing another proposal document.
+
+END OF MASTER PROMPT
