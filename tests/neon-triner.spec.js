@@ -64,6 +64,8 @@ test('every world can open and return without uncaught errors', async ({ page })
       await expect(page.locator('[data-world-scene]')).toHaveAttribute('tabindex', '0');
     }
     await expect(page.locator('.chapter-content')).not.toContainText('key concepts, evidence, visual references');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
     await returnToCatalog(page);
   }
   expect(errors).toEqual([]);
