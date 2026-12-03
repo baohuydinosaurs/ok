@@ -28,7 +28,6 @@ ANIARElevator::ANIARElevator()
 void ANIARElevator::BeginPlay()
 {
     Super::BeginPlay();
-    CabinClosedLocation = GetActorLocation();
     if (ServedFloors.Num() > 0)
     {
         const UNIARFloorDefinition* NearestFloor = ServedFloors[0];
