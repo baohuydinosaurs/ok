@@ -126,3 +126,19 @@ The station now assigns world-space queue positions behind its service point:
 Level setup: orient the station so its local forward axis points toward the approach/front of the service point. Leave navigable floor space behind it for queue slots and ensure the NavMesh covers both the service point and every queue position. Adjust `QueueSpacing` for the NPC capsule size and environment.
 
 Limitations: queue positions are computed from the station transform, not authored slot actors; there is no collision-aware slot reservation across different stations, queue animation, visible queue markers, or save persistence yet. If the NavMesh does not cover a slot, AI path requests may fail. UE compilation and runtime remain unverified.
+
+## Indoor waiting-room seating for NPC service (source implemented, runtime unverified)
+
+Stations can now be configured with authored waiting-seat marker actors:
+- Set `WaitingSeatPoints` on the station instance to an ordered list of marker actors placed on chairs inside the waiting room.
+- NPCs waiting behind an active customer navigate into the building to their assigned marker.
+- On arrival, the station stops their movement, aligns their facing direction to the marker, and fires the Blueprint event `OnNPCSeated(NPC, SeatIndex)`.
+- When the NPC becomes next in line, `OnNPCCalledToService(NPC)` fires and the NPC is routed from the seat to the service point.
+- If the queue order changes, NPCs are reassigned to the correct seat. NPCs already seated in their unchanged slot are not needlessly moved.
+- If there are more waiting NPCs than seat markers, overflow customers use the previous world-space queue positions behind the station.
+
+Blueprint animation hook-up: create a Blueprint child of `ANIARNPCActivityStation`, assign seat marker actors in the instance's `WaitingSeatPoints` array, implement `OnNPCSeated` to switch the NPC's animation state to sitting, and implement `OnNPCCalledToService` to return it to standing/walking. The C++ source handles navigation, seat assignment and event timing; it does not contain or invent a sitting animation asset.
+
+Place the seat markers inside the actual waiting room, with a continuous NavMesh path from the entrance to each marker and from each marker to the service counter. Marker actor rotation defines the seated facing direction.
+
+Limitations: there is no chair collision/occupancy component, IK or physical attachment to a chair yet. The sitting pose depends on the project's NPC Animation Blueprint implementing the events. UE compilation and in-engine behavior remain unverified.
