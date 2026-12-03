@@ -1,0 +1,4 @@
+export class FurnitureInteractionSystem {
+ constructor({furniture,objects,actions,needs,events}){Object.assign(this,{furniture,objects,actions,needs,events})}
+ use(npcId,roomId,objectId){const item=this.furniture.get(objectId);if(!item||item.roomId!==roomId)return false;const interaction=this.objects.interact(roomId,objectId,npcId);if(!interaction)return false;const recovery=item.type==="sofa"?{energy:12,social:2}:item.type==="bed"?{energy:35}:item.type==="table"?{hunger:5}:{};for(const [need,value] of Object.entries(recovery))this.needs.recover(npcId,need,value);this.events?.emit("furniture:used",{npcId,roomId,objectId,recovery});return {interaction,recovery}}
+}
