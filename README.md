@@ -34,7 +34,7 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | Elevator Blueprint events and timed door-state machine | IMPLEMENTED, NOT COMPILED |
 | NPC base character with age/height validation and schedule component | IMPLEMENTED, NOT COMPILED |
 | NPC hunger/thirst/energy/social/hygiene simulation | IMPLEMENTED, NOT COMPILED |
-| NPC identity/transform/needs persistence (save schema v2) | IMPLEMENTED, NOT COMPILED |
+| NPC identity/transform/needs persistence (records retained in schema v3) | IMPLEMENTED, NOT COMPILED |\n| Vehicle/pedestrian/service route authoring and route registry | IMPLEMENTED, NOT COMPILED |\n| Parking bay layout and tagged-vehicle occupancy events | IMPLEMENTED, NOT COMPILED |\n| Water-feature weather material integration | IMPLEMENTED, NOT COMPILED |\n| Weather snapshot in save schema v3 with v1/v2 compatibility | IMPLEMENTED, NOT COMPILED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
@@ -256,7 +256,7 @@ Assign authored static meshes for the road and sidewalk. Each strip mesh should 
 
 ### Current scope and limitations
 
-This is a geometry-authoring foundation, not a complete traffic or street system. It does not generate junction topology, intersections, lane markings, crosswalks, curbs, drainage, sidewalks ramps, street furniture, road signs, traffic lights, vehicle lanes, pedestrian navigation, or city blocks. Those should be authored as dedicated modular assets/systems rather than baked into one generic mesh. UE compilation, editor construction, collision, Android performance, and visual quality have not been tested. Apply the same high-detail source-art standard to roads and streets outside the tower as to tower grounds and interiors.
+This is a geometry-authoring foundation, not a complete traffic or street system. It does not generate junction topology, intersection logic, crosswalks, drainage, sidewalk ramps, street furniture, road signs, traffic lights, vehicle driving AI, pedestrian crowd navigation, or city blocks. Optional curb and centre-marking strips are supported when authored meshes are assigned. Those should be authored as dedicated modular assets/systems rather than baked into one generic mesh. UE compilation, editor construction, collision, Android performance, and visual quality have not been tested. Apply the same high-detail source-art standard to roads and streets outside the tower as to tower grounds and interiors.
 
 
 ## Spline-based street landscape and instanced props (source implemented, UE validation pending)
@@ -311,7 +311,7 @@ Added `UNIARTrafficRouteSubsystem` to discover placed route actors at world begi
 
 Added `ANIARParkingFacility`. An authored spline defines a parking row; slot count, spacing, width, depth and lateral offset define individual bays. The actor generates query-only overlap boxes for each valid bay and optionally creates instanced bay-marking meshes. It reports occupied/available counts, exposes the occupant by slot index, and broadcasts occupancy changes for UI, security, and parking management integrations.
 
-The current occupancy prototype records the first actor entering each bay and clears it when that same actor exits. It does not reserve spaces, assign permits, distinguish vehicle classes, spawn vehicles, calculate fees, manage multi-level garages, or persist occupancy. Assign collision responses on vehicle actors so they overlap the slot triggers. The spline must be long enough for the requested spacing; excess slots are omitted rather than stacked at the endpoint.
+Only actors carrying the configurable `NIAR_Vehicle` tag count as parked vehicles. The current occupancy prototype records the first tagged actor entering each bay and clears it when that same actor exits. It does not reserve spaces, assign permits, distinguish vehicle classes, spawn vehicles, calculate fees, manage multi-level garages, or persist occupancy. Assign collision responses on vehicle actors so they overlap the slot triggers. The spline must be long enough for the requested spacing; excess slots are omitted rather than stacked at the endpoint.
 
 ### Water features
 
