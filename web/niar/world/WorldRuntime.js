@@ -44,7 +44,7 @@ import {TaxiDispatchSystem} from "../transport/TaxiDispatchSystem.js";
 import {RoutePlanner} from "../transport/RoutePlanner.js";
 import {TrafficFlowSystem} from "../transport/TrafficFlowSystem.js";
 import {ParkingSystem} from "../transport/ParkingSystem.js";
-import {CommuteDirector} from "./CommuteDirector.js";
+import {CommuteDirector} from "../transport/CommuteDirector.js";
 import {BehaviorDirector} from "./BehaviorDirector.js";
 import {LocalSaveStore} from "../persistence/LocalSaveStore.js";
 
