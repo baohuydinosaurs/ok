@@ -63,6 +63,8 @@ void UNIARNPCNavigationComponent::RefreshActivityDestination(){
  FName Tag=GetNeedDrivenDestinationTag(N);
  if(Tag.IsNone())Tag=GetDestinationTag(S->GetCurrentActivity());
  if(Tag.IsNone())return;
+ if(Tag==CurrentDestinationTag && bHasActivityDestination)return;
+ CurrentDestinationTag=Tag;
  UWorld* W=GetWorld(); if(!W)return;
  for(TActorIterator<AActor> It(W);It;++It){
   AActor* A=*It;
