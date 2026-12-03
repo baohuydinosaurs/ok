@@ -1,6 +1,7 @@
 #include "NIARPersistenceSubsystem.h"
 #include "NIARSaveGame.h"
 #include "NIARWorldSubsystem.h"
+#include "NIARWeatherSubsystem.h"
 #include "NIARNPCCharacter.h"
 #include "NIARNPCNeedsComponent.h"
 #include "Kismet/GameplayStatics.h"
@@ -24,6 +25,13 @@ bool UNIARPersistenceSubsystem::SaveCurrentGame()
     {
         Save->SimulationDay = Clock->GetDay();
         Save->SimulationHour = Clock->GetTimeOfDayHours();
+    }
+
+    if (const UNIARWeatherSubsystem* Weather = World->GetSubsystem<UNIARWeatherSubsystem>())
+    {
+        Save->bHasWeatherState = true;
+        Save->SavedWeatherState = Weather->GetWeatherState();
+        Save->SavedWeatherIntensity = Weather->GetIntensity();
     }
 
     if (APlayerController* PC = World->GetFirstPlayerController())
@@ -68,11 +76,19 @@ bool UNIARPersistenceSubsystem::LoadCurrentGame()
 
     UNIARSaveGame* Save = Cast<UNIARSaveGame>(
         UGameplayStatics::LoadGameFromSlot(SaveSlotName, UserIndex));
-    if (!Save || (Save->SchemaVersion != 1 && Save->SchemaVersion != 2)) return false;
+    if (!Save || (Save->SchemaVersion != 1 && Save->SchemaVersion != 2 && Save->SchemaVersion != 3)) return false;
 
     if (UNIARWorldSubsystem* Clock = World->GetSubsystem<UNIARWorldSubsystem>())
     {
         Clock->SetSimulationTime(Save->SimulationDay, Save->SimulationHour);
+    }
+
+    if (Save->bHasWeatherState)
+    {
+        if (UNIARWeatherSubsystem* Weather = World->GetSubsystem<UNIARWeatherSubsystem>())
+        {
+            Weather->SetWeather(Save->SavedWeatherState, Save->SavedWeatherIntensity);
+        }
     }
 
     if (Save->bHasPlayerTransform)
