@@ -11,7 +11,11 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 - Sliding door actor with open/close state and smooth movement.
 - World subsystem with a deterministic in-game day/time clock and minute-advance event.
 - NPC schedule component that updates from the simulation clock using deterministic local rules.
-- Versioned local SaveGame payload and GameInstance persistence subsystem for player transform and simulation time.\n- NPC needs-driven navigation, tagged activity stations, station queues, timed service, and prototype restaurant waiter/kitchen/chef workflows.\n- World-zone art readiness validation, spline roads/sidewalks/curbs/markings, and deterministic instanced roadside props.\n- Local deterministic weather simulation and an opt-in weather-reactive material component.\n- Authored vehicle/pedestrian/service route splines and a world route registry with nearest-route queries.
+- Versioned local SaveGame payload and GameInstance persistence subsystem for player transform and simulation time.
+- NPC needs-driven navigation, tagged activity stations, station queues, timed service, and prototype restaurant waiter/kitchen/chef workflows.
+- World-zone art readiness validation, spline roads/sidewalks/curbs/markings, and deterministic instanced roadside props.
+- Local deterministic weather simulation and an opt-in weather-reactive material component.
+- Authored vehicle/pedestrian/service route splines and a world route registry with nearest-route queries.
 - Parking facility rows with generated slot triggers, occupancy counts/events, and optional instanced bay markings.
 - Pond, reflecting pool, and fountain-basin actor foundation with player overlap events and weather-reactive water material parameters.
 - Save schema v3 stores current weather state while retaining v1/v2 save loading compatibility.
@@ -26,7 +30,11 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | Simulation clock and NPC schedule source | IMPLEMENTED, NOT COMPILED |
 | Local save/load source | IMPLEMENTED, NOT COMPILED |
 | Data-driven floor definition and access component | IMPLEMENTED, NOT COMPILED |
-| Elevator travel/access controller source | IMPLEMENTED, NOT COMPILED |\n| Elevator Blueprint events and timed door-state machine | IMPLEMENTED, NOT COMPILED |\n| NPC base character with age/height validation and schedule component | IMPLEMENTED, NOT COMPILED |\n| NPC hunger/thirst/energy/social/hygiene simulation | IMPLEMENTED, NOT COMPILED |\n| NPC identity/transform/needs persistence (save schema v2) | IMPLEMENTED, NOT COMPILED |
+| Elevator travel/access controller source | IMPLEMENTED, NOT COMPILED |
+| Elevator Blueprint events and timed door-state machine | IMPLEMENTED, NOT COMPILED |
+| NPC base character with age/height validation and schedule component | IMPLEMENTED, NOT COMPILED |
+| NPC hunger/thirst/energy/social/hygiene simulation | IMPLEMENTED, NOT COMPILED |
+| NPC identity/transform/needs persistence (save schema v2) | IMPLEMENTED, NOT COMPILED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
