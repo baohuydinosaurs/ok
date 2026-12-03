@@ -352,3 +352,22 @@ Added `ANIARPedestrianCrossingRequest`, an overlap volume that requests a crossi
 Authoring requirements: place one controller per compatible two-approach intersection; assign every signal head to the correct approach array; assign pedestrian signal heads; place crossing request volumes and point them to the controller; assign meshes/materials with the configured vector parameter. No signal meshes/materials are bundled.
 
 Limitations: this is a two-approach fixed-time prototype, not a general multi-lane traffic controller. It has no vehicle detectors, adaptive timing, turn arrows, protected left turns, multi-intersection coordination, emergency preemption, traffic-light networking, vehicle stopping/queue simulation, crosswalk geometry, or autonomous vehicle driving. Pedestrian Flashing Don't Walk is included before the final all-red clearance. The controller currently uses world DeltaSeconds, not the NIAR simulation clock. UE compile, map integration, and Android testing have not been performed.
+
+
+## Signal-aware vehicle route following (source implemented, UE validation pending)
+
+Added `ANIARTrafficStopLine`, an authored marker bound to a route, an intersection controller, and approach A or B. It exposes a right-of-way query for the vehicle follower. The intersection controller now exposes Blueprint-pure green permission queries for both approaches.
+
+Added `UNIARVehicleRouteFollowerComponent`, an attachable component for a vehicle actor. Assign a route and optionally one or more stop-line markers. The component:
+- Projects the vehicle's starting position onto its assigned route.
+- Can snap and align the vehicle to the route when starting.
+- Advances route distance and moves the owner along the spline.
+- Uses the lower of the requested cruise speed and the route speed limit.
+- Applies configurable acceleration and braking.
+- Computes a basic stopping distance and begins braking before a red or non-permitted signal.
+- Holds at the stop line until the assigned approach receives a green phase.
+- Supports looping routes or stopping at the route endpoint.
+
+Authoring sequence: create a vehicle actor with a visible mesh and collision setup; add the route follower component; assign an authored `ANIARVehicleRoute`; add a stop-line actor for each controlled intersection approach and assign its route/controller/approach/distance; add those stop-line actors to the vehicle component's StopLines array; call `StartFollowingRoute` from the vehicle Blueprint or gameplay logic. The actor should carry the `NIAR_Vehicle` tag if it should count toward parking occupancy.
+
+Limitations: this is a kinematic spline follower, not a complete vehicle physics or traffic AI system. It does not yet perform lane changing, car-following distance control, collision avoidance, intersection reservation, route choice, path replanning, parking maneuvers, turning decisions, pedestrian yielding, multi-lane support, or vehicle spawn/despawn management. It currently follows the spline's forward direction and does not interpret the route's one-way metadata. Signal stopping is based on explicitly assigned stop-line markers. The follower moves the owning actor with swept movement but does not currently reconcile route progress when a collision blocks that movement. UE compile, vehicle Blueprint integration, map behavior, and Android performance are not tested.
