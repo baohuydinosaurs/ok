@@ -71,3 +71,17 @@ NPC navigation now checks urgent needs before falling back to the scheduled acti
 The needs component broadcasts a native change event after simulation updates or explicit recovery, allowing navigation to reconsider the NPC's goal. Repeated movement requests are skipped while the same destination request remains active.
 
 This is goal selection and movement-request plumbing, not a complete needs-action loop. Level authors must provide tagged destination actors and NavMesh. Reaching a destination does not yet trigger eating, drinking, bathing, sleeping, or social interaction automatically; those interactions and their animations/recovery triggers remain future work. If no matching destination exists, the NPC stops rather than inventing a location. No build or runtime test has been performed.
+
+## NPC destination arrival and need recovery (source implemented, runtime unverified)
+
+The NPC navigation component now listens for AI move completion. On a successful arrival it applies deterministic recovery to the relevant need:
+- `NIAR_Drinking`: restores thirst
+- `NIAR_Eating`: restores hunger and a small amount of thirst
+- `NIAR_Resting` / `NIAR_Sleeping`: restores energy
+- `NIAR_Hygiene`: restores hygiene
+- `NIAR_Socializing`: restores social need
+- `NIAR_Exercising`: consumes additional energy and thirst
+
+A successful arrival is treated as having reached the current destination, preventing the same goal from repeatedly issuing movement and recovery. A later schedule or need-priority change can select a new destination.
+
+Important limitation: this is an arrival-triggered abstract gameplay effect, not a timed animation or fully simulated interaction. It does not verify that the destination actor represents a usable resource, and it does not yet include interaction duration, queues, resource stock, social partner selection, or authored animation. Place tagged destination actors and configure NavMesh before expecting movement. UE compilation and runtime remain untested.
