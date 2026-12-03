@@ -23,7 +23,7 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | Simulation clock and NPC schedule source | IMPLEMENTED, NOT COMPILED |
 | Local save/load source | IMPLEMENTED, NOT COMPILED |
 | Data-driven floor definition and access component | IMPLEMENTED, NOT COMPILED |
-| Elevator travel/access controller source | IMPLEMENTED, NOT COMPILED |
+| Elevator travel/access controller source | IMPLEMENTED, NOT COMPILED |\n| Elevator Blueprint events and timed door-state machine | IMPLEMENTED, NOT COMPILED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
@@ -32,7 +32,7 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 
 ## Build requirements and next verification
 
-Open `NIARMine.uproject` in an installed Unreal Engine 5 environment. Generate project files, compile the Development Editor target, and resolve all compiler errors before creating a test map. Then create `UNIARFloorDefinition` data assets for the floors to be served, assign them to an `ANIARElevator`, and place a player start and an instance of `ANIARSlidingDoor` in a test level. Bind UMG touch controls to `Interact` and `RequestFloor`, verify access denial and allowed travel, then exercise `UNIARPersistenceSubsystem::SaveCurrentGame` and `LoadCurrentGame` from a test UI or Blueprint.
+Open `NIARMine.uproject` in an installed Unreal Engine 5 environment. Generate project files, compile the Development Editor target, and resolve all compiler errors before creating a test map. Then create `UNIARFloorDefinition` data assets for the floors to be served, assign them to an `ANIARElevator` Blueprint child with actual cabin and door meshes, and place a player start and an instance of `ANIARSlidingDoor` in a test level. Bind UMG touch controls to `Interact` and `RequestFloor`, verify access denial and allowed travel, then exercise `UNIARPersistenceSubsystem::SaveCurrentGame` and `LoadCurrentGame` from a test UI or Blueprint.
 
 The project descriptor currently names UE 5.4. Update the engine association only to match the actual installed UE5 version. Android packaging requires the corresponding UE-supported Android toolchain and a real device for validation.
 
