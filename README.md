@@ -182,3 +182,16 @@ Authoring:
 5. Keep the waiter and customer routes covered by NavMesh.
 
 Limitations: the menu is a data list, not yet a rendered in-game menu UI. Dish selection is delegated to Blueprint and defaults to the first item; there is no built-in price, payment, food mesh, plate/tray, chef character, ingredient supplier, spoilage, or persistence for kitchen orders/inventory. The kitchen is a deterministic queue/timer, not a cooking animation simulation. UE compilation and runtime remain unverified.
+
+## Chef NPC and kitchen work-point movement (source implemented, runtime unverified)
+
+The kitchen actor can now optionally use an assigned NPC as its chef:
+- Assign `AssignedChef` to an NPC with an AIController.
+- Assign `ChefWorkPoint` to a marker actor at the preparation counter.
+- When an order reaches the front of the kitchen FIFO queue, the chef receives a MoveToActor request.
+- The preparation timer pauses until the chef is within 150 cm of the work point.
+- `OnChefWorkStageChanged(Chef, OrderId, Stage)` exposes stage 1=walking to station, 2=preparing, 3=order completed for Blueprint animation and prop logic.
+- If the chef or work-point becomes invalid, or the chef does not reach the work point within 45 game-world seconds, that order fails and the queue continues.
+- If no chef/work-point pair is assigned, the kitchen retains its earlier abstract timed-preparation mode.
+
+The waiter still waits for the kitchen order to become Ready before returning to the customer. Place the chef work marker on a reachable NavMesh area and ensure the chef is AI-possessed. This is a single-chef, one-order-at-a-time workflow. It does not yet model ingredient pickup animations, cooking stations as separate resources, multiple chefs, actual recipe steps, food meshes, or a persistent kitchen job board. UE compilation and in-engine behavior remain unverified.
