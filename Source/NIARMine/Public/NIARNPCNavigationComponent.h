@@ -11,6 +11,9 @@ public:
     UNIARNPCNavigationComponent();
     UFUNCTION(BlueprintCallable, Category="NIAR|NPC|Navigation")
     void RefreshActivityDestination();
+
+    UFUNCTION(BlueprintCallable, Category="NIAR|NPC|Navigation")
+    void NotifyStationServiceCompleted(AActor* Station);
     UFUNCTION(BlueprintPure, Category="NIAR|NPC|Navigation")
     bool HasActivityDestination() const { return bHasActivityDestination; }
 protected:
