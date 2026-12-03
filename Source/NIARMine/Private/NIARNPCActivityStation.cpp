@@ -223,6 +223,9 @@ void ANIARNPCActivityStation::TickWaiterWorkflow(float DeltaSeconds)
     AAIController* WaiterAI = Cast<AAIController>(AssignedWaiter->GetController());
     if (!WaiterAI)
     {
+        WaiterStage = ENIARWaiterStage::Disabled;
+        ReleaseActiveCustomerSeat();
+        MoveActiveNPCToServicePoint();
         return;
     }
 
@@ -342,6 +345,10 @@ void ANIARNPCActivityStation::Tick(float DeltaSeconds)
         while (WaitingNPCs.Num() > 0 && !ActiveNPC.IsValid())
         {
             TWeakObjectPtr<ANIARNPCCharacter> Next = WaitingNPCs[0];
+            if (bEnableWaiterDelivery && WaitingSeatPoints.Num() > 0 && !SeatedNPCs.Contains(Next.Get()))
+            {
+                break;
+            }
             WaitingNPCs.RemoveAt(0);
             if (Next.IsValid() && (StockCount < 0 || StockCount > 0))
             {
@@ -349,6 +356,11 @@ void ANIARNPCActivityStation::Tick(float DeltaSeconds)
                 if (bEnableWaiterDelivery)
                 {
                     StartWaiterWorkflow();
+                    if (WaiterStage == ENIARWaiterStage::Disabled)
+                    {
+                        RemoveFromSeatedList(Next.Get(), true);
+                        MoveActiveNPCToServicePoint();
+                    }
                 }
                 else
                 {
