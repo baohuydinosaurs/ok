@@ -237,7 +237,7 @@ export class WorldRuntime {
   measureEnvironment(zoneId="biome-central"){return {air:this.airQuality.measure(zoneId,this.weather.state),noise:this.noise.measure(zoneId)}}
   enterHome(npcId){return this.activities.requestEntry(npcId,"entrance-home-a",this.simulation.navigation)}
   exitBuilding(npcId){return this.activities.exit(npcId)}
-  moveInside(npcId,x=2,y=2){return this.activities.moveInside(npcId,x,y)}
+  moveInside(npcId,x=2,y=1){return this.activities.moveInside(npcId,x,y)}
   useFurniture(npcId,objectId="furniture-sofa-01"){return this.activities.useFurniture(npcId,objectId)}
   setNPCDestination(npcId,pointId){return this.simulation.setDestination(npcId,pointId)}
   moveNPCToTile(npcId,x,y){const npc=this.entities.get(npcId);if(!npc)return false;return this.simulation.navigation.setDestination(npcId,npc.position??{x:0,y:0},{x,y})}
