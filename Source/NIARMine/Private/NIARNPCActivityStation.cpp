@@ -223,8 +223,15 @@ void ANIARNPCActivityStation::StartWaiterWorkflow()
 
 void ANIARNPCActivityStation::TickWaiterWorkflow(float DeltaSeconds)
 {
-    if (!IsValid(ActiveNPC.Get()) || !IsValid(AssignedWaiter) || !IsValid(KitchenPoint))
+    if (!IsValid(ActiveNPC.Get()))
     {
+        return;
+    }
+    if (!IsValid(AssignedWaiter) || !IsValid(KitchenPoint))
+    {
+        SetWaiterStage(ENIARWaiterStage::Disabled);
+        ReleaseActiveCustomerSeat();
+        MoveActiveNPCToServicePoint();
         return;
     }
     AAIController* WaiterAI = Cast<AAIController>(AssignedWaiter->GetController());
