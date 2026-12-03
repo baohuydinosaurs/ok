@@ -20,6 +20,7 @@ function render(){
  $("#clock").textContent=world.clock.label;
  $("#population").textContent=world.entities.all().filter(n=>n.kind==="npc").length;
  const goal=world.community.get("campus-welcome");if(goal){$("#community-progress").textContent=goal.progress+" / "+goal.target;$("#community-fill").style.width=(goal.progress/goal.target*100)+"%";$("#community-status").textContent=goal.status==="completed"?"Đã hoàn thành":"Đang diễn ra";}
+ const homes=world.housing.all();$("#housing-summary").textContent=homes.map(h=>h.name+": "+h.residents.length+"/"+h.capacity+" cư dân").join(" · ");$("#market-summary").textContent="Chợ: "+world.market.all().map(g=>g.name+" "+g.price+" xu").join(" · ");
  $("#speed").value=String(world.clock.speed);
  const host=$("#people");host.replaceChildren();
  for(const npc of world.entities.all().filter(n=>n.kind==="npc")){
