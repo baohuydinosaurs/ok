@@ -10,10 +10,9 @@ enum class ENIARNPCActivity : uint8
     Sleeping, Preparing, Commuting, Working, Eating, Exercising, Socializing, Relaxing
 };
 
-/**
- * Deterministic schedule evaluator. NPC decisions are local game rules, never LLM-authoritative.
- * Configure schedule windows per NPC archetype in data assets/Blueprint defaults.
- */
+DECLARE_MULTICAST_DELEGATE_TwoParams(FNIARNPCActivityChanged, ENIARNPCActivity, ENIARNPCActivity);
+
+/** Deterministic schedule evaluator. NPC decisions are local game rules, never LLM-authoritative. */
 UCLASS(ClassGroup=(NIAR), meta=(BlueprintSpawnableComponent))
 class NIARMINE_API UNIARNPCScheduleComponent : public UActorComponent
 {
@@ -21,6 +20,8 @@ class NIARMINE_API UNIARNPCScheduleComponent : public UActorComponent
 
 public:
     UNIARNPCScheduleComponent();
+
+    FNIARNPCActivityChanged OnActivityChanged;
 
     UFUNCTION(BlueprintCallable, Category="NIAR|NPC")
     ENIARNPCActivity EvaluateActivity(float HourOfDay) const;
@@ -35,6 +36,7 @@ protected:
     virtual void BeginPlay() override;
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
     void HandleMinuteAdvanced(float HourOfDay);
+    void SetCurrentActivity(ENIARNPCActivity NewActivity);
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="NIAR|NPC|Schedule")
     float WakeHour = 6.5f;
