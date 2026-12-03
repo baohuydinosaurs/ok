@@ -11,7 +11,10 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 - Sliding door actor with open/close state and smooth movement.
 - World subsystem with a deterministic in-game day/time clock and minute-advance event.
 - NPC schedule component that updates from the simulation clock using deterministic local rules.
-- Versioned local SaveGame payload and GameInstance persistence subsystem for player transform and simulation time.\n- NPC needs-driven navigation, tagged activity stations, station queues, timed service, and prototype restaurant waiter/kitchen/chef workflows.\n- World-zone art readiness validation, spline roads/sidewalks/curbs/markings, and deterministic instanced roadside props.\n- Local deterministic weather simulation and an opt-in weather-reactive material component.
+- Versioned local SaveGame payload and GameInstance persistence subsystem for player transform and simulation time.\n- NPC needs-driven navigation, tagged activity stations, station queues, timed service, and prototype restaurant waiter/kitchen/chef workflows.\n- World-zone art readiness validation, spline roads/sidewalks/curbs/markings, and deterministic instanced roadside props.\n- Local deterministic weather simulation and an opt-in weather-reactive material component.\n- Authored vehicle/pedestrian/service route splines and a world route registry with nearest-route queries.
+- Parking facility rows with generated slot triggers, occupancy counts/events, and optional instanced bay markings.
+- Pond, reflecting pool, and fountain-basin actor foundation with player overlap events and weather-reactive water material parameters.
+- Save schema v3 stores current weather state while retaining v1/v2 save loading compatibility.
 
 ## Status truth table
 
@@ -286,3 +289,32 @@ Extended `ANIARRoadSpline` with optional left/right curb strips and an optional 
 ## Current environment implementation boundary
 
 The environment source now includes road/sidewalk spline construction, optional curb/centre-marking strips, deterministic instanced roadside prop placement, world-zone art readiness checks, a local weather state simulation, and a material response component. These are authoring/runtime code foundations, not completed scenery. No production terrain, foliage, building, road, furniture, weather VFX, or material library has been supplied. No UE5 compile, editor validation, packaged build, or Android device test has been performed.
+
+
+## Connected-city route, parking, and water foundations (source implemented, UE validation pending)
+
+### Vehicle and pedestrian route authoring
+
+Added `ANIARVehicleRoute`, an editable spline route with a stable route ID, route type (public traffic, campus service, emergency, pedestrian), speed limit, one-way metadata, and enabled/disabled state. Blueprint/C++ callers can query route length, world transform and direction at a distance, project a world position to the nearest route distance, and validate route progress.
+
+Added `UNIARTrafficRouteSubsystem` to discover placed route actors at world begin play, refresh the registry after runtime route changes, filter enabled routes by type, and find the nearest compatible route to a world position. This is route data and discovery infrastructure only: it does not spawn vehicles, drive AI, resolve intersections, obey traffic lights, avoid collisions, or simulate congestion.
+
+### Parking facility rows
+
+Added `ANIARParkingFacility`. An authored spline defines a parking row; slot count, spacing, width, depth and lateral offset define individual bays. The actor generates query-only overlap boxes for each valid bay and optionally creates instanced bay-marking meshes. It reports occupied/available counts, exposes the occupant by slot index, and broadcasts occupancy changes for UI, security, and parking management integrations.
+
+The current occupancy prototype records the first actor entering each bay and clears it when that same actor exits. It does not reserve spaces, assign permits, distinguish vehicle classes, spawn vehicles, calculate fees, manage multi-level garages, or persist occupancy. Assign collision responses on vehicle actors so they overlap the slot triggers. The spline must be long enough for the requested spacing; excess slots are omitted rather than stacked at the endpoint.
+
+### Water features
+
+Added `ANIARWaterFeature` with authored basin and water-surface mesh components, a player overlap volume, and Blueprint entry/exit events. Its water material can receive `NIAR_RainIntensity`, `NIAR_WindStrength`, and `NIAR_Wetness` scalar parameters from the existing weather subsystem. Use this actor for a pond, reflecting pool, fountain basin, or similar authored feature.
+
+It does not generate water geometry, fountains, particle splashes, swimming, buoyancy, fluid simulation, reflections, or water audio. Those require authored meshes/materials and separate visual/audio systems.
+
+### Weather persistence
+
+Save schema version 3 now stores the active weather state and intensity. Loading schema v1 and v2 remains accepted; those older saves simply have no weather snapshot. Restoring weather uses the subsystem's normal transition duration rather than restoring the exact remaining transition timer, and does not persist wetness, wind direction, or random-stream internal state.
+
+### Verification boundary
+
+These additions are native UE5 C++ source and authoring foundations only. They have not been compiled in Unreal Editor, exercised in a map, packaged, or profiled on Android. No production road, vehicle, parking, terrain, water, or environment assets are included. Route splines are not a completed traffic simulation, and parking overlap events are not a complete parking-management product.
