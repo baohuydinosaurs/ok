@@ -38,4 +38,7 @@ public:
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="NIAR|Floor")
     float WorldHeight = 0.0f;
+
+    UFUNCTION(BlueprintPure, Category="NIAR|Floor")
+    bool HasValidTowerFloorNumber() const { return FloorNumber >= -3 && FloorNumber <= 81 && FloorNumber != 0; }
 };
