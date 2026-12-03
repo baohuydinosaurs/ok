@@ -1,6 +1,6 @@
-# NIAR MINE | Native UE5 Android foundation
+# NIAR MINE | Android-first browser runtime and UE5 reference foundation
 
-This repository contains a native Unreal Engine C++ project foundation. It is **not** a completed game and has not yet been compiled or run.
+This repository contains an Android-first browser runtime prototype under `web/niar/`, alongside a separate native Unreal Engine C++ reference foundation. Neither is a completed game. The browser runtime has not yet been verified on a live Android device, and the UE5 source has not been compiled.
 
 ## Implemented source modules
 
@@ -80,6 +80,16 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | Mobile-first browser simulation interface | IMPLEMENTED, NOT DEVICE-TESTED |
 | Local browser save/load prototype | IMPLEMENTED, NOT DEVICE-TESTED |
 | Full playable NIAR MINE browser game | NOT IMPLEMENTED |
+| Web behavior planner and NPC action scoring | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web NPC-to-NPC interaction resolver | IMPLEMENTED, NOT DEVICE-TESTED |
+| Local Vietnamese dialogue catalog and dialogue selector | IMPLEMENTED, NOT DEVICE-TESTED |
+| Conversation lifecycle and memory integration | IMPLEMENTED, NOT DEVICE-TESTED |
+| Nearby NPC perception using 2D simulation coordinates | IMPLEMENTED, NOT DEVICE-TESTED |
+| Social network circle analyzer | IMPLEMENTED, NOT DEVICE-TESTED |
+| Shared community goals and contribution tracking | IMPLEMENTED, NOT DEVICE-TESTED |
+| Group activity membership and capacity | IMPLEMENTED, NOT DEVICE-TESTED |
+| Autonomous NPC behavior director | IMPLEMENTED, NOT DEVICE-TESTED |
+| Android web UI for meetings, conversations and community goals | IMPLEMENTED, NOT DEVICE-TESTED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
@@ -92,7 +102,7 @@ Open `NIARMine.uproject` in an installed Unreal Engine 5 environment. Generate p
 
 The project descriptor currently names UE 5.4. Update the engine association only to match the actual installed UE5 version. Android packaging requires the corresponding UE-supported Android toolchain and a real device for validation.
 
-No HTML/Three.js prototype is used. No paid service or asset is required by this source foundation.
+No Three.js dependency is used. The browser runtime uses vanilla HTML, CSS and JavaScript. No paid service or asset is required by the current source.
 
 
 ### NPC persistence scope
@@ -506,3 +516,32 @@ A standalone browser prototype is available in `web/niar/`:
 Open the repository's `web/niar/index.html` in GitHub and use the Raw view only for source inspection; for execution, publish the repository through GitHub Pages with the site root configured to the repository root, then open the path `/web/niar/` on the Android browser. No build step or package installation is required for this vanilla JavaScript prototype.
 
 The prototype demonstrates the runtime architecture, not the full NIAR MINE world. It currently has a small sample population, needs/schedule simulation, basic autonomous self-care actions and device-local saving. It does not yet contain the tower, 3D world, complete NPC AI, full dialogue, multiplayer, server sync, or production assets. Browser runtime source is **IMPLEMENTED, NOT YET VERIFIED ON A LIVE ANDROID DEVICE**.
+
+
+## Android web runtime: NPC autonomy, conversations and community batch
+
+This batch adds ten independent vanilla JavaScript modules and wires them into `WorldRuntime`:
+
+1. **BehaviorPlanner** — ranks NPC actions from needs and time-of-day context, returning a reason and utility score.
+2. **InteractionResolver** — resolves friendly chats, help, disagreement and short greetings into relationship and social-need outcomes.
+3. **DialogueCatalog** — local authored Vietnamese dialogue lines grouped by topic. No LLM or paid API.
+4. **DialogueEngine** — selects a deterministic line using topic and relationship context.
+5. **ConversationSystem** — starts/ends paired conversations, records turns, updates trust/affinity and writes episodic memories.
+6. **NPCPerceptionSystem** — finds nearby NPCs from their authored 2D simulation coordinates and sorts by distance.
+7. **SocialNetworkAnalyzer** — summarizes closest connections into close, known and strained circles.
+8. **CommunityGoalSystem** — tracks shared goals, individual contributions and completion.
+9. **GroupActivitySystem** — creates group activities, manages capacity and membership, and completes activities.
+10. **BehaviorDirector** — periodically selects an NPC, evaluates its needs, and initiates autonomous self-care or nearby social interaction.
+
+The mobile UI now exposes nearby meetings, a basic conversation start/end action, relationship-circle counts, a community contribution goal and group-activity creation. The sample NPCs have illustrative 2D coordinates so proximity can be demonstrated; these are simulation coordinates, not a rendered 3D map.
+
+The web runtime save payload now includes relationships, memories, community goals, group activities and active conversation snapshots.
+
+### Limits and status
+
+- Dialogue is a small authored local catalog, not generative dialogue, speech or voice.
+- NPC perception uses simple 2D distance checks, not navigation, vision cones, occlusion or a 3D world.
+- Autonomous behavior is a small utility-scoring prototype. It does not yet plan multi-step goals, move characters, reserve facilities or coordinate complex work.
+- Social interactions use deterministic rule outcomes, not nuanced human psychology.
+- Group activities and community goals are data/state systems; they do not yet create animated world events or physically move NPCs.
+- The sample UI and modules are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. No claim is made that GitHub Pages is enabled or that the site has been launched on Android.
