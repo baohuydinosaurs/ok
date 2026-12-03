@@ -5,9 +5,6 @@
 #include "NIARFloorDefinition.h"
 #include "NIARElevator.generated.h"
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FNIARElevatorFloorEvent, int32, PreviousFloor, int32, NewFloor);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FNIARElevatorStateEvent, ENIARElevatorState, NewState);
-
 UENUM(BlueprintType)
 enum class ENIARElevatorState : uint8
 {
@@ -18,6 +15,9 @@ enum class ENIARElevatorState : uint8
     Moving,
     AccessDenied
 };
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FNIARElevatorFloorEvent, int32, PreviousFloor, int32, NewFloor);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FNIARElevatorStateEvent, ENIARElevatorState, NewState);
 
 /** Logic-only elevator controller. Assign production cabin/door visuals in a Blueprint child. */
 UCLASS()
