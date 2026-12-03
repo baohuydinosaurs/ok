@@ -201,14 +201,21 @@ void ANIARNPCActivityStation::ReleaseActiveCustomerSeat()
     });
 }
 
+void ANIARNPCActivityStation::SetWaiterStage(ENIARWaiterStage NewStage)
+{
+    if (WaiterStage == NewStage) return;
+    WaiterStage = NewStage;
+    OnRestaurantWaiterStageChanged(AssignedWaiter, ActiveNPC.Get(), static_cast<uint8>(WaiterStage));
+}
+
 void ANIARNPCActivityStation::StartWaiterWorkflow()
 {
     if (!bEnableWaiterDelivery || !IsValid(AssignedWaiter) || !IsValid(KitchenPoint) || !GetActiveCustomerSeatPoint())
     {
-        WaiterStage = ENIARWaiterStage::Disabled;
+        SetWaiterStage(ENIARWaiterStage::Disabled);
         return;
     }
-    WaiterStage = ENIARWaiterStage::MoveToCustomer;
+    SetWaiterStage(ENIARWaiterStage::MoveToCustomer);
     WaiterStageSecondsRemaining = 0.0f;
     bWaiterMoveRequested = false;
     bServiceInProgress = true;
@@ -243,7 +250,7 @@ void ANIARNPCActivityStation::TickWaiterWorkflow(float DeltaSeconds)
         }
         if (FVector::DistSquared2D(AssignedWaiter->GetActorLocation(), CustomerLocation) <= FMath::Square(110.0f))
         {
-            WaiterStage = ENIARWaiterStage::TakeOrder;
+            SetWaiterStage(ENIARWaiterStage::TakeOrder);
             WaiterStageSecondsRemaining = FMath::Max(0.1f, OrderTakingSeconds);
             bWaiterMoveRequested = false;
         }
@@ -253,7 +260,7 @@ void ANIARNPCActivityStation::TickWaiterWorkflow(float DeltaSeconds)
         WaiterStageSecondsRemaining -= DeltaSeconds;
         if (WaiterStageSecondsRemaining <= 0.0f)
         {
-            WaiterStage = ENIARWaiterStage::MoveToKitchen;
+            SetWaiterStage(ENIARWaiterStage::MoveToKitchen);
             bWaiterMoveRequested = false;
         }
         break;
@@ -266,7 +273,7 @@ void ANIARNPCActivityStation::TickWaiterWorkflow(float DeltaSeconds)
         }
         if (FVector::DistSquared2D(AssignedWaiter->GetActorLocation(), KitchenLocation) <= FMath::Square(110.0f))
         {
-            WaiterStage = ENIARWaiterStage::PrepareFood;
+            SetWaiterStage(ENIARWaiterStage::PrepareFood);
             WaiterStageSecondsRemaining = FMath::Max(0.1f, FoodPreparationSeconds);
             bWaiterMoveRequested = false;
         }
@@ -276,7 +283,7 @@ void ANIARNPCActivityStation::TickWaiterWorkflow(float DeltaSeconds)
         WaiterStageSecondsRemaining -= DeltaSeconds;
         if (WaiterStageSecondsRemaining <= 0.0f)
         {
-            WaiterStage = ENIARWaiterStage::ReturnToCustomer;
+            SetWaiterStage(ENIARWaiterStage::ReturnToCustomer);
             bWaiterMoveRequested = false;
         }
         break;
@@ -289,7 +296,7 @@ void ANIARNPCActivityStation::TickWaiterWorkflow(float DeltaSeconds)
         }
         if (FVector::DistSquared2D(AssignedWaiter->GetActorLocation(), CustomerLocation) <= FMath::Square(110.0f))
         {
-            WaiterStage = ENIARWaiterStage::DeliverFood;
+            SetWaiterStage(ENIARWaiterStage::DeliverFood);
             WaiterStageSecondsRemaining = FMath::Max(0.1f, FoodDeliverySeconds);
             bWaiterMoveRequested = false;
         }
