@@ -908,3 +908,31 @@ The runtime now runs the life director during simulation frames. The UI exposes 
 - Goal completion is action-based and simplified; long-running multi-step goals and dependency graphs are not implemented.
 - Emotion and conflict values are illustrative simulation variables, not psychological assessments.
 - JavaScript syntax and integration structure were checked. This does **NOT** establish live browser execution, Android device testing or GitHub Pages deployment.
+
+
+## Android web runtime: social life simulation batch
+
+Ten new modules expand NPC relationships and personal histories:
+
+1. **NPCFamilySystem** — creates families and manages membership and roles.
+2. **NPCMarriageSystem** — marriage and divorce records, gated by relationship affinity and trust.
+3. **NPCFriendshipSystem** — friendship progression and relationship labels.
+4. **NPCRomanceSystem** — dating records for adult NPCs, gated by affinity and trust.
+5. **NPCConversationMemory** — archives conversation lines and supports retrieval by pair.
+6. **NPCSocialReputation** — tracks positive and negative reputation changes.
+7. **NPCEventSystem** — stores personal life events with simulation timestamps.
+8. **NPCLifeMilestoneSystem** — records unique milestones such as first friend, first date and marriage.
+9. **NPCGroupDynamics** — estimates group cohesion from pairwise relationships.
+10. **SocialLifeDirector** — coordinates social systems and saves/restores their state.
+
+The social director is integrated into the existing life simulation director and runtime save data. The interface now includes actions to strengthen a friendship, start a date when eligibility requirements are met, and create a family group. Resident cards show friendship count, family membership, relationship status and reputation.
+
+### Limits and status
+
+- Family membership is currently a social grouping record, not a full genealogy tree; parentage, children, inheritance and family finances are not implemented.
+- Marriage and dating are state records. They do not yet create wedding events, shared housing, pregnancy, children or partner-specific daily routines.
+- Dating requires both NPCs to be adults, with minimum relationship affinity and trust. Repeated friendship actions can build those thresholds.
+- Conversation memory stores generated dialogue lines and pair history; it does not yet change dialogue using a semantic understanding of past conversations.
+- Reputation and group cohesion are simplified numerical models.
+- The interface's current social actions use the first two residents in the roster as a demo pair.
+- JavaScript syntax and structural integration checks were run. This does **NOT** establish live browser execution, Android device testing or GitHub Pages deployment.
