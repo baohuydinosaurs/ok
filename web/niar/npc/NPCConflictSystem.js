@@ -1,0 +1,6 @@
+export class NPCConflictSystem {
+ constructor({entities,relationships,emotions,events}){Object.assign(this,{entities,relationships,emotions,events});this.cooldowns=new Map()}
+ tick(){const people=this.entities.all().filter(n=>n.kind==="npc"&&n.location?.type!=="interior");for(let i=0;i<people.length;i++)for(let j=i+1;j<people.length;j++){const a=people[i],b=people[j],key=[a.id,b.id].sort().join(":");if(this.cooldowns.has(key))continue;const d=Math.hypot((a.position?.x??0)-(b.position?.x??0),(a.position?.y??0)-(b.position?.y??0));if(d>1.2)continue;const stress=(this.emotions.get(a.id)?.stress??0)+(this.emotions.get(b.id)?.stress??0);if(stress<125)continue;this.cooldowns.set(key,8);this.emotions.change(a.id,{anger:4,stress:3,happiness:-2});this.emotions.change(b.id,{anger:3,stress:2,happiness:-1});this.events?.emit("npc:conflict",{a:a.id,b:b.id,distance:d})}for(const [k,v] of this.cooldowns){if(v<=1)this.cooldowns.delete(k);else this.cooldowns.set(k,v-1)}}
+ snapshot(){return [...this.cooldowns.entries()]}
+ restore(rows=[]){this.cooldowns=new Map(rows)}
+}
