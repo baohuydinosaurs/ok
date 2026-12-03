@@ -505,10 +505,10 @@ void ANIARNPCActivityStation::CompleteActiveService()
                 (bHasMenuOrder ? ActiveMenuItem.EnergyRecovery : EnergyRecovery) - EnergyCost,
                 bHasMenuOrder ? ActiveMenuItem.SocialRecovery : SocialRecovery,
                 bHasMenuOrder ? ActiveMenuItem.HygieneRecovery : HygieneRecovery);
-            if (UNIARNPCNavigationComponent* Navigation = NPC->GetNavigationComponent())
-            {
-                Navigation->NotifyStationServiceCompleted(this);
-            }
+        }
+        if (UNIARNPCNavigationComponent* Navigation = NPC->GetNavigationComponent())
+        {
+            Navigation->NotifyStationServiceCompleted(this);
         }
     }
     UpdateQueuePositions();
