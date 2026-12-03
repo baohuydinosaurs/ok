@@ -90,6 +90,7 @@ private:
     bool bServiceInProgress = false;
     TArray<TWeakObjectPtr<ANIARNPCCharacter>> WaitingNPCs;
     TArray<TWeakObjectPtr<ANIARNPCCharacter>> SeatedNPCs;
+    TMap<TWeakObjectPtr<ANIARNPCCharacter>, int32> SeatedSeatAssignments;
     TWeakObjectPtr<ANIARNPCCharacter> ActiveNPC;
     float ServiceSecondsRemaining = 0.0f;
 };
