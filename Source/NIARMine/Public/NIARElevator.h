@@ -5,8 +5,8 @@
 #include "NIARFloorDefinition.h"
 #include "NIARElevator.generated.h"
 
-class UStaticMeshComponent;
-class UNIARAccessComponent;
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FNIARElevatorFloorEvent, int32, PreviousFloor, int32, NewFloor);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FNIARElevatorStateEvent, ENIARElevatorState, NewState);
 
 UENUM(BlueprintType)
 enum class ENIARElevatorState : uint8
@@ -19,7 +19,7 @@ enum class ENIARElevatorState : uint8
     AccessDenied
 };
 
-/** Single-car elevator controller. Floor stops and access levels are editor data, not hardcoded. */
+/** Logic-only elevator controller. Assign production cabin/door visuals in a Blueprint child. */
 UCLASS()
 class NIARMINE_API ANIARElevator : public AActor
 {
@@ -29,6 +29,12 @@ public:
     ANIARElevator();
 
     virtual void Tick(float DeltaSeconds) override;
+
+    UPROPERTY(BlueprintAssignable, Category="NIAR|Elevator|Events")
+    FNIARElevatorFloorEvent OnFloorArrived;
+
+    UPROPERTY(BlueprintAssignable, Category="NIAR|Elevator|Events")
+    FNIARElevatorStateEvent OnStateChanged;
 
     UFUNCTION(BlueprintCallable, Category="NIAR|Elevator")
     bool RequestFloor(int32 FloorNumber, AActor* Requester);
@@ -51,9 +57,6 @@ protected:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|Elevator")
     TObjectPtr<USceneComponent> CabinRoot;
 
-    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|Elevator")
-    TObjectPtr<UStaticMeshComponent> CabinMesh;
-
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Elevator")
     TArray<TObjectPtr<UNIARFloorDefinition>> ServedFloors;
 
@@ -61,17 +64,22 @@ protected:
     float TravelSpeed = 420.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Elevator", meta=(ClampMin="0.1"))
+    float DoorTransitionSeconds = 0.8f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Elevator", meta=(ClampMin="0.1"))
     float DoorDwellSeconds = 3.0f;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Elevator")
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Elevator", meta=(ClampMin="0.1"))
     float FloorArrivalTolerance = 3.0f;
 
 private:
     const UNIARFloorDefinition* FindFloor(int32 FloorNumber) const;
-    void BeginDoorDwell();
+    void SetState(ENIARElevatorState NewState);
+    void StartDoorOpening();
+    void StartDoorClosing();
 
     int32 CurrentFloor = 0;
     int32 TargetFloor = 0;
-    float DoorDwellRemaining = 0.0f;
+    float StateTimeRemaining = 0.0f;
     ENIARElevatorState State = ENIARElevatorState::Idle;
 };
