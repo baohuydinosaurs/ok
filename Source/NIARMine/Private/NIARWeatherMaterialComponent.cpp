@@ -21,7 +21,7 @@ void UNIARWeatherMaterialComponent::BeginPlay()
             Weather->OnWeatherChanged.AddDynamic(this, &UNIARWeatherMaterialComponent::HandleWeatherChanged);
             const float Rain = (Weather->GetWeatherState() == ENIARWeatherState::Rain ||
                 Weather->GetWeatherState() == ENIARWeatherState::Storm) ? Weather->GetIntensity() : 0.f;
-            ApplyWeatherValues(Rain, Weather->GetWindSpeed(), Weather->GetSurfaceWetness());
+            ApplyWeatherValues(Rain, Weather->GetWindSpeed(), Weather->GetSurfaceWetness(), Weather->GetFogDensity());
         }
     }
 }
@@ -84,10 +84,10 @@ void UNIARWeatherMaterialComponent::HandleWeatherChanged(ENIARWeatherState NewWe
     float NewIntensity, float NewWindSpeed, float NewWetness, float NewFogDensity)
 {
     const bool bIsPrecipitation = NewWeather == ENIARWeatherState::Rain || NewWeather == ENIARWeatherState::Storm;
-    ApplyWeatherValues(bIsPrecipitation ? NewIntensity : 0.f, NewWindSpeed, NewWetness);
+    ApplyWeatherValues(bIsPrecipitation ? NewIntensity : 0.f, NewWindSpeed, NewWetness, NewFogDensity);
 }
 
-void UNIARWeatherMaterialComponent::ApplyWeatherValues(float RainIntensity, float WindSpeed, float Wetness)
+void UNIARWeatherMaterialComponent::ApplyWeatherValues(float RainIntensity, float WindSpeed, float Wetness, float FogDensity)
 {
     for (UMaterialInstanceDynamic* Material : DynamicMaterials)
     {
