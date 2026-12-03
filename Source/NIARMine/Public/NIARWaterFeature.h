@@ -2,11 +2,13 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "NIARWeatherSubsystem.h"
 #include "NIARWaterFeature.generated.h"
 
 class UBoxComponent;
 class UStaticMeshComponent;
 class UMaterialInstanceDynamic;
+class UPrimitiveComponent;
 
 /** Authored pond, reflecting pool, fountain basin, or decorative water feature. */
 UCLASS(Blueprintable)
