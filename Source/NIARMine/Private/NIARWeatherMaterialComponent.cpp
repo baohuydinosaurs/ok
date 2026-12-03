@@ -107,5 +107,9 @@ void UNIARWeatherMaterialComponent::ApplyWeatherValues(float RainIntensity, floa
         {
             Material->SetScalarParameterValue(WindParameter, FMath::Clamp(WindSpeed / 30.f, 0.f, 1.f));
         }
+        if (!FogParameter.IsNone())
+        {
+            Material->SetScalarParameterValue(FogParameter, FMath::Clamp(FogDensity, 0.f, 1.f));
+        }
     }
 }
