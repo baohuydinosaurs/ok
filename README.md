@@ -85,3 +85,19 @@ The NPC navigation component now listens for AI move completion. On a successful
 A successful arrival is treated as having reached the current destination, preventing the same goal from repeatedly issuing movement and recovery. A later schedule or need-priority change can select a new destination.
 
 Important limitation: this is an arrival-triggered abstract gameplay effect, not a timed animation or fully simulated interaction. It does not verify that the destination actor represents a usable resource, and it does not yet include interaction duration, queues, resource stock, social partner selection, or authored animation. Place tagged destination actors and configure NavMesh before expecting movement. UE compilation and runtime remain untested.
+
+## Stock-aware NPC activity stations (source implemented, runtime unverified)
+
+NPC recovery is now supplied by `ANIARNPCActivityStation` actors rather than being granted automatically by the navigation component.
+
+Each station exposes editable properties:
+- `DestinationTag`: one of the NPC goal tags, such as `NIAR_Drinking`, `NIAR_Eating`, `NIAR_Resting`, `NIAR_Hygiene`, `NIAR_Socializing`, or `NIAR_Exercising`
+- `StockCount`: positive values are finite uses; zero disables the station; negative means unlimited
+- Recovery values for hunger, thirst, energy, social and hygiene
+- Optional energy and thirst costs, useful for exercise
+
+The navigation component searches only stations with a matching tag and available stock. On successful arrival it asks that exact station to serve the NPC. Stock is consumed only if the NPC and needs component are valid. If a station runs out while an NPC is travelling, service fails and the NPC searches again on its next destination refresh.
+
+Authoring setup: place an `ANIARNPCActivityStation` in the level (or make a Blueprint child), set its `DestinationTag` and stock/recovery values, and add a visual mesh to the Blueprint child if needed. Ensure a NavMesh covers the route and station. Multiple stations can share a tag; each has its own stock.
+
+Limitations: this is a simple finite-use service point, not yet a timed queue or animated interaction. Stock is currently runtime actor state and is not included in the save-game schema. It is not replicated for multiplayer. UE compilation and runtime remain unverified.
