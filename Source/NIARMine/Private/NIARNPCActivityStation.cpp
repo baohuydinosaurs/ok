@@ -88,7 +88,18 @@ void ANIARNPCActivityStation::UpdateQueuePositions()
     }
     for (int32 Index = 0; Index < WaitingNPCs.Num(); ++Index)
     {
-        MoveNPCToQueueSlot(WaitingNPCs[Index].Get(), Index);
+        ANIARNPCCharacter* NPC = WaitingNPCs[Index].Get();
+        if (!IsValid(NPC))
+        {
+            continue;
+        }
+        const TWeakObjectPtr<ANIARNPCCharacter> Key(NPC);
+        const int32* ExistingSeat = SeatedSeatAssignments.Find(Key);
+        if (ExistingSeat && *ExistingSeat == Index)
+        {
+            continue;
+        }
+        MoveNPCToQueueSlot(NPC, Index);
     }
 }
 
@@ -103,6 +114,7 @@ void ANIARNPCActivityStation::RemoveFromSeatedList(ANIARNPCCharacter* NPC, bool 
     if (RemovedIndex != INDEX_NONE)
     {
         SeatedNPCs.RemoveAt(RemovedIndex);
+        SeatedSeatAssignments.Remove(TWeakObjectPtr<ANIARNPCCharacter>(NPC));
         if (bNotifyCalled)
         {
             OnNPCCalledToService(NPC);
@@ -142,6 +154,7 @@ void ANIARNPCActivityStation::UpdateSeatedWaitingNPCs()
             }
             NPC->SetActorRotation(WaitingSeatPoints[Index]->GetActorRotation());
             SeatedNPCs.Add(NPC);
+            SeatedSeatAssignments.Add(TWeakObjectPtr<ANIARNPCCharacter>(NPC), Index);
             OnNPCSeated(NPC, Index);
         }
     }
