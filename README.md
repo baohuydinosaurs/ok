@@ -955,12 +955,12 @@ Ten new modules add a multi-generation life-cycle foundation:
 
 ### Hard NPC population limit
 
-- The project enforces a hard maximum of **1,000 living NPCs** in EntityRegistry, not only in the birth button.
+- The project enforces a hard maximum of **1,000 NPC entities in total** in EntityRegistry, not only in the birth button.
 - NPCBirthSystem checks the same cap before creating a newborn.
-- Deceased NPC records remain in the registry as history but do not count toward the 1,000 living-NPC limit.
+- Deceased NPC records remain in the registry as history and still count toward the 1,000-NPC total.
 - WorldRuntime.getNPCPopulation() reports living, deceased and remaining capacity.
 - The browser UI shows population usage and disables the birth action when capacity is full.
-- The cap applies to every normal EntityRegistry.add() call, so other gameplay systems cannot bypass it by creating NPC entities directly.
+- The cap applies to every normal EntityRegistry.add() call, including NPCs marked deceased, so other gameplay systems cannot bypass it by creating NPC entities directly.
 
 ### Limits and status
 
