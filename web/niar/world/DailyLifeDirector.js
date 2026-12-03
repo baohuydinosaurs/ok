@@ -1,0 +1,4 @@
+export class DailyLifeDirector {
+  constructor({clock,entities,housing,households,chores,appointments,wallets,budgets,market,shopping,bills,events}){Object.assign(this,{clock,entities,housing,households,chores,appointments,wallets,budgets,market,shopping,bills,events});this.lastDay=0;this.lastMinute=-1}
+  tick(){const day=this.clock.day,minute=this.clock.minuteOfDay;if(minute===this.lastMinute&&day===this.lastDay)return;this.lastDay=day;this.lastMinute=minute;this.chores.tick(day,minute);this.appointments.tick(day,minute);if(minute===0){for(const npc of this.entities.all().filter(n=>n.kind==="npc")){this.wallets.open(npc.id,npc.money??250);if(npc.job)this.wallets.credit(npc.id,80,"daily-wage");}this.events.emit("life:new-day",{day});}}
+}
