@@ -710,3 +710,32 @@ The runtime seeds a small community clinic, school, civic hall, emergency statio
 - Civic requests and permits have workflow states but no authentication, legal validation, real fees, government integration or actual approvals.
 - The sample directory and facilities are fictional data.
 - Modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. No live Android execution or GitHub Pages deployment is claimed.
+
+
+## Android web runtime: commerce and business batch
+
+Ten independent browser-native modules have been added under `web/niar/commerce/` and connected to `WorldRuntime`:
+
+1. **BusinessRegistry** — local businesses, type, location, opening status, staff list, cash and reputation.
+2. **InventorySystem** — item stock records with validated stock-in and stock-out operations.
+3. **SupplyChainSystem** — supplier orders, delivery status and inventory receipt.
+4. **StoreSystem** — retail sales, stock validation, sales history and business cash updates.
+5. **RestaurantSystem** — customer orders and a received/preparing/ready/served lifecycle.
+6. **HotelSystem** — room inventory, availability, reservations, check-in and check-out.
+7. **ManufacturingSystem** — input recipes, material consumption and output production.
+8. **ContractSystem** — business agreements, dual-party signatures and completion state.
+9. **CustomerServiceSystem** — customer support tickets, priority and resolution.
+10. **CommerceDirector** — day-boundary commerce summaries and business activity events.
+
+The demo seeds a convenience shop, restaurant, hotel, supplier, inventory stock, two hotel rooms, a meal-packing recipe and a supplier agreement. The mobile UI displays business activity and inventory, and exposes demo actions for retail sales, restaurant orders, hotel bookings, supply delivery, production and support tickets. Commerce data is included in local browser saves and restore paths preserve seeded defaults for older saves.
+
+### Limits and status
+
+- All companies, prices, stock quantities, contracts and hotel rooms are fictional local game data, not live businesses or market prices.
+- Retail sales update business cash and stock, but do not debit an NPC wallet or calculate tax, profit, expenses or accounting statements.
+- Restaurant orders have a state lifecycle but no kitchen workers, cooking duration, ingredient consumption, table seating or NPC payment flow.
+- Hotel reservations manage room availability and booking totals; the demo does not yet charge guests, handle dates, calculate occupancy by calendar night or enforce check-in times.
+- Supply delivery is a manual local action; there are no vehicles, supplier production schedules, shipping costs, delays or logistics routing.
+- Manufacturing consumes recipe inputs and creates outputs immediately on completion; there is no machinery, production time, quality control or factory workforce simulation.
+- Contracts and customer support are local workflow records, not legally binding agreements or connected customer-service channels.
+- Modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. Syntax checks do not prove full browser integration, Android execution or GitHub Pages deployment.
