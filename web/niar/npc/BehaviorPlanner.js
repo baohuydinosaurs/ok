@@ -11,5 +11,5 @@ export class BehaviorPlanner {
       {action:"socialize",score:social+(hour>=18&&hour<22?12:0),reason:"muốn kết nối"}
     ].sort((a,b)=>b.score-a.score);
   }
-  decide(npc,context={}) { const ranked=this.score(npc,context);return ranked[0].score>=context.threshold??65?ranked[0]:{action:"continue",score:0,reason:"chưa có nhu cầu cấp thiết"}; }
+  decide(npc,context={}) { const ranked=this.score(npc,context);const threshold=Number.isFinite(context.threshold)?context.threshold:65;return ranked[0].score>=threshold?ranked[0]:{action:"continue",score:0,reason:"chưa có nhu cầu cấp thiết"}; }
 }
