@@ -1,0 +1,6 @@
+export class NPCSpawnSystem {
+ constructor({entities,population,initializeResident,events}){Object.assign(this,{entities,population,initializeResident,events});this.sequence=0}
+ spawn({name="Cư dân mới",age=24,position={x:0,y:0},district="central",gender=null}={}){if(!this.population.canCreate())return {ok:false,reason:"population-limit"};const id="npc-spawn-"+(++this.sequence),npc={id,kind:"npc",name,age:Math.max(0,Math.min(110,Number(age)||0)),birthAge:Math.max(0,Math.min(110,Number(age)||0)),status:"alive",lifeStage:"adult",activity:"idle",position:{...position},district,needs:{hunger:75,thirst:75,energy:75,social:55,hygiene:80},money:250};if(gender)npc.gender=gender;try{this.entities.add(npc);this.initializeResident?.(npc);this.events?.emit("npc:spawned",{npcId:id,district});return {ok:true,npc:this.entities.get(id)}}catch(error){this.entities.remove(id);return {ok:false,reason:"creation-failed",message:error.message}}}
+ snapshot(){return {sequence:this.sequence}}
+ restore(v={}){this.sequence=v.sequence??0}
+}
