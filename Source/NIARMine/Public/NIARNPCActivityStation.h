@@ -44,6 +44,9 @@ protected:
     UFUNCTION(BlueprintImplementableEvent, Category="NIAR|NPC|Station|Waiting Room")
     void OnNPCCalledToService(ANIARNPCCharacter* NPC);
 
+    UFUNCTION(BlueprintImplementableEvent, Category="NIAR|NPC|Restaurant")
+    void OnRestaurantWaiterStageChanged(ANIARNPCCharacter* Waiter, ANIARNPCCharacter* Customer, uint8 Stage);
+
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
     TObjectPtr<USceneComponent> SceneRoot;
 
@@ -89,6 +92,7 @@ private:
     void MoveNPCToQueueSlot(ANIARNPCCharacter* NPC, int32 SlotIndex);
     void MoveActiveNPCToServicePoint();
     void StartWaiterWorkflow();
+    void SetWaiterStage(ENIARWaiterStage NewStage);
     void TickWaiterWorkflow(float DeltaSeconds);
     void ReleaseActiveCustomerSeat();
     AActor* GetActiveCustomerSeatPoint() const;
