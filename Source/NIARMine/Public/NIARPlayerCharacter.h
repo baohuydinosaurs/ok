@@ -5,6 +5,7 @@
 #include "NIARPlayerCharacter.generated.h"
 
 class UCameraComponent;
+class UNIARAccessComponent;
 class USpringArmComponent;
 
 /**
@@ -37,4 +38,7 @@ protected:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|Camera")
     TObjectPtr<UCameraComponent> FollowCamera;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|Access")
+    TObjectPtr<UNIARAccessComponent> AccessComponent;
 };
