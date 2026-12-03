@@ -76,6 +76,7 @@ bool ANIARRestaurantKitchen::TryBeginNextOrder()
         bUsingChef = IsValid(AssignedChef) && IsValid(ChefWorkPoint) && IsValid(AssignedChef->GetController());
         bChefMoveRequested = false;
         bChefHasArrived = !bUsingChef;
+        ChefTravelTimeoutRemaining = 45.0f;
         if (bUsingChef)
         {
             if (AAIController* ChefAI = Cast<AAIController>(AssignedChef->GetController()))
@@ -125,6 +126,18 @@ void ANIARRestaurantKitchen::Tick(float DeltaSeconds)
         }
         else
         {
+            ChefTravelTimeoutRemaining -= DeltaSeconds;
+            if (ChefTravelTimeoutRemaining <= 0.0f)
+            {
+                const FGuid FailedOrder = ActiveOrder;
+                const FName* Dish = OrderDishes.Find(FailedOrder);
+                SetOrderStatus(FailedOrder, Dish ? *Dish : NAME_None, ENIARKitchenOrderStatus::Failed);
+                ActiveOrder.Invalidate();
+                bUsingChef = false;
+                bChefMoveRequested = false;
+                bChefHasArrived = false;
+                TryBeginNextOrder();
+            }
             return;
         }
     }
