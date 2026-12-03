@@ -11,7 +11,7 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 - Sliding door actor with open/close state and smooth movement.
 - World subsystem with a deterministic in-game day/time clock and minute-advance event.
 - NPC schedule component that updates from the simulation clock using deterministic local rules.
-- Versioned local SaveGame payload and GameInstance persistence subsystem for player transform and simulation time.
+- Versioned local SaveGame payload and GameInstance persistence subsystem for player transform and simulation time.\n- NPC needs-driven navigation, tagged activity stations, station queues, timed service, and prototype restaurant waiter/kitchen/chef workflows.\n- World-zone art readiness validation, spline roads/sidewalks/curbs/markings, and deterministic instanced roadside props.\n- Local deterministic weather simulation and an opt-in weather-reactive material component.
 
 ## Status truth table
 
@@ -27,7 +27,7 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
-| NPC navigation and full behavior simulation | NOT IMPLEMENTED |
+| Full NPC behavior, crowd simulation, animation and integrated world flow | NOT IMPLEMENTED / PARTIAL SOURCE |
 | Integrated playable vertical slice | NOT IMPLEMENTED |
 
 ## Build requirements and next verification
