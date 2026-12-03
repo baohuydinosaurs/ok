@@ -1,0 +1,5 @@
+export class NPCRelationshipCompatibility {
+ constructor(relationships,personality,preferences){Object.assign(this,{relationships,personality,preferences})}
+ score(a,b){if(a===b)return 0;const pa=this.personality.ensure(a),pb=this.personality.ensure(b),qa=this.preferences.ensure(a),qb=this.preferences.ensure(b);const traits=["sociability","kindness","curiosity"];const traitFit=traits.reduce((s,k)=>s+100-Math.abs(pa[k]-pb[k]),0)/traits.length;const shared=["food","music","activity"].filter(k=>qa[k]===qb[k]).length*8;const edge=this.relationships.get(a,b);return Math.max(0,Math.min(100,Math.round(traitFit*.75+shared+(edge?.trust??0)*.1)))}
+ explain(a,b){const score=this.score(a,b);return {score,label:score>=80?"rất hòa hợp":score>=65?"khá hòa hợp":score>=45?"có điểm chung": "khác biệt",basis:"Ước lượng từ tính cách, sở thích và mức độ tin tưởng"}}
+}
