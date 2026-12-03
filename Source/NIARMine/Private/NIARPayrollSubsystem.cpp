@@ -1,10 +1,26 @@
 #include "NIARPayrollSubsystem.h"
 #include "NIARWalletComponent.h"
-bool UNIARPayrollSubsystem::PayEmployee(AActor* Employee, int64 AmountMinorUnits)
+#include "NIARCompanyLedgerComponent.h"
+
+bool UNIARPayrollSubsystem::PayEmployee(UNIARCompanyLedgerComponent* CompanyLedger, AActor* Employee, int64 AmountMinorUnits)
 {
-    if (!IsValid(Employee) || AmountMinorUnits <= 0) { OnPayrollPaid.Broadcast(Employee, AmountMinorUnits, false); return false; }
+    if (!IsValid(CompanyLedger) || !IsValid(Employee) || AmountMinorUnits <= 0 || CompanyLedger->GetBalance() < AmountMinorUnits)
+    {
+        OnPayrollPaid.Broadcast(Employee, AmountMinorUnits, false);
+        return false;
+    }
     UNIARWalletComponent* Wallet = Employee->FindComponentByClass<UNIARWalletComponent>();
-    const bool bPaid = Wallet && Wallet->TryCredit(AmountMinorUnits);
-    OnPayrollPaid.Broadcast(Employee, AmountMinorUnits, bPaid);
-    return bPaid;
+    if (!Wallet || !CompanyLedger->RecordExpense(AmountMinorUnits))
+    {
+        OnPayrollPaid.Broadcast(Employee, AmountMinorUnits, false);
+        return false;
+    }
+    if (!Wallet->TryCredit(AmountMinorUnits))
+    {
+        CompanyLedger->RecordIncome(AmountMinorUnits);
+        OnPayrollPaid.Broadcast(Employee, AmountMinorUnits, false);
+        return false;
+    }
+    OnPayrollPaid.Broadcast(Employee, AmountMinorUnits, true);
+    return true;
 }
