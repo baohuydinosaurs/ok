@@ -37,6 +37,14 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Environment|Road|Meshes")
     TObjectPtr<UStaticMesh> SidewalkMesh;
 
+    /** Optional curb mesh. Author it with its length along local X and width across local Y. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Environment|Road|Meshes")
+    TObjectPtr<UStaticMesh> CurbMesh;
+
+    /** Optional centre-lane marking mesh. Use a dashed/repeating material or authored dash segment. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Environment|Road|Meshes")
+    TObjectPtr<UStaticMesh> LaneMarkingMesh;
+
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Environment|Road|Dimensions", meta=(ClampMin="100.0"))
     float RoadWidth = 1200.f;
 
@@ -46,11 +54,23 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Environment|Road|Dimensions", meta=(ClampMin="0.0"))
     float SidewalkGap = 20.f;
 
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Environment|Road|Dimensions", meta=(ClampMin="5.0"))
+    float CurbWidth = 30.f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Environment|Road|Dimensions", meta=(ClampMin="2.0"))
+    float LaneMarkingWidth = 12.f;
+
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Environment|Road")
     bool bGenerateLeftSidewalk = true;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Environment|Road")
     bool bGenerateRightSidewalk = true;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Environment|Road")
+    bool bGenerateCurbs = true;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Environment|Road")
+    bool bGenerateCenterLaneMarking = false;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Environment|Road")
     bool bGenerateCollision = true;
