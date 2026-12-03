@@ -5,6 +5,7 @@
 #include "NIARPedestrianCrossingRequest.generated.h"
 
 class UBoxComponent;
+class UPrimitiveComponent;
 class ANIARIntersectionController;
 
 /** Overlap request volume for a pedestrian crossing; requests are queued by the intersection controller. */
