@@ -4,6 +4,42 @@
 #include "GameFramework/SaveGame.h"
 #include "NIARSaveGame.generated.h"
 
+USTRUCT()
+struct FNIARNPCSaveRecord
+{
+    GENERATED_BODY()
+
+    UPROPERTY()
+    FGuid PersistentId;
+
+    UPROPERTY()
+    FText DisplayName;
+
+    UPROPERTY()
+    int32 Age = 25;
+
+    UPROPERTY()
+    float HeightMeters = 1.72f;
+
+    UPROPERTY()
+    FTransform ActorTransform = FTransform::Identity;
+
+    UPROPERTY()
+    float Hunger = 85.0f;
+
+    UPROPERTY()
+    float Thirst = 90.0f;
+
+    UPROPERTY()
+    float Energy = 90.0f;
+
+    UPROPERTY()
+    float Social = 70.0f;
+
+    UPROPERTY()
+    float Hygiene = 90.0f;
+};
+
 UCLASS()
 class NIARMINE_API UNIARSaveGame : public USaveGame
 {
@@ -11,7 +47,7 @@ class NIARMINE_API UNIARSaveGame : public USaveGame
 
 public:
     UPROPERTY(VisibleAnywhere, Category="NIAR|Save")
-    int32 SchemaVersion = 1;
+    int32 SchemaVersion = 2;
 
     UPROPERTY(VisibleAnywhere, Category="NIAR|Save")
     int32 SimulationDay = 1;
@@ -24,4 +60,7 @@ public:
 
     UPROPERTY(VisibleAnywhere, Category="NIAR|Save")
     bool bHasPlayerTransform = false;
+
+    UPROPERTY(VisibleAnywhere, Category="NIAR|Save")
+    TArray<FNIARNPCSaveRecord> NPCRecords;
 };
