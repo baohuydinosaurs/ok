@@ -195,3 +195,32 @@ The kitchen actor can now optionally use an assigned NPC as its chef:
 - If no chef/work-point pair is assigned, the kitchen retains its earlier abstract timed-preparation mode.
 
 The waiter still waits for the kitchen order to become Ready before returning to the customer. Place the chef work marker on a reachable NavMesh area and ensure the chef is AI-possessed. This is a single-chef, one-order-at-a-time workflow. It does not yet model ingredient pickup animations, cooking stations as separate resources, multiple chefs, actual recipe steps, food meshes, or a persistent kitchen job board. UE compilation and in-engine behavior remain unverified.
+
+
+## World-wide high-detail visual direction (DESIGNED, art assets not yet built)
+
+The high-detail art target applies to the **entire playable world**, not only the 81-floor tower. The tower is the visual anchor, but the surrounding campus, connected city, public spaces, roads, sidewalks, shops, restaurants, offices, residential blocks, parking areas, wildlife sanctuary, vegetation, vehicles, and every authored interior must receive deliberate environment-art treatment. Do not use the tower as the only finished-looking location while representing the rest of the world as empty terrain or a flat backdrop.
+
+### Global art standard
+
+- Use the project's Realistic Hybrid / Adaptive Luxury Realism direction consistently across architecture, landscape, props, vehicles, materials, lighting, weather, and human characters.
+- Build recognizable, detailed 3D environments for all major world zones. Each zone needs a coherent silhouette, material palette, lighting identity, readable landmarks, and functional spatial layout.
+- The campus receives the highest density of authored environmental detail. The connected city remains a real explorable and spatially connected environment, with authored streetscapes and district landmarks rather than a disconnected panorama.
+- Interior quality is not exclusive to tower interiors. Restaurants, shops, offices, homes, public buildings, transport facilities, and sanctuary facilities also need authored interiors wherever players or cameras can enter or see inside.
+- Through tower and building glazing, preserve convincing interior visibility and lighting. Avoid opaque or fake window cards where a visible interior is required.
+- Stylized elements are allowed for entertainment spaces, decorative effects, and selected UI, but they must coexist within the unified world art direction rather than making unrelated zones look like different games.
+
+### Quality and performance rules
+
+- High-detail source assets and authored visual identity are required across all zones. Platform adaptation may change render distance, shadow quality, shader complexity, texture resolution, foliage density, and LOD selection; it must not turn non-tower zones into crude placeholders.
+- Use distance-based LOD/HLOD, streaming, occlusion, instancing, scalable effects, and dynamic resolution to preserve the overall art direction on Android and PC.
+- Keep near-field spaces and all player-accessible interiors richly readable. Preserve key silhouettes, materials, lighting cues, signage, and landmark identity at distance.
+- A graphics-performance reduction is a rendering-budget decision, not permission to remove gameplay content, simulation, navigation, NPC activity, or world-zone identity.
+- Separate visual LOD from simulation LOD. Distant NPCs may use cheaper animation/simulation updates while the city, buildings, traffic, and major visual landmarks remain coherent.
+- Profile actual representative scenes on real Android devices and Windows PCs before claiming a preset or frame-rate target is achieved.
+
+### Required representative art slices
+
+Before claiming the world art pipeline is established, create and review representative UE5 scenes for: (1) tower lobby and a furnished office floor, (2) campus plaza and landscaped grounds, (3) a connected city street with traffic and storefronts, (4) a restaurant/shop interior, (5) a residential/public-service street block, and (6) a sanctuary habitat. These are art-validation slices, not substitutes for completing the world. Each slice must use real UE5 meshes, materials, lighting, collision, and streaming setup rather than static concept mockups.
+
+**Current status:** this repository currently contains gameplay/source scaffolding only. No production environment meshes, material library, texture sets, lighting scenes, foliage sets, vehicle art, character art, or finished UE5 environment levels are included. This section records the owner-facing visual direction and acceptance criteria; it does not claim that high-detail graphics have already been created or tested.
