@@ -4,6 +4,7 @@
 #include "Components/InputComponent.h"
 #include "Engine/World.h"
 #include "NIARInteractable.h"
+#include "NIARAccessComponent.h"
 
 ANIARPlayerCharacter::ANIARPlayerCharacter()
 {
@@ -27,6 +28,8 @@ ANIARPlayerCharacter::ANIARPlayerCharacter()
     FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
     FollowCamera->bUsePawnControlRotation = false;
+
+    AccessComponent = CreateDefaultSubobject<UNIARAccessComponent>(TEXT("AccessComponent"));
 }
 
 void ANIARPlayerCharacter::BeginPlay()
