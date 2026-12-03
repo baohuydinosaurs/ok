@@ -19,6 +19,7 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 - Parking facility rows with generated slot triggers, occupancy counts/events, and optional instanced bay markings.
 - Pond, reflecting pool, and fountain-basin actor foundation with player overlap events and weather-reactive water material parameters.
 - Save schema v3 stores current weather state while retaining v1/v2 save loading compatibility.
+- Two-approach intersection signal controller with vehicle signal heads, pedestrian signal heads, and overlap-based crossing requests.
 
 ## Status truth table
 
@@ -39,6 +40,8 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | Parking bay layout and tagged-vehicle occupancy events | IMPLEMENTED, NOT COMPILED |
 | Water-feature weather material integration | IMPLEMENTED, NOT COMPILED |
 | Weather snapshot in save schema v3 with v1/v2 compatibility | IMPLEMENTED, NOT COMPILED |
+| Two-approach signal phases and all-red clearances | IMPLEMENTED, NOT COMPILED |
+| Pedestrian crossing requests and walk/flashing-clearance phases | IMPLEMENTED, NOT COMPILED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
