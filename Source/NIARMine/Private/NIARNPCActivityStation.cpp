@@ -113,10 +113,13 @@ void ANIARNPCActivityStation::RemoveFromSeatedList(ANIARNPCCharacter* NPC, bool 
         [NPC](const TWeakObjectPtr<ANIARNPCCharacter>& Entry) { return Entry.Get() == NPC; });
     if (RemovedIndex != INDEX_NONE)
     {
+        const int32* SeatIndex = SeatedSeatAssignments.Find(TWeakObjectPtr<ANIARNPCCharacter>(NPC));
+        const int32 PreviousSeatIndex = SeatIndex ? *SeatIndex : INDEX_NONE;
         SeatedNPCs.RemoveAt(RemovedIndex);
         SeatedSeatAssignments.Remove(TWeakObjectPtr<ANIARNPCCharacter>(NPC));
         if (bNotifyCalled)
         {
+            NPC->OnWaitingRoomSeatStateChanged(false, PreviousSeatIndex);
             OnNPCCalledToService(NPC);
         }
     }
@@ -140,7 +143,9 @@ void ANIARNPCActivityStation::UpdateSeatedWaitingNPCs()
         }
 
         ANIARNPCCharacter* NPC = WaitingNPCs[Index].Get();
-        if (!IsValid(NPC) || SeatedNPCs.Contains(NPC))
+        const bool bAlreadySeated = SeatedNPCs.ContainsByPredicate(
+            [NPC](const TWeakObjectPtr<ANIARNPCCharacter>& Entry) { return Entry.Get() == NPC; });
+        if (!IsValid(NPC) || bAlreadySeated)
         {
             continue;
         }
@@ -155,6 +160,7 @@ void ANIARNPCActivityStation::UpdateSeatedWaitingNPCs()
             NPC->SetActorRotation(WaitingSeatPoints[Index]->GetActorRotation());
             SeatedNPCs.Add(NPC);
             SeatedSeatAssignments.Add(TWeakObjectPtr<ANIARNPCCharacter>(NPC), Index);
+            NPC->OnWaitingRoomSeatStateChanged(true, Index);
             OnNPCSeated(NPC, Index);
         }
     }
