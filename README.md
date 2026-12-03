@@ -825,3 +825,30 @@ The runtime integrates map data with local save/restore. A responsive canvas is 
 - Pathfinding uses four-direction movement and simple blocked-tile checks; no diagonal movement, terrain costs, traffic rules or multi-agent avoidance.
 - Map objects and the building registry are separate data systems; they are not yet automatically synchronized.
 - Modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. Syntax checks do not prove full browser integration, Android execution or GitHub Pages deployment.
+
+
+## Android web runtime: NPC movement and world simulation batch
+
+Ten additional modules connect residents to the tile map:
+
+1. **NPCNavigationSystem** — creates and tracks tile-based NPC routes using the A* pathfinder.
+2. **NPCMovementSystem** — advances residents along routes using simulation-frame time.
+3. **NPCAnimationSystem** — tracks idle/walking states and simple animation-frame phases.
+4. **NPCSpatialIndex** — indexes resident positions into spatial buckets for nearby queries.
+5. **CollisionSystem** — checks walkable terrain, blocking map objects and nearby residents.
+6. **InteractionPointSystem** — registers named destination points such as home, work, park and plaza.
+7. **BuildingMapLinkSystem** — links selected building records to map objects and interaction points.
+8. **NPCDestinationSystem** — assigns and rotates residents between available destination points.
+9. **CrowdSimulationSystem** — coordinates spatial updates, movement, animation states and crowd events.
+10. **WorldSimulationDirector** — composes the systems and exposes movement/navigation state to the runtime.
+
+The runtime now updates NPC navigation during simulation frames and saves/restores routes, movement accumulators, animation state, destination assignments, interaction points and building-map links. The map panel displays walking residents and provides a control to send the nearest resident to the selected walkable tile.
+
+### Limits and status
+
+- Movement currently advances in whole-tile steps; the walking animation state is metadata and a simple visual marker, not a full sprite animation.
+- Residents can be routed to map tiles and seeded interaction points; destination selection is a simple demo rotation, not a full schedule/needs-aware decision system.
+- Collision checks are tile/object and nearby-resident checks, not a continuous physics engine; dense crowds can still require better path reservation and avoidance.
+- Building-map links are explicit records and do not yet synchronize building placement, construction completion or interiors automatically.
+- Interaction points are abstract map coordinates; NPCs do not yet open doors, enter buildings, use furniture or execute location-specific activities.
+- NPC movement is integrated into the browser runtime but **NOT DEVICE-TESTED**. Syntax checks do not prove full browser integration, Android execution or GitHub Pages deployment.
