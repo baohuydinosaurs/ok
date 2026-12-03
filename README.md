@@ -101,3 +101,15 @@ The navigation component searches only stations with a matching tag and availabl
 Authoring setup: place an `ANIARNPCActivityStation` in the level (or make a Blueprint child), set its `DestinationTag` and stock/recovery values, and add a visual mesh to the Blueprint child if needed. Ensure a NavMesh covers the route and station. Multiple stations can share a tag; each has its own stock.
 
 Limitations: this is a simple finite-use service point, not yet a timed queue or animated interaction. Stock is currently runtime actor state and is not included in the save-game schema. It is not replicated for multiplayer. UE compilation and runtime remain unverified.
+
+## NPC station queue and timed service (source implemented, runtime unverified)
+
+Activity stations now process arriving NPCs through a first-in, first-out queue:
+- Each station has a configurable `ServiceDurationSeconds` (default 4 seconds).
+- One NPC is served at a time; later arrivals wait in queue.
+- Finite stock is reserved against the active customer and waiting customers, preventing more customers from claiming the last uses than the station can fulfill.
+- Stock is consumed only when the service finishes successfully.
+- When service completes, the station applies its configured need recovery/cost and notifies the NPC navigation component to select its next goal.
+- The station exposes `GetWaitingCount()` for UI/Blueprint display.
+
+This is a simple logical queue. It does not yet move waiting NPCs into physical queue slots, display queue UI, persist queue/stock state, or handle multiplayer replication. The service timer uses real game-world seconds and therefore follows normal game pause/time-dilation behavior. UE compilation and runtime remain unverified.
