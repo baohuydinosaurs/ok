@@ -62,7 +62,7 @@ export class WorldRuntime {
   }
   startConversation(aId,bId,topic="greeting"){const a=this.entities.get(aId),b=this.entities.get(bId);if(!a||!b)return null;return this.conversations.start(a,b,topic)}
   purchase(npcId,itemId,quantity=1){const item=this.market.get(itemId),order=this.market.purchase(itemId,quantity);if(!item||!order)return null;if(!this.wallets.debit(npcId,order.total,"shopping:"+itemId)){this.market.setStock(itemId,item.stock);return null}this.shopping.add(npcId,itemId,quantity);this.events.emit("shopping:completed",{npcId,...order});return order}
-  createAppointment(npcId,title,minute,location="Khu sinh hoạt"){const id="appt-"+crypto.randomUUID();return this.appointments.book({id,npcId,title,day:this.clock.day,minute,location})}
+  createAppointment(npcId,title,minute,location="Khu sinh hoạt"){const id="appt-"+crypto.randomUUID();const offset=Math.max(0,Math.trunc(Number(minute)||0));const day=this.clock.day+Math.floor(offset/1440);return this.appointments.book({id,npcId,title,day,minute:offset%1440,location})}
   save(){return this.saves.save({clock:this.clock.snapshot(),entities:this.entities.snapshot(),relationships:this.relationships.snapshot(),memories:this.memories.snapshot(),community:this.community.snapshot(),groups:this.groups.snapshot(),conversations:this.conversations.snapshot(),housing:this.housing.snapshot(),households:this.households.snapshot(),chores:this.chores.snapshot(),appointments:this.appointments.snapshot(),wallets:this.wallets.snapshot(),budgets:this.budgets.snapshot(),market:this.market.snapshot(),shopping:this.shopping.snapshot(),bills:this.bills.snapshot()})}
   load(){
     const d=this.saves.load();if(!d)return false;
