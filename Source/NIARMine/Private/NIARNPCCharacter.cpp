@@ -2,6 +2,7 @@
 #include "NIARNPCScheduleComponent.h"
 #include "NIARNPCNeedsComponent.h"
 #include "NIARNPCNavigationComponent.h"
+#include "NIAREmployeeComponent.h"
 #include "AIController.h"
 #include "Components/CapsuleComponent.h"
 
@@ -13,6 +14,7 @@ ANIARNPCCharacter::ANIARNPCCharacter()
     ScheduleComponent = CreateDefaultSubobject<UNIARNPCScheduleComponent>(TEXT("ScheduleComponent"));
     NeedsComponent = CreateDefaultSubobject<UNIARNPCNeedsComponent>(TEXT("NeedsComponent"));
     NavigationComponent = CreateDefaultSubobject<UNIARNPCNavigationComponent>(TEXT("NavigationComponent"));
+    EmployeeComponent = CreateDefaultSubobject<UNIAREmployeeComponent>(TEXT("EmployeeComponent"));
     PersistentId = FGuid::NewGuid();
 }
 
