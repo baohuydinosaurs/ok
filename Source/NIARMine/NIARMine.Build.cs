@@ -7,7 +7,7 @@ public class NIARMine : ModuleRules
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         PublicDependencyModuleNames.AddRange(new string[]
         {
-            "Core", "CoreUObject", "Engine", "InputCore"
+            "Core", "CoreUObject", "Engine", "InputCore", "AIModule"
         });
         PrivateDependencyModuleNames.AddRange(new string[] { });
     }
