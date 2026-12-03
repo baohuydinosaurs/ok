@@ -195,7 +195,7 @@ export class WorldRuntime {
   }
   initializeResident(npc){this.wallets.open(npc.id,npc.money??250);this.skills.ensure(npc.id);this.budgets.set(npc.id,{dailyLimit:100,food:40,housing:35,leisure:15});}
   createNPC(options){return this.lifeCycle.createBirth(options)}
-  getNPCPopulation(){const all=this.entities.all().filter(n=>n.kind==="npc");return {living:all.filter(n=>n.status!=="deceased").length,deceased:all.filter(n=>n.status==="deceased").length,limit:1000,available:Math.max(0,1000-all.filter(n=>n.status!=="deceased").length)}}
+  getNPCPopulation(){const all=this.entities.all().filter(n=>n.kind==="npc");return {total:all.length,living:all.filter(n=>n.status!=="deceased").length,deceased:all.filter(n=>n.status==="deceased").length,limit:1000,available:Math.max(0,1000-all.length)}}
   tick(seconds){
     const elapsed=this.clock.advance(seconds);
     if(elapsed){this.needs.tick(elapsed);const absolute=(this.clock.day-1)*1440+this.clock.minuteOfDay;if(absolute!==this.lastMinute){this.schedule.update(this.clock.minuteOfDay);this.lastMinute=absolute}this.events.emit("world:tick",{clock:this.clock.snapshot(),elapsed})}
