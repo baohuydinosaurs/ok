@@ -23,7 +23,7 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | Simulation clock and NPC schedule source | IMPLEMENTED, NOT COMPILED |
 | Local save/load source | IMPLEMENTED, NOT COMPILED |
 | Data-driven floor definition and access component | IMPLEMENTED, NOT COMPILED |
-| Elevator travel/access controller source | IMPLEMENTED, NOT COMPILED |\n| Elevator Blueprint events and timed door-state machine | IMPLEMENTED, NOT COMPILED |\n| NPC base character with age/height validation and schedule component | IMPLEMENTED, NOT COMPILED |
+| Elevator travel/access controller source | IMPLEMENTED, NOT COMPILED |\n| Elevator Blueprint events and timed door-state machine | IMPLEMENTED, NOT COMPILED |\n| NPC base character with age/height validation and schedule component | IMPLEMENTED, NOT COMPILED |\n| NPC hunger/thirst/energy/social/hygiene simulation | IMPLEMENTED, NOT COMPILED |\n| NPC identity/transform/needs persistence (save schema v2) | IMPLEMENTED, NOT COMPILED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
@@ -37,3 +37,8 @@ Open `NIARMine.uproject` in an installed Unreal Engine 5 environment. Generate p
 The project descriptor currently names UE 5.4. Update the engine association only to match the actual installed UE5 version. Android packaging requires the corresponding UE-supported Android toolchain and a real device for validation.
 
 No HTML/Three.js prototype is used. No paid service or asset is required by this source foundation.
+
+
+### NPC persistence scope
+
+Save schema v2 stores the persistent GUID, display name, age, height, transform, and five needs values for NPC actors already present in the loaded world. Loading restores matching actors by GUID. It does not spawn missing NPCs, serialize navigation/relationships/inventory, or prove persistence in a running UE build.
