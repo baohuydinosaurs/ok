@@ -233,3 +233,16 @@ Added `ANIARWorldZone`, a reusable UE5 authoring actor for every major world are
 Use `ValidateArtReadiness` in the editor to check that a zone has a minimum set of assigned art references, materials, foliage where relevant, a lighting rig, and a landmark. These are minimum authoring gates, not a guarantee of photorealism or a substitute for visual review. Meshes and materials are soft references; this actor does not fabricate assets or automatically populate a scene.
 
 Recommended first authored zones: campus plaza, connected city street, commercial/restaurant interior, residential/public-service block, sanctuary habitat, and tower lobby/office floor. The same art-readiness rules apply outside and inside the tower. No production art assets, UE build, editor validation, or runtime overlap test are included in this commit.
+
+
+## Spline road and sidewalk authoring (source implemented, UE validation pending)
+
+Added `ANIARRoadSpline`, a reusable spline-based road actor for the outdoor city and campus. Edit the spline control points to define straight roads, curves, junction approaches, and closed-loop routes. The actor generates spline-deformed components for the road surface and optional left/right sidewalks, with editable road width, sidewalk width, sidewalk gap, and collision settings. It can rebuild in the editor when construction properties change or through the `RebuildRoad` call-in-editor action.
+
+### Mesh authoring contract
+
+Assign authored static meshes for the road and sidewalk. Each strip mesh should run along local X, use local Y for its cross-section width, and be authored at 100 cm nominal width; the actor scales the cross-section to the configured dimensions. Use clean UVs with longitudinal tiling suitable for long roads, correct pivots, and collision appropriate for a walkable surface. The default spline is only a small starter curve and must be edited for the actual road layout. No road, curb, sidewalk, asphalt, lane-marking, streetlight, foliage, or city-building art assets are bundled by this actor.
+
+### Current scope and limitations
+
+This is a geometry-authoring foundation, not a complete traffic or street system. It does not generate junction topology, intersections, lane markings, crosswalks, curbs, drainage, sidewalks ramps, street furniture, road signs, traffic lights, vehicle lanes, pedestrian navigation, or city blocks. Those should be authored as dedicated modular assets/systems rather than baked into one generic mesh. UE compilation, editor construction, collision, Android performance, and visual quality have not been tested. Apply the same high-detail source-art standard to roads and streets outside the tower as to tower grounds and interiors.
