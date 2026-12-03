@@ -970,3 +970,37 @@ Ten new modules add a multi-generation life-cycle foundation:
 - Inheritance currently distributes the entity's money field; it is not yet connected to every wallet, property, business or household asset.
 - Family lineage is stored as parent IDs and family membership, not a complete legal genealogy model.
 - JavaScript syntax and integration structure were checked. This does NOT establish live browser execution, Android device testing or GitHub Pages deployment.
+
+
+## Android web runtime: city population management (Batch 17)
+
+Ten independent modules extend the life-cycle foundation into a small city-population manager:
+
+1. **NPCPopulationManager** — total, living, deceased, active and hibernated counts; age bands and declared gender categories.
+2. **NPCSpawnSystem** — creates residents with district, age, needs and starting position, subject to the global cap.
+3. **NPCDespawnSystem** — hibernates and wakes NPCs without deleting their persistent identity or history.
+4. **NPCDemographicSystem** — reports age bands and residents grouped by district; gender is only counted when explicitly declared.
+5. **NPCMigrationSystem** — records district-to-district moves.
+6. **NPCHousingDemandSystem** — estimates occupied capacity, unhoused residents and housing shortage.
+7. **NPCUnemploymentSystem** — tracks adult employment status using the existing employment registry.
+8. **NPCHealthSimulation** — calculates an illustrative wellness/risk indicator from simulated needs; not medical diagnosis.
+9. **NPCDeathStatistics** — reports deceased population, average recorded age at death and recorded causes.
+10. **PopulationSimulationDirector** — coordinates population reporting and daily updates.
+
+### Runtime integration
+
+- WorldRuntime exposes `population` for spawn, hibernation, migration, demographics, housing demand, unemployment, health and death statistics.
+- The population dashboard shows the 1,000-entity cap, age distribution, housing demand and unemployment count.
+- UI controls add a resident, move a resident between sample districts, hibernate/wake a resident and create a newborn.
+- Hibernated NPCs remain stored and count toward the global 1,000 cap, but are skipped by need decay, daily wallet processing, autonomy and social behavior. This is a lightweight simulation pause, not deletion or full entity streaming.
+- Population module state is included in save/load.
+
+### Limits and status
+
+- The global cap remains 1,000 NPC entities total, including deceased and hibernated records.
+- District migration changes a district label; it does not yet relocate housing, work contracts or physical map coordinates unless a position is explicitly supplied.
+- Housing demand is an estimate based on registered homes and resident assignments. It does not auto-build homes.
+- Unemployment is a simplified adult employment count; it does not model labor-force participation or job-search duration.
+- Wellness is a toy simulation indicator, not medical advice or clinical health modeling.
+- Spawned residents use generated demo defaults; no procedural names, detailed biographies or full 1,000-agent performance benchmark has been verified.
+- JavaScript syntax and integration structure were checked. This does **NOT** establish live browser execution, Android device testing or GitHub Pages deployment.
