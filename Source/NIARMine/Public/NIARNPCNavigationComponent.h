@@ -19,6 +19,9 @@ protected:
 private:
     void HandleActivityChanged(ENIARNPCActivity Previous, ENIARNPCActivity Current);
     void HandleNeedsChanged();
+    UFUNCTION()
+    void HandleMoveCompleted(struct FAIRequestID RequestId, TEnumAsByte<enum EPathFollowingResult::Type> Result);
+    void CompleteDestinationActivity();
     FName GetNeedDrivenDestinationTag(const class UNIARNPCNeedsComponent* Needs) const;
     FName GetDestinationTag(ENIARNPCActivity Activity) const;
     UPROPERTY(EditDefaultsOnly, Category="NIAR|NPC|Navigation", meta=(ClampMin="50.0"))
