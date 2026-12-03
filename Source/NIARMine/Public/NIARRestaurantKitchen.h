@@ -102,5 +102,6 @@ private:
     bool bChefMoveRequested = false;
     bool bChefHasArrived = false;
     bool bUsingChef = false;
+    float ChefTravelTimeoutRemaining = 45.0f;
     void UpdateChefWork(float DeltaSeconds);
 };
