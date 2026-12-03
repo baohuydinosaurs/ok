@@ -1,0 +1,4 @@
+export class NPCLifeStoryGenerator {
+ constructor(entities,biographies,hobbies,relationships){Object.assign(this,{entities,biographies,hobbies,relationships})}
+ generate(id){const n=this.entities.get(id),b=this.biographies.ensure(id);if(!n||!b)return null;const friends=this.relationships.forPerson(id).filter(x=>x.affinity>=10).length,hobbies=this.hobbies.forNPC(id).map(x=>x.name);return {name:n.name,age:n.age??0,origin:b.origin,chapters:b.chapters.map(x=>x.title),friends,hobbies,summary:(n.name??"Cư dân")+" hiện "+(n.status==="deceased"?"đã qua đời":"đang sống")+" ở "+(n.district??"khu trung tâm")+". "+(hobbies.length?"Sở thích gồm "+hobbies.join(", ")+".":"Đang khám phá sở thích riêng.")}}
+}
