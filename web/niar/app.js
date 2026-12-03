@@ -19,6 +19,18 @@ if(!world.load()){
 }
 const labels={hunger:"Đói",thirst:"Khát",energy:"Năng lượng",social:"Xã hội",hygiene:"Vệ sinh"};
 const activity={sleeping:"Đang ngủ",preparing:"Chuẩn bị ngày mới",working:"Đang làm việc",eating:"Đang ăn",commuting:"Đang di chuyển",socializing:"Đang giao lưu",relaxing:"Đang thư giãn",personal:"Sinh hoạt cá nhân"};
+let selectedMapPath=[];
+function drawWorldMap(){
+ const canvas=$("#world-map");if(!canvas)return;const ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle="#101923";ctx.fillRect(0,0,w,h);
+ const cam=world.camera.get(),cell=28*cam.zoom,ox=cam.x,oy=cam.y;
+ const colors={grass:"#476b4d",road:"#65717b",water:"#28617c",sand:"#b79c66",forest:"#28583f",concrete:"#78818a",park:"#56835c"};
+ for(const tile of world.tileGrid.all()){const x=ox+tile.x*cell,y=oy+tile.y*cell;if(x+cell<0||y+cell<0||x>w||y>h)continue;ctx.fillStyle=colors[tile.terrain]||"#476b4d";ctx.fillRect(x,y,cell-1,cell-1)}
+ for(const obj of world.mapObjects.all()){const x=ox+(obj.x+.5)*cell,y=oy+(obj.y+.5)*cell;ctx.fillStyle=obj.type==="building"?"#e0b76c":"#a7d18a";ctx.beginPath();ctx.arc(x,y,Math.max(4,cell*.28),0,Math.PI*2);ctx.fill();ctx.fillStyle="#f3f5f7";ctx.font="11px sans-serif";ctx.fillText(obj.name,x+cell*.3,y-4)}
+ for(const npc of world.entities.all().filter(n=>n.kind==="npc")){const p=npc.position??{x:0,y:0},x=ox+(p.x+.5)*cell,y=oy+(p.y+.5)*cell;ctx.fillStyle="#f0d66c";ctx.beginPath();ctx.arc(x,y,Math.max(4,cell*.19),0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.fillText(npc.name,x+7,y-7)}
+ if(selectedMapPath.length){ctx.strokeStyle="#ffe18a";ctx.lineWidth=3;ctx.beginPath();selectedMapPath.forEach((p,i)=>{const x=ox+(p.x+.5)*cell,y=oy+(p.y+.5)*cell;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.stroke()}
+ const selected=world.mapInteraction.getSelection();if(selected){ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(ox+selected.x*cell,oy+selected.y*cell,cell,cell)}
+ $("#map-status").textContent="24 × 16 ô · "+world.mapObjects.all().length+" vật thể · "+world.tileGrid.all().filter(t=>t.terrain==="road").length+" ô đường · "+world.streaming.loaded.size+" ô đang tải"+(selected?" · Đang chọn ô "+selected.x+","+selected.y:"");
+}
 function render(){
  $("#clock").textContent=world.clock.label;
  $("#population").textContent=world.entities.all().filter(n=>n.kind==="npc").length;
@@ -48,6 +60,7 @@ function render(){
 
 
  $("#speed").value=String(world.clock.speed);
+ drawWorldMap();
  const host=$("#people");host.replaceChildren();
  for(const npc of world.entities.all().filter(n=>n.kind==="npc")){
   const card=document.createElement("article");card.className="person";
@@ -96,6 +109,16 @@ $("#commerce-room").addEventListener("click",()=>{const npc=world.entities.all()
 $("#commerce-supply").addEventListener("click",()=>{const order=world.supplyChain.all().find(x=>x.status==="ordered");const delivered=order&&world.deliverSupply(order.id);$("#notice").textContent=delivered?"Đã nhận "+delivered.quantity+" đơn vị hàng từ nhà cung ứng.":"Không có đơn cung ứng chờ giao.";render()});
 $("#commerce-production").addEventListener("click",()=>{const job=world.manufacturing.all().find(x=>x.status==="in-progress");const result=job?world.manufacturing.complete(job.id):world.startProduction();$("#notice").textContent=result?(job?"Đã hoàn thành lệnh sản xuất.":"Đã bắt đầu lệnh sản xuất. Nhấn lại để hoàn tất."):"Thiếu nguyên liệu hoặc không thể sản xuất.";render()});
 $("#commerce-support").addEventListener("click",()=>{const npc=world.entities.all().find(n=>n.kind==="npc");const ticket=npc&&world.createSupportTicket(npc.id);$("#notice").textContent=ticket?"Đã mở phiếu hỗ trợ "+ticket.id+".":"Không thể tạo phiếu hỗ trợ.";render()});
+
+const mapCanvas=$("#world-map");let mapPointer=null;
+mapCanvas.addEventListener("pointerdown",e=>{mapPointer={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};mapCanvas.setPointerCapture(e.pointerId)});
+mapCanvas.addEventListener("pointermove",e=>{if(!mapPointer)return;const dx=e.clientX-mapPointer.lastX,dy=e.clientY-mapPointer.lastY;if(Math.abs(e.clientX-mapPointer.x)+Math.abs(e.clientY-mapPointer.y)>4)mapPointer.moved=true;if(mapPointer.moved){world.panMap(dx*mapCanvas.width/mapCanvas.clientWidth,dy*mapCanvas.height/mapCanvas.clientHeight);drawWorldMap()}mapPointer.lastX=e.clientX;mapPointer.lastY=e.clientY});
+mapCanvas.addEventListener("pointerup",e=>{if(!mapPointer)return;if(!mapPointer.moved){const rect=mapCanvas.getBoundingClientRect(),sx=(e.clientX-rect.left)*mapCanvas.width/rect.width,sy=(e.clientY-rect.top)*mapCanvas.height/rect.height,cam=world.camera.get(),cell=28*cam.zoom,x=Math.floor((sx-cam.x)/cell),y=Math.floor((sy-cam.y)/cell);const result=world.selectMapTile(x,y);$("#notice").textContent=result.tile?"Ô "+x+","+y+" · "+result.tile.terrain+" · "+(result.tile.walkable?"Có thể đi bộ":"Không thể đi bộ")+".":"Ngoài vùng bản đồ.";render()}mapPointer=null});
+mapCanvas.addEventListener("pointercancel",()=>mapPointer=null);
+$("#map-zoom-in").addEventListener("click",()=>{world.zoomMap(1.2,{x:360,y:240});drawWorldMap()});
+$("#map-zoom-out").addEventListener("click",()=>{world.zoomMap(.83,{x:360,y:240});drawWorldMap()});
+$("#map-reset").addEventListener("click",()=>{world.camera.center(12,12);world.camera.restore({x:12,y:12,zoom:1});world.mapDirector.update();selectedMapPath=[];drawWorldMap()});
+$("#map-path").addEventListener("click",()=>{selectedMapPath=world.findMapPath({x:1,y:7},{x:12,y:6});$("#notice").textContent=selectedMapPath.length?"Đã tìm thấy đường đi gồm "+selectedMapPath.length+" ô.":"Không tìm thấy đường đi tới quảng trường.";drawWorldMap()});
 const weatherCycle=["clear","cloudy","rain","storm","fog","heatwave"];
 $("#environment-weather").addEventListener("click",()=>{const current=world.weather.state.type;const next=weatherCycle[(weatherCycle.indexOf(current)+1)%weatherCycle.length];world.setWeather(next);$("#notice").textContent="Đã đổi thời tiết thành "+next+".";render()});
 
