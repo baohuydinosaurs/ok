@@ -1,0 +1,6 @@
+export class NPCAutonomySystem {
+ constructor({entities,decisions,routines,planner,emotions,events}){Object.assign(this,{entities,decisions,routines,planner,emotions,events});this.accumulator=0;this.lastDecision=new Map();this.enabled=true}
+ tick(seconds,clock){if(!this.enabled)return;this.accumulator+=Math.max(0,seconds);if(this.accumulator<5)return;this.accumulator%=5;const minute=clock.minuteOfDay;for(const npc of this.entities.all().filter(n=>n.kind==="npc")){if(npc.location?.type==="interior")continue;const routine=this.routines.plan(npc,minute),last=this.lastDecision.get(npc.id)??-Infinity;if(clock.totalMinutes-last<5)continue;const decision=this.decisions.decide(npc,{minute,atWork:npc.activity==="working"});if(decision.type==="work"&&routine.activity!=="work"&&decision.score<60)continue;if(this.planner.execute(npc,decision,clock.totalMinutes)){this.lastDecision.set(npc.id,clock.totalMinutes);this.events?.emit("npc:autonomy-decision",{npcId:npc.id,decision,routine})}}}
+ snapshot(){return {enabled:this.enabled,accumulator:this.accumulator,lastDecision:[...this.lastDecision.entries()]}}
+ restore(v={}){this.enabled=v.enabled??true;this.accumulator=v.accumulator??0;this.lastDecision=new Map(v.lastDecision??[])}
+}
