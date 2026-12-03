@@ -235,6 +235,7 @@ export class WorldRuntime {
   setWeather(type){return this.weather.set({type})}
   measureEnvironment(zoneId="biome-central"){return {air:this.airQuality.measure(zoneId,this.weather.state),noise:this.noise.measure(zoneId)}}
   setNPCDestination(npcId,pointId){return this.simulation.setDestination(npcId,pointId)}
+  moveNPCToTile(npcId,x,y){const npc=this.entities.get(npcId);if(!npc)return false;return this.simulation.navigation.setDestination(npcId,npc.position??{x:0,y:0},{x,y})}
   findMapPath(start,goal){return this.pathfinding.find(start,goal)}
   selectMapTile(x,y){return this.mapInteraction.select(x,y)}
   placeMapObject(v){return this.mapObjects.place(v)}
