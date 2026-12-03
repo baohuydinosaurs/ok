@@ -2,6 +2,7 @@
 #include "NIARNPCCharacter.h"
 #include "NIARNPCNeedsComponent.h"
 #include "NIARNPCNavigationComponent.h"
+#include "AIController.h"
 #include "Components/SceneComponent.h"
 
 ANIARNPCActivityStation::ANIARNPCActivityStation()
@@ -27,7 +28,15 @@ bool ANIARNPCActivityStation::CanServe(FName RequestedTag) const
 
 bool ANIARNPCActivityStation::TryServeNPC(ANIARNPCCharacter* NPC)
 {
-    if (!IsValid(NPC) || !CanServe(DestinationTag) || ActiveNPC.Get() == NPC)
+    if (!IsValid(NPC))
+    {
+        return false;
+    }
+    if (ActiveNPC.Get() == NPC)
+    {
+        return true;
+    }
+    if (!CanServe(DestinationTag))
     {
         return false;
     }
@@ -39,14 +48,66 @@ bool ANIARNPCActivityStation::TryServeNPC(ANIARNPCCharacter* NPC)
         }
     }
     WaitingNPCs.Add(NPC);
+    UpdateQueuePositions();
     return true;
+}
+
+void ANIARNPCActivityStation::MoveNPCToQueueSlot(ANIARNPCCharacter* NPC, int32 SlotIndex)
+{
+    if (!IsValid(NPC))
+    {
+        return;
+    }
+    if (AAIController* AI = Cast<AAIController>(NPC->GetController()))
+    {
+        const FVector QueueLocation = GetActorLocation()
+            - GetActorForwardVector() * QueueSpacing * static_cast<float>(SlotIndex + 1);
+        AI->MoveToLocation(QueueLocation, 35.0f, true, true, true, false, nullptr, true);
+    }
+}
+
+void ANIARNPCActivityStation::UpdateQueuePositions()
+{
+    for (int32 Index = WaitingNPCs.Num() - 1; Index >= 0; --Index)
+    {
+        if (!WaitingNPCs[Index].IsValid())
+        {
+            WaitingNPCs.RemoveAt(Index);
+        }
+    }
+    for (int32 Index = 0; Index < WaitingNPCs.Num(); ++Index)
+    {
+        MoveNPCToQueueSlot(WaitingNPCs[Index].Get(), Index);
+    }
+}
+
+void ANIARNPCActivityStation::MoveActiveNPCToServicePoint()
+{
+    ANIARNPCCharacter* NPC = ActiveNPC.Get();
+    if (!IsValid(NPC))
+    {
+        return;
+    }
+    if (FVector::DistSquared2D(NPC->GetActorLocation(), GetActorLocation()) <= FMath::Square(100.0f))
+    {
+        bActiveMovingToService = false;
+        return;
+    }
+    if (AAIController* AI = Cast<AAIController>(NPC->GetController()))
+    {
+        AI->MoveToLocation(GetActorLocation(), 75.0f, true, true, true, false, nullptr, true);
+        bActiveMovingToService = true;
+    }
 }
 
 void ANIARNPCActivityStation::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+
     if (!ActiveNPC.IsValid())
     {
+        bServiceInProgress = false;
+        bActiveMovingToService = false;
         while (WaitingNPCs.Num() > 0 && !ActiveNPC.IsValid())
         {
             TWeakObjectPtr<ANIARNPCCharacter> Next = WaitingNPCs[0];
@@ -54,20 +115,41 @@ void ANIARNPCActivityStation::Tick(float DeltaSeconds)
             if (Next.IsValid() && (StockCount < 0 || StockCount > 0))
             {
                 ActiveNPC = Next;
-                ServiceSecondsRemaining = FMath::Max(0.1f, ServiceDurationSeconds);
+                MoveActiveNPCToServicePoint();
+                UpdateQueuePositions();
             }
         }
     }
-    if (!ActiveNPC.IsValid())
+
+    ANIARNPCCharacter* NPC = ActiveNPC.Get();
+    if (!IsValid(NPC))
     {
         return;
     }
     if (StockCount == 0)
     {
         ActiveNPC.Reset();
-        ServiceSecondsRemaining = 0.0f;
+        bServiceInProgress = false;
+        bActiveMovingToService = false;
+        UpdateQueuePositions();
         return;
     }
+
+    if (!bServiceInProgress)
+    {
+        if (FVector::DistSquared2D(NPC->GetActorLocation(), GetActorLocation()) > FMath::Square(110.0f))
+        {
+            if (!bActiveMovingToService)
+            {
+                MoveActiveNPCToServicePoint();
+            }
+            return;
+        }
+        bActiveMovingToService = false;
+        bServiceInProgress = true;
+        ServiceSecondsRemaining = FMath::Max(0.1f, ServiceDurationSeconds);
+    }
+
     ServiceSecondsRemaining -= DeltaSeconds;
     if (ServiceSecondsRemaining <= 0.0f)
     {
@@ -80,27 +162,29 @@ void ANIARNPCActivityStation::CompleteActiveService()
     ANIARNPCCharacter* NPC = ActiveNPC.Get();
     ActiveNPC.Reset();
     ServiceSecondsRemaining = 0.0f;
-    if (!IsValid(NPC))
+    bServiceInProgress = false;
+    bActiveMovingToService = false;
+
+    if (IsValid(NPC))
     {
-        return;
+        UNIARNPCNeedsComponent* Needs = NPC->GetNeedsComponent();
+        if (Needs && StockCount != 0)
+        {
+            if (StockCount > 0)
+            {
+                --StockCount;
+            }
+            Needs->ApplyNeedRecovery(
+                HungerRecovery,
+                ThirstRecovery - ThirstCost,
+                EnergyRecovery - EnergyCost,
+                SocialRecovery,
+                HygieneRecovery);
+            if (UNIARNPCNavigationComponent* Navigation = NPC->GetNavigationComponent())
+            {
+                Navigation->NotifyStationServiceCompleted(this);
+            }
+        }
     }
-    UNIARNPCNeedsComponent* Needs = NPC->GetNeedsComponent();
-    if (!Needs || StockCount == 0)
-    {
-        return;
-    }
-    if (StockCount > 0)
-    {
-        --StockCount;
-    }
-    Needs->ApplyNeedRecovery(
-        HungerRecovery,
-        ThirstRecovery - ThirstCost,
-        EnergyRecovery - EnergyCost,
-        SocialRecovery,
-        HygieneRecovery);
-    if (UNIARNPCNavigationComponent* Navigation = NPC->GetNavigationComponent())
-    {
-        Navigation->NotifyStationServiceCompleted(this);
-    }
+    UpdateQueuePositions();
 }
