@@ -11,6 +11,30 @@ void UNIARNPCScheduleComponent::BeginPlay()
 {
     Super::BeginPlay();
     RefreshFromWorldClock();
+    if (UWorld* World = GetWorld())
+    {
+        if (UNIARWorldSubsystem* Clock = World->GetSubsystem<UNIARWorldSubsystem>())
+        {
+            Clock->OnMinuteAdvanced.AddUObject(this, &UNIARNPCScheduleComponent::HandleMinuteAdvanced);
+        }
+    }
+}
+
+void UNIARNPCScheduleComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+    if (UWorld* World = GetWorld())
+    {
+        if (UNIARWorldSubsystem* Clock = World->GetSubsystem<UNIARWorldSubsystem>())
+        {
+            Clock->OnMinuteAdvanced.RemoveAll(this);
+        }
+    }
+    Super::EndPlay(EndPlayReason);
+}
+
+void UNIARNPCScheduleComponent::HandleMinuteAdvanced(float HourOfDay)
+{
+    CurrentActivity = EvaluateActivity(HourOfDay);
 }
 
 ENIARNPCActivity UNIARNPCScheduleComponent::EvaluateActivity(float HourOfDay) const
