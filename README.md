@@ -1004,3 +1004,36 @@ Ten independent modules extend the life-cycle foundation into a small city-popul
 - Wellness is a toy simulation indicator, not medical advice or clinical health modeling.
 - Spawned residents use generated demo defaults; no procedural names, detailed biographies or full 1,000-agent performance benchmark has been verified.
 - JavaScript syntax and integration structure were checked. This does **NOT** establish live browser execution, Android device testing or GitHub Pages deployment.
+
+
+## Android web runtime: resident identity and lifestyle profiles (Batch 18)
+
+Ten independent modules add richer identity and daily-life profiles to residents:
+
+1. **NPCPersonalityGenerator** — deterministic personality trait generation for repeatable resident profiles.
+2. **NPCBiographySystem** — origin, short biography and bounded life-story chapters.
+3. **NPCPreferenceSystem** — personal preferences for food, music, activities, social style and home style.
+4. **NPCHobbySystem** — hobby lists and practice-based hobby skill progression.
+5. **NPCDailyNeedsPlanner** — a preference-aware illustrative daily activity plan.
+6. **NPCRelationshipCompatibility** — estimates compatibility from personality, shared preferences and trust.
+7. **NPCHouseholdFormation** — suggests nearby household candidates and can form a family/household record.
+8. **NPCCommunityParticipation** — records group participation through the existing group activity system.
+9. **NPCLifeStoryGenerator** — composes a compact profile summary from biography, hobbies and relationships.
+10. **NPCProfileDirector** — coordinates profiles and exposes a single integrated entry point.
+
+### Runtime integration
+
+- LifeSimulationDirector owns `profiles` and initializes personality, preferences and biography records for living NPCs.
+- Profile state (biographies, preferences, hobbies, daily plans and community participation) is included in the existing life snapshot and local save/load.
+- Access profile APIs through `world.life.profiles`, including `personalityGenerator`, `biographies`, `preferences`, `hobbies`, `dailyPlans`, `compatibility`, `householdFormation`, `participation` and `stories`.
+- The existing 1,000-NPC hard cap is unchanged. Profile records belong to existing NPC entities and do not create extra NPCs.
+
+### Limits and status
+
+- Personality and preference generation use deterministic local rules, not generative AI or real personal data.
+- Daily plans are suggestions; they do not yet automatically drive navigation or execute every activity.
+- Compatibility is a heuristic, not a prediction of real relationships.
+- Household formation creates a family record and can assign both members to a selected home when capacity allows; it does not merge finances or transfer property.
+- Biography chapters must be added by gameplay events; the life-story output is a structured summary, not long-form narrative generation.
+- Group participation uses the existing group membership API and is limited by each group's configured capacity.
+- Source integration has been committed. No live Android device test, production performance benchmark or GitHub Pages deployment is claimed.
