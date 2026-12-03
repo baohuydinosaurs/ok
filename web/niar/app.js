@@ -23,6 +23,7 @@ function render(){
  $("#clock").textContent=world.clock.label;
  $("#population").textContent=world.entities.all().filter(n=>n.kind==="npc").length;
  const goal=world.community.get("campus-welcome");if(goal){$("#community-progress").textContent=goal.progress+" / "+goal.target;$("#community-fill").style.width=(goal.progress/goal.target*100)+"%";$("#community-status").textContent=goal.status==="completed"?"Đã hoàn thành":"Đang diễn ra";}
+ const jobs=world.employment.all();const trainees=world.training.all().filter(t=>t.status==="active").length;$("#career-overview").textContent=jobs.length+" cư dân đang có hợp đồng · "+trainees+" khóa đào tạo đang diễn ra · "+world.payroll.ledger().length+" lượt trả lương đã ghi nhận";
  const homes=world.housing.all();$("#housing-summary").textContent=homes.map(h=>h.name+": "+h.residents.length+"/"+h.capacity+" cư dân").join(" · ");$("#market-summary").textContent="Chợ: "+world.market.all().map(g=>g.name+" "+g.price+" xu").join(" · ");
  $("#speed").value=String(world.clock.speed);
  const host=$("#people");host.replaceChildren();
@@ -56,7 +57,7 @@ $("#load").addEventListener("click",()=>{$("#notice").textContent=world.load()?"
 $("#contribute").addEventListener("click",()=>{const npc=world.entities.all().find(n=>n.kind==="npc");if(npc)world.community.contribute("campus-welcome",npc.id,1);$("#notice").textContent="Đã đóng góp cho mục tiêu cộng đồng.";render()});
 $("#group").addEventListener("click",()=>{const members=world.entities.all().filter(n=>n.kind==="npc");const id="community-meetup-"+(world.clock.day)+"-"+world.clock.minuteOfDay;if(world.groups.create({id,title:"Buổi gặp mặt cư dân",hostId:members[0]?.id,capacity:6})&&members[1])world.groups.join(id,members[1].id);$("#notice").textContent="Đã tạo hoạt động nhóm: buổi gặp mặt cư dân.";});
 $("#add").addEventListener("click",()=>{const id="npc-"+crypto.randomUUID();const count=world.entities.all().filter(n=>n.kind==="npc").length+1;world.entities.add({id,kind:"npc",name:"Cư dân "+count,age:25+Math.floor(Math.random()*26),job:"Cư dân",activity:"personal",position:{x:Math.random()*12,y:Math.random()*8},needs:{hunger:85,thirst:90,energy:90,social:70,hygiene:90}});world.initializeResident(world.entities.get(id));const home=world.housing.all().find(h=>h.residents.length<h.capacity);if(home)world.housing.assign(home.id,id);$("#notice").textContent="Đã thêm cư dân mới. Cư dân có thể ứng tuyển vị trí phù hợp.";render()});
-world.events.on("npc:activity",()=>render());
+world.events.on("npc:activity",()=>render());world.events.on("career:salary-paid",()=>render());world.events.on("career:promoted",()=>render());world.events.on("career:hired",()=>render());world.events.on("career:training-completed",()=>render());
 let previous=performance.now();
 function frame(now){const dt=Math.min(.25,(now-previous)/1000);previous=now;world.tick(dt);requestAnimationFrame(frame)}
 render();requestAnimationFrame(frame);
