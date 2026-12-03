@@ -5,6 +5,7 @@
 #include "NIARNPCNeedsComponent.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FNIARNPCNeedsChanged);
+DECLARE_MULTICAST_DELEGATE(FNIARNPCNeedsChangedNative);
 
 /** Deterministic needs simulation. Values are normalized to 0..100. */
 UCLASS(ClassGroup=(NIAR), meta=(BlueprintSpawnableComponent))
@@ -17,6 +18,7 @@ public:
 
     UPROPERTY(BlueprintAssignable, Category="NIAR|NPC|Needs")
     FNIARNPCNeedsChanged OnNeedsChanged;
+    FNIARNPCNeedsChangedNative OnNeedsChangedNative;
 
     UFUNCTION(BlueprintPure, Category="NIAR|NPC|Needs")
     float GetHunger() const { return Hunger; }
