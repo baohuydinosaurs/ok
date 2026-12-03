@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/SaveGame.h"
+#include "NIARWeatherSubsystem.h"
 #include "NIARSaveGame.generated.h"
 
 USTRUCT()
@@ -47,7 +48,7 @@ class NIARMINE_API UNIARSaveGame : public USaveGame
 
 public:
     UPROPERTY(VisibleAnywhere, Category="NIAR|Save")
-    int32 SchemaVersion = 2;
+    int32 SchemaVersion = 3;
 
     UPROPERTY(VisibleAnywhere, Category="NIAR|Save")
     int32 SimulationDay = 1;
@@ -60,6 +61,15 @@ public:
 
     UPROPERTY(VisibleAnywhere, Category="NIAR|Save")
     bool bHasPlayerTransform = false;
+
+    UPROPERTY(VisibleAnywhere, Category="NIAR|Save")
+    bool bHasWeatherState = false;
+
+    UPROPERTY(VisibleAnywhere, Category="NIAR|Save")
+    ENIARWeatherState SavedWeatherState = ENIARWeatherState::Clear;
+
+    UPROPERTY(VisibleAnywhere, Category="NIAR|Save")
+    float SavedWeatherIntensity = 0.f;
 
     UPROPERTY(VisibleAnywhere, Category="NIAR|Save")
     TArray<FNIARNPCSaveRecord> NPCRecords;
