@@ -1,23 +1,37 @@
 # NIAR MINE | Native UE5 Android foundation
 
-This repository now contains the first native Unreal Engine C++ project foundation. It is **not** a completed game and has not yet been compiled or run.
+This repository contains a native Unreal Engine C++ project foundation. It is **not** a completed game and has not yet been compiled or run.
 
-## Current implementation
+## Implemented source modules
 
-- UE5 C++ game module and game/editor targets.
-- Android-only project target declaration.
-- Third-person player character with camera boom and mobile virtual joystick input mappings.
-- World subsystem with a deterministic in-game clock.
-- NPC schedule component that updates from the simulation clock using local deterministic rules.
+- UE5 C++ game module, game/editor targets, and native game mode.
+- Android-only project target declaration and mobile virtual joystick mappings.
+- Third-person player character with camera boom and touch-callable interaction entry point.
+- Player camera line trace that invokes a formal world-interaction interface.
+- Sliding door actor with open/close state and smooth movement.
+- World subsystem with a deterministic in-game day/time clock and minute-advance event.
+- NPC schedule component that updates from the simulation clock using deterministic local rules.
+- Versioned local SaveGame payload and GameInstance persistence subsystem for player transform and simulation time.
 
-## Build status
+## Status truth table
 
-**IMPLEMENTED (source files committed):** project descriptor, C++ module, player pawn, simulation clock, NPC schedule evaluator, mobile input configuration.
+| Area | Status |
+|---|---|
+| Native UE5 C++ source committed | IMPLEMENTED |
+| Player movement/camera source | IMPLEMENTED, NOT COMPILED |
+| Interaction interface and sliding door source | IMPLEMENTED, NOT COMPILED |
+| Simulation clock and NPC schedule source | IMPLEMENTED, NOT COMPILED |
+| Local save/load source | IMPLEMENTED, NOT COMPILED |
+| Unreal Build Tool compile | NOT TESTED |
+| Android packaging / device launch | NOT TESTED |
+| Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
+| NPC navigation and full behavior simulation | NOT IMPLEMENTED |
+| Integrated playable vertical slice | NOT IMPLEMENTED |
 
-**NOT YET TESTED:** Unreal Build Tool compilation, Android packaging, device launch, touch behavior, rendering, persistence, NPC navigation, tower content, and performance.
+## Build requirements and next verification
 
-No HTML/Three.js prototype is used. No paid service or asset is required by this foundation.
+Open `NIARMine.uproject` in an installed Unreal Engine 5 environment. Generate project files, compile the Development Editor target, and resolve all compiler errors before creating a test map. Then place a player start and an instance of `ANIARSlidingDoor` in a test level, bind a UMG touch button to the player's `Interact` function, and verify open/close interaction. Exercise `UNIARPersistenceSubsystem::SaveCurrentGame` and `LoadCurrentGame` from a test UI or Blueprint.
 
-## Required next step
+The project descriptor currently names UE 5.4. Update the engine association only to match the actual installed UE5 version. Android packaging requires the corresponding UE-supported Android toolchain and a real device for validation.
 
-Open `NIARMine.uproject` in an installed UE5 environment, allow project files to be generated, compile the Development Editor target, then fix all compiler errors before adding a test map and Android device build. The engine association currently targets UE 5.4; adjust it only if the installed UE5 version differs.
+No HTML/Three.js prototype is used. No paid service or asset is required by this source foundation.
