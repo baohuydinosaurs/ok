@@ -1,5 +1,7 @@
 #include "NIARNPCNeedsComponent.h"
 #include "NIARWorldSubsystem.h"
+#include "NIARNPCScheduleComponent.h"
+#include "NIARNPCCharacter.h"
 #include "Engine/World.h"
 
 UNIARNPCNeedsComponent::UNIARNPCNeedsComponent()
@@ -44,7 +46,7 @@ void UNIARNPCNeedsComponent::HandleMinuteAdvanced(float HourOfDay)
     float SimulatedHours = HourOfDay - LastObservedHour;
     if (SimulatedHours < 0.0f) SimulatedHours += 24.0f;
     LastObservedHour = HourOfDay;
-    if (SimulatedHours <= 0.0f || SimulatedHours > 1.0f) return;
+    if (SimulatedHours <= 0.0f || SimulatedHours > 2.0f) return;
 
     // Rates are per simulated hour. Recovery is action-driven, not automatic.
     Hunger -= 4.0f * SimulatedHours;
@@ -52,6 +54,33 @@ void UNIARNPCNeedsComponent::HandleMinuteAdvanced(float HourOfDay)
     Energy -= 2.5f * SimulatedHours;
     Social -= 1.5f * SimulatedHours;
     Hygiene -= 1.0f * SimulatedHours;
+
+    if (const ANIARNPCCharacter* NPC = Cast<ANIARNPCCharacter>(GetOwner()))
+    {
+        if (const UNIARNPCScheduleComponent* Schedule = NPC->GetScheduleComponent())
+        {
+            switch (Schedule->GetCurrentActivity())
+            {
+                case ENIARNPCActivity::Sleeping:
+                    Energy += 8.0f * SimulatedHours;
+                    break;
+                case ENIARNPCActivity::Eating:
+                    Hunger += 12.0f * SimulatedHours;
+                    Thirst += 2.0f * SimulatedHours;
+                    break;
+                case ENIARNPCActivity::Socializing:
+                    Social += 8.0f * SimulatedHours;
+                    break;
+                case ENIARNPCActivity::Exercising:
+                    Energy -= 2.0f * SimulatedHours;
+                    Thirst -= 2.0f * SimulatedHours;
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
     ClampNeeds();
     OnNeedsChanged.Broadcast();
 }
