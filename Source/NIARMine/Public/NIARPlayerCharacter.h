@@ -6,6 +6,9 @@
 
 class UCameraComponent;
 class UNIARAccessComponent;
+class UNIARInventoryComponent;
+class UNIARWalletComponent;
+class UNIARReputationComponent;
 class USpringArmComponent;
 
 /**
@@ -41,4 +44,13 @@ protected:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|Access")
     TObjectPtr<UNIARAccessComponent> AccessComponent;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|Inventory")
+    TObjectPtr<UNIARInventoryComponent> InventoryComponent;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|Economy")
+    TObjectPtr<UNIARWalletComponent> WalletComponent;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|Reputation")
+    TObjectPtr<UNIARReputationComponent> ReputationComponent;
 };
