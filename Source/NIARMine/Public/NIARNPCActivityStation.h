@@ -5,6 +5,34 @@
 #include "NIARNPCActivityStation.generated.h"
 
 class ANIARNPCCharacter;
+class ANIARRestaurantKitchen;
+
+USTRUCT(BlueprintType)
+struct FNIARRestaurantMenuItem
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly)
+    FName DishId = NAME_None;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly)
+    FText DisplayName;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly)
+    float HungerRecovery = 35.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly)
+    float ThirstRecovery = 0.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly)
+    float EnergyRecovery = 0.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly)
+    float SocialRecovery = 0.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly)
+    float HygieneRecovery = 0.0f;
+};
 
 enum class ENIARWaiterStage : uint8 { Disabled, MoveToCustomer, TakeOrder, MoveToKitchen, PrepareFood, ReturnToCustomer, DeliverFood };
 
@@ -47,6 +75,9 @@ protected:
     UFUNCTION(BlueprintImplementableEvent, Category="NIAR|NPC|Restaurant")
     void OnRestaurantWaiterStageChanged(ANIARNPCCharacter* Waiter, ANIARNPCCharacter* Customer, uint8 Stage);
 
+    UFUNCTION(BlueprintImplementableEvent, Category="NIAR|NPC|Restaurant")
+    FName ChooseRestaurantDish(ANIARNPCCharacter* Customer);
+
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
     TObjectPtr<USceneComponent> SceneRoot;
 
@@ -64,6 +95,12 @@ protected:
 
     UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="NIAR|NPC|Restaurant")
     TObjectPtr<AActor> KitchenPoint;
+
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="NIAR|NPC|Restaurant")
+    TObjectPtr<ANIARRestaurantKitchen> KitchenSystem;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Restaurant")
+    TArray<FNIARRestaurantMenuItem> MenuItems;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Restaurant", meta=(ClampMin="0.1"))
     float OrderTakingSeconds = 3.0f;
@@ -115,11 +152,17 @@ private:
     void ReleaseActiveCustomerSeat();
     AActor* GetActiveCustomerSeatPoint() const;
     void CompleteRestaurantDelivery();
+    bool SelectActiveMenuItem();
     bool bActiveMovingToService = false;
     bool bServiceInProgress = false;
     ENIARWaiterStage WaiterStage = ENIARWaiterStage::Disabled;
     float WaiterStageSecondsRemaining = 0.0f;
     bool bWaiterMoveRequested = false;
+    bool bKitchenOrderSubmitted = false;
+    bool bActiveOrderSucceeded = true;
+    FGuid ActiveKitchenOrderId;
+    FName ActiveDishId = NAME_None;
+    FNIARRestaurantMenuItem ActiveMenuItem;
     TArray<TWeakObjectPtr<ANIARNPCCharacter>> WaitingNPCs;
     TArray<TWeakObjectPtr<ANIARNPCCharacter>> SeatedNPCs;
     TMap<TWeakObjectPtr<ANIARNPCCharacter>, int32> SeatedSeatAssignments;
