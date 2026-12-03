@@ -768,3 +768,32 @@ The demo seeds an urban center and riverside wetland, example trees, birds and f
 - AQI-like values and noise aggregation are gameplay indicators, not regulatory measurements or public-health guidance.
 - Biomes are named data zones; no terrain mesh, procedural landscape, river geometry or 3D vegetation rendering is included.
 - Modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. Syntax checks do not prove full browser integration, Android execution or GitHub Pages deployment.
+
+
+## Android web runtime: city building and planning batch
+
+Ten browser-native modules have been added under `web/niar/building/` plus the city planning director:
+
+1. **BuildingRegistry** — building records, type, zoning, floors, capacity, condition and status.
+2. **BuildingConstructionSystem** — project creation, work progress and operational completion.
+3. **BuildingUpgradeSystem** — floor and capacity upgrades for operational buildings.
+4. **ArchitectureStyleSystem** — modern, tropical, classic and industrial style presets.
+5. **InteriorSystem** — room records attached to buildings.
+6. **FurniturePlacementSystem** — lightweight room furniture coordinates and rotation.
+7. **BuildingDamageSystem** — condition loss, damage records and unsafe status at zero condition.
+8. **BuildingMaintenanceSystem** — scheduled maintenance jobs and condition restoration.
+9. **ZoningSystem** — zone type, area, density and height constraints.
+10. **CityPlanningDirector** — validates planning requests and emits daily city planning events.
+
+The demo seeds residential and commercial zones, two operational buildings, one sample interior room and a sofa. The mobile dashboard shows building counts, construction projects, zoning areas, condition and interior item totals. Demo actions can plan a sample building, start/advance construction, upgrade an operational building and run maintenance. Building and planning state is included in local save/restore.
+
+### Limits and status
+
+- Buildings and rooms are data records; no 2D/3D building meshes, floor plans, walkable interiors, collision or camera navigation are rendered.
+- Construction is progress-counter based; cost is recorded but not charged to a city budget, and there are no workers, materials, permits or construction animations.
+- Upgrade changes floor/capacity counters only; it does not recalculate structural loads, utilities, rent or population.
+- Architecture styles are metadata presets, not procedural geometry or rendered material sets.
+- Furniture positions are local room coordinates only; no collision, snapping, placement preview or drag-and-drop editor exists yet.
+- Maintenance restores a simplified condition score; it does not consume resources or simulate contractors.
+- Zoning validation is a lightweight rule set, not a legal planning-code or geospatial parcel engine.
+- Modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. Syntax checks do not prove full browser integration, Android execution or GitHub Pages deployment.
