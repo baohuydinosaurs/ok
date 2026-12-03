@@ -1,0 +1,20 @@
+import {NPCActionSystem} from "../npc/NPCActionSystem.js";
+import {ObjectInteractionSystem} from "./ObjectInteractionSystem.js";
+import {DoorSystem} from "./DoorSystem.js";
+import {BuildingEntranceSystem} from "../building/BuildingEntranceSystem.js";
+import {InteriorNavigationSystem} from "../building/InteriorNavigationSystem.js";
+import {FurnitureInteractionSystem} from "../building/FurnitureInteractionSystem.js";
+import {AnimationController} from "../npc/AnimationController.js";
+import {PhysicsWorldSystem} from "./PhysicsWorldSystem.js";
+import {TriggerZoneSystem} from "./TriggerZoneSystem.js";
+export class ActivitySimulationDirector {
+ constructor({entities,buildings,interiors,furniture,needs,events}){Object.assign(this,{entities,buildings,interiors,furniture,needs,events});this.actions=new NPCActionSystem(entities,events);this.objects=new ObjectInteractionSystem(furniture,events);this.doors=new DoorSystem(events);this.entrances=new BuildingEntranceSystem(buildings,events);this.interiorNavigation=new InteriorNavigationSystem(interiors,furniture);this.furnitureUse=new FurnitureInteractionSystem({furniture,objects:this.objects,actions:this.actions,needs,events});this.animations=new AnimationController(events);this.physics=new PhysicsWorldSystem();this.triggers=new TriggerZoneSystem(events);this.seed()}
+ seed(){this.doors.register({id:"door-home-a",buildingId:"building-home-a",x:4,y:5});this.entrances.register({id:"entrance-home-a",buildingId:"building-home-a",doorId:"door-home-a",roomId:"room-home-living",x:4,y:6,radius:1.25});this.triggers.register({id:"trigger-home-a",type:"building-entrance",x:4,y:6,radius:1.25,buildingId:"building-home-a",roomId:"room-home-living"})}
+ enter(npcId,entranceId="entrance-home-a"){const n=this.entities.get(npcId),e=this.entrances.get(entranceId),door=e&&this.doors.get(e.doorId);if(!n||!e||!door||Math.hypot((n.position?.x??0)-e.x,(n.position?.y??0)-e.y)>e.radius+0.5)return false;this.doors.open(door.id);this.entities.update(npcId,{location:{type:"interior",buildingId:e.buildingId,roomId:e.roomId},interiorPosition:{x:0,y:0}});this.animations.play(npcId,"enter",.5);this.events?.emit("npc:entered-building",{npcId,buildingId:e.buildingId,roomId:e.roomId});return true}
+ exit(npcId){const n=this.entities.get(npcId),loc=n?.location;if(!n||loc?.type!=="interior")return false;const e=this.entrances.all?.().find(v=>v.buildingId===loc.buildingId)??this.entrances.nearest(n.position?.x??0,n.position?.y??0);this.entities.update(npcId,{location:{type:"world"},interiorPosition:null,position:e?{x:e.x,y:e.y}:{...(n.position??{x:0,y:0})}});this.animations.play(npcId,"exit",.5);this.events?.emit("npc:exited-building",{npcId,buildingId:loc.buildingId});return true}
+ moveInside(npcId,x,y){const n=this.entities.get(npcId),roomId=n?.location?.roomId;if(!n||n.location?.type!=="interior")return false;const start=n.interiorPosition??{x:0,y:0},path=this.interiorNavigation.find(roomId,{x:Math.round(start.x),y:Math.round(start.y)},{x,y});return this.interiorNavigation.setRoute(npcId,roomId,path)}
+ useFurniture(npcId,objectId){const n=this.entities.get(npcId),roomId=n?.location?.roomId;if(!n||n.location?.type!=="interior")return false;return this.furnitureUse.use(npcId,roomId,objectId)}
+ tick(seconds){this.animations.tick(seconds);this.physics.step(seconds);this.triggers.update(this.entities.all())}
+ snapshot(){return {actions:this.actions.snapshot(),doors:this.doors.snapshot(),entrances:this.entrances.snapshot(),interiorNavigation:this.interiorNavigation.snapshot(),animations:this.animations.snapshot(),physics:this.physics.snapshot(),triggers:this.triggers.snapshot()}}
+ restore(v={}){this.actions.restore(v.actions??{});this.doors.restore(v.doors??this.doors.snapshot());this.entrances.restore(v.entrances??this.entrances.snapshot());this.interiorNavigation.restore(v.interiorNavigation??[]);this.animations.restore(v.animations??[]);this.physics.restore(v.physics??[]);this.triggers.restore(v.triggers??this.triggers.snapshot())}
+}
