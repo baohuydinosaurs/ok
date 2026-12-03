@@ -166,6 +166,151 @@ void ANIARNPCActivityStation::UpdateSeatedWaitingNPCs()
     }
 }
 
+AActor* ANIARNPCActivityStation::GetActiveCustomerSeatPoint() const
+{
+    ANIARNPCCharacter* Customer = ActiveNPC.Get();
+    if (!IsValid(Customer))
+    {
+        return nullptr;
+    }
+    const int32* SeatIndex = SeatedSeatAssignments.Find(TWeakObjectPtr<ANIARNPCCharacter>(Customer));
+    if (SeatIndex && WaitingSeatPoints.IsValidIndex(*SeatIndex) && IsValid(WaitingSeatPoints[*SeatIndex]))
+    {
+        return WaitingSeatPoints[*SeatIndex].Get();
+    }
+    return nullptr;
+}
+
+void ANIARNPCActivityStation::ReleaseActiveCustomerSeat()
+{
+    ANIARNPCCharacter* Customer = ActiveNPC.Get();
+    if (!IsValid(Customer))
+    {
+        return;
+    }
+    const TWeakObjectPtr<ANIARNPCCharacter> Key(Customer);
+    const int32* SeatIndex = SeatedSeatAssignments.Find(Key);
+    if (SeatIndex)
+    {
+        Customer->OnWaitingRoomSeatStateChanged(false, *SeatIndex);
+    }
+    SeatedSeatAssignments.Remove(Key);
+    SeatedNPCs.RemoveAll([Customer](const TWeakObjectPtr<ANIARNPCCharacter>& Entry)
+    {
+        return Entry.Get() == Customer;
+    });
+}
+
+void ANIARNPCActivityStation::StartWaiterWorkflow()
+{
+    if (!bEnableWaiterDelivery || !IsValid(AssignedWaiter) || !IsValid(KitchenPoint) || !GetActiveCustomerSeatPoint())
+    {
+        WaiterStage = ENIARWaiterStage::Disabled;
+        return;
+    }
+    WaiterStage = ENIARWaiterStage::MoveToCustomer;
+    WaiterStageSecondsRemaining = 0.0f;
+    bWaiterMoveRequested = false;
+    bServiceInProgress = true;
+}
+
+void ANIARNPCActivityStation::TickWaiterWorkflow(float DeltaSeconds)
+{
+    if (!IsValid(ActiveNPC.Get()) || !IsValid(AssignedWaiter) || !IsValid(KitchenPoint))
+    {
+        return;
+    }
+    AAIController* WaiterAI = Cast<AAIController>(AssignedWaiter->GetController());
+    if (!WaiterAI)
+    {
+        return;
+    }
+
+    AActor* SeatPoint = GetActiveCustomerSeatPoint();
+    const FVector CustomerLocation = SeatPoint ? SeatPoint->GetActorLocation() : ActiveNPC->GetActorLocation();
+    const FVector KitchenLocation = KitchenPoint->GetActorLocation();
+
+    switch (WaiterStage)
+    {
+    case ENIARWaiterStage::MoveToCustomer:
+        if (!bWaiterMoveRequested)
+        {
+            WaiterAI->MoveToLocation(CustomerLocation, 90.0f, true, true, true, false, nullptr, true);
+            bWaiterMoveRequested = true;
+        }
+        if (FVector::DistSquared2D(AssignedWaiter->GetActorLocation(), CustomerLocation) <= FMath::Square(110.0f))
+        {
+            WaiterStage = ENIARWaiterStage::TakeOrder;
+            WaiterStageSecondsRemaining = FMath::Max(0.1f, OrderTakingSeconds);
+            bWaiterMoveRequested = false;
+        }
+        break;
+
+    case ENIARWaiterStage::TakeOrder:
+        WaiterStageSecondsRemaining -= DeltaSeconds;
+        if (WaiterStageSecondsRemaining <= 0.0f)
+        {
+            WaiterStage = ENIARWaiterStage::MoveToKitchen;
+            bWaiterMoveRequested = false;
+        }
+        break;
+
+    case ENIARWaiterStage::MoveToKitchen:
+        if (!bWaiterMoveRequested)
+        {
+            WaiterAI->MoveToLocation(KitchenLocation, 90.0f, true, true, true, false, nullptr, true);
+            bWaiterMoveRequested = true;
+        }
+        if (FVector::DistSquared2D(AssignedWaiter->GetActorLocation(), KitchenLocation) <= FMath::Square(110.0f))
+        {
+            WaiterStage = ENIARWaiterStage::PrepareFood;
+            WaiterStageSecondsRemaining = FMath::Max(0.1f, FoodPreparationSeconds);
+            bWaiterMoveRequested = false;
+        }
+        break;
+
+    case ENIARWaiterStage::PrepareFood:
+        WaiterStageSecondsRemaining -= DeltaSeconds;
+        if (WaiterStageSecondsRemaining <= 0.0f)
+        {
+            WaiterStage = ENIARWaiterStage::ReturnToCustomer;
+            bWaiterMoveRequested = false;
+        }
+        break;
+
+    case ENIARWaiterStage::ReturnToCustomer:
+        if (!bWaiterMoveRequested)
+        {
+            WaiterAI->MoveToLocation(CustomerLocation, 90.0f, true, true, true, false, nullptr, true);
+            bWaiterMoveRequested = true;
+        }
+        if (FVector::DistSquared2D(AssignedWaiter->GetActorLocation(), CustomerLocation) <= FMath::Square(110.0f))
+        {
+            WaiterStage = ENIARWaiterStage::DeliverFood;
+            WaiterStageSecondsRemaining = FMath::Max(0.1f, FoodDeliverySeconds);
+            bWaiterMoveRequested = false;
+        }
+        break;
+
+    case ENIARWaiterStage::DeliverFood:
+        WaiterStageSecondsRemaining -= DeltaSeconds;
+        if (WaiterStageSecondsRemaining <= 0.0f)
+        {
+            CompleteRestaurantDelivery();
+        }
+        break;
+
+    default:
+        break;
+    }
+}
+
+void ANIARNPCActivityStation::CompleteRestaurantDelivery()
+{
+    WaiterStage = ENIARWaiterStage::Disabled;
+    CompleteActiveService();
+}
+
 void ANIARNPCActivityStation::MoveActiveNPCToServicePoint()
 {
     ANIARNPCCharacter* NPC = ActiveNPC.Get();
@@ -201,8 +346,15 @@ void ANIARNPCActivityStation::Tick(float DeltaSeconds)
             if (Next.IsValid() && (StockCount < 0 || StockCount > 0))
             {
                 ActiveNPC = Next;
-                RemoveFromSeatedList(Next.Get(), true);
-                MoveActiveNPCToServicePoint();
+                if (bEnableWaiterDelivery)
+                {
+                    StartWaiterWorkflow();
+                }
+                else
+                {
+                    RemoveFromSeatedList(Next.Get(), true);
+                    MoveActiveNPCToServicePoint();
+                }
                 UpdateQueuePositions();
             }
         }
@@ -211,6 +363,11 @@ void ANIARNPCActivityStation::Tick(float DeltaSeconds)
     ANIARNPCCharacter* NPC = ActiveNPC.Get();
     if (!IsValid(NPC))
     {
+        return;
+    }
+    if (bEnableWaiterDelivery && WaiterStage != ENIARWaiterStage::Disabled)
+    {
+        TickWaiterWorkflow(DeltaSeconds);
         return;
     }
     if (StockCount == 0)
@@ -247,6 +404,10 @@ void ANIARNPCActivityStation::Tick(float DeltaSeconds)
 void ANIARNPCActivityStation::CompleteActiveService()
 {
     ANIARNPCCharacter* NPC = ActiveNPC.Get();
+    if (bEnableWaiterDelivery && IsValid(NPC))
+    {
+        ReleaseActiveCustomerSeat();
+    }
     ActiveNPC.Reset();
     ServiceSecondsRemaining = 0.0f;
     bServiceInProgress = false;
