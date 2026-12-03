@@ -76,6 +76,10 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | World social event log subsystem | IMPLEMENTED, NOT COMPILED |
 | Dialogue topic definition data asset | IMPLEMENTED, NOT COMPILED |
 | NPC conversation lifecycle component | IMPLEMENTED, NOT COMPILED |
+| Android browser runtime core (10 JavaScript modules) | IMPLEMENTED, NOT DEVICE-TESTED |
+| Mobile-first browser simulation interface | IMPLEMENTED, NOT DEVICE-TESTED |
+| Local browser save/load prototype | IMPLEMENTED, NOT DEVICE-TESTED |
+| Full playable NIAR MINE browser game | NOT IMPLEMENTED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
@@ -470,8 +474,35 @@ Ten independent native UE5 modules have been added for the social simulation lay
 
 The NPC base character now creates the social profile, relationship, memory, emotion, habit, family and conversation components by default, in addition to its existing identity, needs, schedule, navigation and employment components.
 
-**Development workflow constraint:** The owner currently has Android only. Continue using browser-accessible GitHub/web workflows and source-level changes that can be reviewed from Android. Do not require a desktop PC, local Unreal Editor, local terminal or paid build service. Do not claim a native UE5 build, web build, APK or playable test unless a real build/test environment has actually run it. The current repository remains a native UE5 Android project source tree; browser editing is not itself a web-game conversion.
+**Development workflow constraint:** The owner currently has Android only. Continue using browser-accessible GitHub/web workflows and source-level changes that can be reviewed from Android. Do not require a desktop PC, local Unreal Editor, local terminal or paid build service. Do not claim a native UE5 build, web build, APK or playable test unless a real build/test environment has actually run it. The repository now contains a separate browser-first runtime under web/niar/. The native UE5 C++ tree is retained as a separate technical/reference foundation and is not a claim that a web build exists.
 
 ### Limits and verification
 
 The ten modules and NPC integration are **IMPLEMENTED as source, NOT COMPILED**. Social components are not yet connected to the existing SaveGame serializer, dialogue UI, animation/face rig, NPC utility AI, world event triggers or a complete relationship graph. The event definition's affinity/trust deltas are metadata only; callers must explicitly apply them through relationship APIs.
+
+
+## Android browser runtime: first web implementation
+
+**Owner workflow correction:** Development is performed with an Android phone and browser-based tools. The immediate runnable target is a browser game/runtime, not a workflow that requires a desktop Unreal Editor. The earlier native UE5 C++ source is retained as a separate technical/reference foundation; it is not the current phone-side build path.
+
+A standalone browser prototype is available in `web/niar/`:
+
+- `index.html` — mobile-first Vietnamese interface with responsive layout and touch controls.
+- `app.js` — demo population, UI rendering, simulation loop, NPC actions and save/load controls.
+- `styles.css` — responsive dark UI designed for phone screens.
+- `core/EventBus.js` — lightweight event subscription and dispatch.
+- `core/SimulationClock.js` — deterministic in-game day/time and adjustable simulation speed.
+- `core/EntityRegistry.js` — runtime entity registry with snapshot/restore.
+- `npc/NeedsSystem.js` — deterministic hunger, thirst, energy, social and hygiene changes.
+- `npc/ScheduleSystem.js` — daily activity selection from simulation time and employment.
+- `npc/RelationshipGraph.js` — pairwise affinity/trust values and relationship type.
+- `npc/MemoryStore.js` — bounded episodic memory records.
+- `npc/UtilityBrain.js` — local utility scoring and simple autonomous need recovery.
+- `persistence/LocalSaveStore.js` — versioned browser localStorage persistence.
+- `world/WorldRuntime.js` — composition root connecting the ten runtime modules.
+
+### How to open from Android
+
+Open the repository's `web/niar/index.html` in GitHub and use the Raw view only for source inspection; for execution, publish the repository through GitHub Pages with the site root configured to the repository root, then open the path `/web/niar/` on the Android browser. No build step or package installation is required for this vanilla JavaScript prototype.
+
+The prototype demonstrates the runtime architecture, not the full NIAR MINE world. It currently has a small sample population, needs/schedule simulation, basic autonomous self-care actions and device-local saving. It does not yet contain the tower, 3D world, complete NPC AI, full dialogue, multiplayer, server sync, or production assets. Browser runtime source is **IMPLEMENTED, NOT YET VERIFIED ON A LIVE ANDROID DEVICE**.
