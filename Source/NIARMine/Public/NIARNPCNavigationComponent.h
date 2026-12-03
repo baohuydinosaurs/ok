@@ -25,4 +25,6 @@ private:
     float AcceptanceRadius = 120.0f;
     UPROPERTY(VisibleInstanceOnly, Category="NIAR|NPC|Navigation")
     bool bHasActivityDestination = false;
+
+    FName CurrentDestinationTag = NAME_None;
 };
