@@ -26,10 +26,10 @@ function drawWorldMap(){
  const colors={grass:"#476b4d",road:"#65717b",water:"#28617c",sand:"#b79c66",forest:"#28583f",concrete:"#78818a",park:"#56835c"};
  for(const tile of world.tileGrid.all()){const x=ox+tile.x*cell,y=oy+tile.y*cell;if(x+cell<0||y+cell<0||x>w||y>h)continue;ctx.fillStyle=colors[tile.terrain]||"#476b4d";ctx.fillRect(x,y,cell-1,cell-1)}
  for(const obj of world.mapObjects.all()){const x=ox+(obj.x+.5)*cell,y=oy+(obj.y+.5)*cell;ctx.fillStyle=obj.type==="building"?"#e0b76c":"#a7d18a";ctx.beginPath();ctx.arc(x,y,Math.max(4,cell*.28),0,Math.PI*2);ctx.fill();ctx.fillStyle="#f3f5f7";ctx.font="11px sans-serif";ctx.fillText(obj.name,x+cell*.3,y-4)}
- for(const npc of world.entities.all().filter(n=>n.kind==="npc")){const p=npc.position??{x:0,y:0},x=ox+(p.x+.5)*cell,y=oy+(p.y+.5)*cell;ctx.fillStyle="#f0d66c";ctx.beginPath();ctx.arc(x,y,Math.max(4,cell*.19),0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.fillText(npc.name,x+7,y-7)}
+ for(const npc of world.entities.all().filter(n=>n.kind==="npc")){const p=npc.position??{x:0,y:0},x=ox+(p.x+.5)*cell,y=oy+(p.y+.5)*cell;const anim=world.simulation.animation.get(npc.id);ctx.fillStyle=anim.state==="walking"?"#8ee8e0":"#f0d66c";ctx.beginPath();ctx.arc(x,y,Math.max(4,cell*(anim.state==="walking"?.22:.19)),0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.fillText(npc.name,x+7,y-7)}
  if(selectedMapPath.length){ctx.strokeStyle="#ffe18a";ctx.lineWidth=3;ctx.beginPath();selectedMapPath.forEach((p,i)=>{const x=ox+(p.x+.5)*cell,y=oy+(p.y+.5)*cell;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.stroke()}
  const selected=world.mapInteraction.getSelection();if(selected){ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(ox+selected.x*cell,oy+selected.y*cell,cell,cell)}
- $("#map-status").textContent="24 × 16 ô · "+world.mapObjects.all().length+" vật thể · "+world.tileGrid.all().filter(t=>t.terrain==="road").length+" ô đường · "+world.streaming.loaded.size+" ô đang tải"+(selected?" · Đang chọn ô "+selected.x+","+selected.y:"");
+ const moving=world.entities.all().filter(n=>n.kind==="npc"&&world.simulation.navigation.get(n.id)?.status==="moving").length;$("#map-status").textContent="24 × 16 ô · "+world.mapObjects.all().length+" vật thể · "+world.tileGrid.all().filter(t=>t.terrain==="road").length+" ô đường · "+moving+" NPC đang đi · "+world.streaming.loaded.size+" ô đang tải"+(selected?" · Đang chọn ô "+selected.x+","+selected.y:"");
 }
 function render(){
  $("#clock").textContent=world.clock.label;
@@ -119,6 +119,7 @@ $("#map-zoom-in").addEventListener("click",()=>{world.zoomMap(1.2,{x:360,y:240})
 $("#map-zoom-out").addEventListener("click",()=>{world.zoomMap(.83,{x:360,y:240});drawWorldMap()});
 $("#map-reset").addEventListener("click",()=>{world.camera.center(12,12);world.camera.restore({x:12,y:12,zoom:1});world.mapDirector.update();selectedMapPath=[];drawWorldMap()});
 $("#map-path").addEventListener("click",()=>{selectedMapPath=world.findMapPath({x:1,y:7},{x:12,y:6});$("#notice").textContent=selectedMapPath.length?"Đã tìm thấy đường đi gồm "+selectedMapPath.length+" ô.":"Không tìm thấy đường đi tới quảng trường.";drawWorldMap()});
+$("#map-move-npc").addEventListener("click",()=>{const p=world.mapInteraction.getSelection();if(!p){$("#notice").textContent="Hãy chạm chọn một ô bản đồ trước.";return}const nearest=world.simulation.spatial.nearby(p.x,p.y,100)[0];const result=nearest&&world.moveNPCToTile(nearest.id,p.x,p.y);$("#notice").textContent=result?"Đã giao "+(world.entities.get(nearest.id)?.name??"NPC")+" di chuyển tới ô "+p.x+","+p.y+".":"Không tìm được đường đi tới ô này.";drawWorldMap()});
 const weatherCycle=["clear","cloudy","rain","storm","fog","heatwave"];
 $("#environment-weather").addEventListener("click",()=>{const current=world.weather.state.type;const next=weatherCycle[(weatherCycle.indexOf(current)+1)%weatherCycle.length];world.setWeather(next);$("#notice").textContent="Đã đổi thời tiết thành "+next+".";render()});
 
