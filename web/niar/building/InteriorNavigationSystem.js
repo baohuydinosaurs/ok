@@ -1,0 +1,9 @@
+export class InteriorNavigationSystem {
+ constructor(interiors,furniture){this.interiors=interiors;this.furniture=furniture;this.routes=new Map()}
+ find(roomId,start,goal){const room=this.interiors.get(roomId);if(!room)return [];const width=room.width??8,height=room.height??6,key=p=>p.x+","+p.y,blocked=(x,y)=>x<0||y<0||x>=width||y>=height||this.furniture.inRoom(roomId).some(f=>Math.round(f.x)===x&&Math.round(f.y)===y);const open=[{...start,g:0}],came=new Map(),cost=new Map([[key(start),0]]);while(open.length){open.sort((a,b)=>a.g+Math.abs(a.x-goal.x)+Math.abs(a.y-goal.y)-(b.g+Math.abs(b.x-goal.x)+Math.abs(b.y-goal.y)));const cur=open.shift(),k=key(cur);if(cur.x===goal.x&&cur.y===goal.y){const out=[{x:cur.x,y:cur.y}];let q=k;while(came.has(q)){q=came.get(q);const [x,y]=q.split(",").map(Number);out.push({x,y})}return out.reverse()}for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=cur.x+dx,y=cur.y+dy,nk=key({x,y}),g=cur.g+1;if(blocked(x,y)||g>=(cost.get(nk)??Infinity))continue;cost.set(nk,g);came.set(nk,k);open.push({x,y,g})}}return []}
+ setRoute(npcId,roomId,path){if(!path?.length)return false;this.routes.set(npcId,{roomId,path:path.map(p=>({...p})),index:0});return this.get(npcId)}
+ advance(npcId){const r=this.routes.get(npcId);if(!r)return false;r.index++;if(r.index>=r.path.length){this.routes.delete(npcId);return true}return this.get(npcId)}
+ get(npcId){const r=this.routes.get(npcId);return r?{roomId:r.roomId,path:r.path.map(p=>({...p})),index:r.index}:null}
+ snapshot(){return [...this.routes.entries()].map(([id,r])=>[id,{...r,path:r.path.map(p=>({...p}))}])}
+ restore(rows=[]){this.routes=new Map(rows.map(([id,r])=>[id,{...r,path:r.path.map(p=>({...p}))}]))}
+}
