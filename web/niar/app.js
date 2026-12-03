@@ -31,6 +31,14 @@ function drawWorldMap(){
  const selected=world.mapInteraction.getSelection();if(selected){ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(ox+selected.x*cell,oy+selected.y*cell,cell,cell)}
  const moving=world.entities.all().filter(n=>n.kind==="npc"&&world.simulation.navigation.get(n.id)?.status==="moving").length;$("#map-status").textContent="24 × 16 ô · "+world.mapObjects.all().length+" vật thể · "+world.tileGrid.all().filter(t=>t.terrain==="road").length+" ô đường · "+moving+" NPC đang đi · "+world.streaming.loaded.size+" ô đang tải"+(selected?" · Đang chọn ô "+selected.x+","+selected.y:"");
 }
+function drawInteriorRoom(){
+ const canvas=$("#interior-map");if(!canvas)return;const ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height,cols=8,rows=6,cw=w/cols,ch=h/rows;ctx.clearRect(0,0,w,h);ctx.fillStyle="#17232b";ctx.fillRect(0,0,w,h);
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){ctx.fillStyle=(x+y)%2?"#9b8062":"#a88d6c";ctx.fillRect(x*cw+1,y*ch+1,cw-2,ch-2)}
+ ctx.strokeStyle="#e2cba7";ctx.lineWidth=9;ctx.strokeRect(4,4,w-8,h-8);
+ const furniture=world.furniture.inRoom("room-home-living");for(const item of furniture){const x=item.x*cw,y=item.y*ch;ctx.fillStyle=item.type==="sofa"?"#476b79":"#78624b";ctx.fillRect(x+3,y+3,cw-6,ch-6);ctx.fillStyle="#fff";ctx.font="12px sans-serif";ctx.fillText(item.name,x+5,y+ch*.65)}
+ const residents=world.entities.all().filter(n=>n.kind==="npc"&&n.location?.type==="interior"&&n.location.roomId==="room-home-living");for(const npc of residents){const p=npc.interiorPosition??{x:0,y:0},x=(p.x+.5)*cw,y=(p.y+.5)*ch;ctx.fillStyle="#8ee8e0";ctx.beginPath();ctx.arc(x,y,Math.min(cw,ch)*.2,0,Math.PI*2);ctx.fill();ctx.fillStyle="#101923";ctx.font="bold 11px sans-serif";ctx.fillText(npc.name,x+7,y-6)}
+ $("#interior-overview").textContent="Phòng khách 8 × 6 ô · "+furniture.length+" món nội thất · "+residents.length+" cư dân bên trong · Cửa "+(world.activities.doors.get("door-home-a")?.open?"đang mở":"đang đóng");
+}
 function render(){
  $("#clock").textContent=world.clock.label;
  $("#population").textContent=world.entities.all().filter(n=>n.kind==="npc").length;
@@ -60,7 +68,7 @@ function render(){
 
 
  $("#speed").value=String(world.clock.speed);
- drawWorldMap();
+ drawWorldMap();drawInteriorRoom();
  const host=$("#people");host.replaceChildren();
  for(const npc of world.entities.all().filter(n=>n.kind==="npc")){
   const card=document.createElement("article");card.className="person";
