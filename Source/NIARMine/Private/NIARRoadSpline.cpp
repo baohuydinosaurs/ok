@@ -38,6 +38,7 @@ void ANIARRoadSpline::ClearGeneratedRoad()
     {
         if (Component && Component->ComponentHasTag(FName(GeneratedTag)))
         {
+            RemoveInstanceComponent(Component);
             Component->DestroyComponent();
         }
     }
