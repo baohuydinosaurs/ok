@@ -246,3 +246,22 @@ Assign authored static meshes for the road and sidewalk. Each strip mesh should 
 ### Current scope and limitations
 
 This is a geometry-authoring foundation, not a complete traffic or street system. It does not generate junction topology, intersections, lane markings, crosswalks, curbs, drainage, sidewalks ramps, street furniture, road signs, traffic lights, vehicle lanes, pedestrian navigation, or city blocks. Those should be authored as dedicated modular assets/systems rather than baked into one generic mesh. UE compilation, editor construction, collision, Android performance, and visual quality have not been tested. Apply the same high-detail source-art standard to roads and streets outside the tower as to tower grounds and interiors.
+
+
+## Spline-based street landscape and instanced props (source implemented, UE validation pending)
+
+Added `ANIARStreetLandscape`, a reusable spline authoring actor for distributing street trees, shrubs, flower planters, benches, lamps, bollards, and other modular props along campus paths and city streets. Each configurable `FNIARStreetPropLayer` defines its own Static Mesh, spacing, signed lateral offset from the spline, longitudinal/lateral jitter, scale range, yaw range, deterministic seed offset, spline alignment, and shadow setting. Instances are grouped into Hierarchical Instanced Static Mesh Components per layer to reduce component overhead for repeated props.
+
+### Suggested layer setup
+
+- Trees: wide spacing, offset behind the sidewalk edge, larger scale variation kept subtle.
+- Shrubs/planters: medium spacing and smaller lateral jitter.
+- Streetlights: regular spacing, low yaw variation, fixed scale.
+- Benches/bins/bollards: authored offsets near pedestrian areas, with collision enabled only where needed.
+- Flower beds: use dedicated modular meshes and denser spacing in plazas, not blindly along every road.
+
+Edit the actor spline to follow the intended sidewalk/path alignment, then add one or more prop layers and assign the corresponding authored meshes. The same deterministic random seed produces repeatable placement when the spline and layer settings do not change. Use separate actors/layers for opposite sides or distinct planting palettes when their rhythm differs.
+
+### Scope and limitations
+
+This actor places authored meshes; it does not generate trees, foliage, flowers, street furniture, terrain, landscape materials, or lighting assets. It does not perform terrain projection, slope/ground collision sampling, obstacle avoidance, utility clearance, intersection-aware placement, procedural biome selection, growth simulation, or seasonal changes. It should be placed along a prepared spline on a reasonably level surface until terrain-aware placement is added. UE compilation, editor reconstruction, visual review, collision, and Android performance have not been tested. Do not describe this source utility as completed city scenery or as a production-ready vegetation system.
