@@ -113,3 +113,16 @@ Activity stations now process arriving NPCs through a first-in, first-out queue:
 - The station exposes `GetWaitingCount()` for UI/Blueprint display.
 
 This is a simple logical queue. It does not yet move waiting NPCs into physical queue slots, display queue UI, persist queue/stock state, or handle multiplayer replication. The service timer uses real game-world seconds and therefore follows normal game pause/time-dilation behavior. UE compilation and runtime remain unverified.
+
+## Physical NPC queue positioning (source implemented, runtime unverified)
+
+The station now assigns world-space queue positions behind its service point:
+- `QueueSpacing` controls the distance between queue positions (default 110 Unreal units / cm).
+- Waiting NPCs receive AI `MoveToLocation` requests for their FIFO slot, aligned behind the station along its local forward axis.
+- When the active customer finishes, the next NPC is promoted and routed to the station's service point.
+- The service timer starts only after the active NPC is within the station's arrival radius.
+- When the queue advances, remaining waiting NPCs are re-issued their updated slot destinations.
+
+Level setup: orient the station so its local forward axis points toward the approach/front of the service point. Leave navigable floor space behind it for queue slots and ensure the NavMesh covers both the service point and every queue position. Adjust `QueueSpacing` for the NPC capsule size and environment.
+
+Limitations: queue positions are computed from the station transform, not authored slot actors; there is no collision-aware slot reservation across different stations, queue animation, visible queue markers, or save persistence yet. If the NavMesh does not cover a slot, AI path requests may fail. UE compilation and runtime remain unverified.
