@@ -880,3 +880,31 @@ The browser UI now lets a resident walk to the sample apartment entrance, enter 
 - Trigger zones currently observe outdoor world positions; interior-specific trigger logic is still basic.
 - The action queue and animation controller are foundations; most resident activities are still explicit UI actions rather than a fully autonomous action planner.
 - JavaScript syntax and integration structure were checked. This does **NOT** establish live browser execution, Android device testing or GitHub Pages deployment.
+
+
+## Android web runtime: autonomous NPC intelligence and life simulation batch
+
+Ten new modules add a rule-based autonomy layer:
+
+1. **NPCGoalSystem** — stores active, completed and cancelled resident goals with priorities.
+2. **NPCDecisionSystem** — scores possible actions using needs, personality, emotions, time context and recent memories.
+3. **NPCPersonalitySystem** — stores six bounded personality traits per resident.
+4. **NPCEmotionSystem** — tracks happiness, stress, anger, sadness and confidence with gradual changes.
+5. **NPCRoutinePlanner** — derives a simple daily routine from the simulation clock and employment status.
+6. **NPCActivityPlanner** — translates selected decisions into local activity and needs updates.
+7. **NPCMemoryRecallSystem** — searches recent memories by keyword and importance.
+8. **NPCConflictSystem** — detects close-range conflict conditions when nearby residents are highly stressed.
+9. **NPCAutonomySystem** — periodically makes decisions for residents while respecting simulation time and its enabled state.
+10. **LifeSimulationDirector** — coordinates the systems and persists goals, traits, emotions, routines, conflict cooldowns and autonomy state.
+
+The runtime now runs the life director during simulation frames. The UI exposes an autonomy on/off control and a goal-creation action, and resident cards display a compact mood, stress, sociability and active-goal summary. New state is included in local save/load. Existing residents receive default personality and emotion profiles automatically.
+
+### Limits and status
+
+- This is a deterministic, rule-based decision system, not a trained language model or human-level AI.
+- Personality traits currently influence decision scores but do not yet produce deep dialogue style, long-term personality growth or complex social consequences.
+- Routine planning is a simple time-of-day template; it does not yet dispatch residents through complete work, commute, home and leisure itineraries.
+- Autonomous self-care currently adjusts needs locally. It does not yet require the NPC to find a sink, kitchen, bed or other physical resource.
+- Goal completion is action-based and simplified; long-running multi-step goals and dependency graphs are not implemented.
+- Emotion and conflict values are illustrative simulation variables, not psychological assessments.
+- JavaScript syntax and integration structure were checked. This does **NOT** establish live browser execution, Android device testing or GitHub Pages deployment.
