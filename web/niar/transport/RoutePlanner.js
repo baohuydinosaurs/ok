@@ -1,0 +1,5 @@
+export class RoutePlanner{
+ #edges=new Map();
+ connect(a,b,distance,mode="road"){if(!a||!b||!Number.isFinite(distance)||distance<=0)return false;for(const [from,to] of [[a,b],[b,a]]){if(!this.#edges.has(from))this.#edges.set(from,[]);this.#edges.get(from).push({to,distance,mode})}return true}
+ plan(start,goal){if(start===goal)return {nodes:[start],distance:0};const dist=new Map([[start,0]]),prev=new Map(),unseen=new Set(this.#edges.keys());unseen.add(goal);while(unseen.size){let current=null,best=Infinity;for(const n of unseen)if((dist.get(n)??Infinity)<best){best=dist.get(n);current=n}if(current===null)break;unseen.delete(current);if(current===goal)break;for(const e of this.#edges.get(current)??[]){const next=best+e.distance;if(next<(dist.get(e.to)??Infinity)){dist.set(e.to,next);prev.set(e.to,current);unseen.add(e.to)}}}if(!dist.has(goal))return null;const nodes=[goal];while(nodes[0]!==start){const p=prev.get(nodes[0]);if(!p)return null;nodes.unshift(p)}return {nodes,distance:dist.get(goal)}}
+}
