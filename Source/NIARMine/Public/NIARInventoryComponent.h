@@ -37,7 +37,7 @@ public:
     int32 GetItemCount(FName ItemId) const;
 
     UFUNCTION(BlueprintPure, Category="NIAR|Inventory")
-    const TArray<FNIARInventoryEntry>& GetEntries() const { return Entries; }
+    TArray<FNIARInventoryEntry> GetEntries() const { return Entries; }
 
     UPROPERTY(BlueprintAssignable, Category="NIAR|Inventory")
     FNIARInventoryChanged OnInventoryChanged;
