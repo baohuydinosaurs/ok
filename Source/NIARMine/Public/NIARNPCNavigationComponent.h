@@ -30,4 +30,5 @@ private:
     bool bHasActivityDestination = false;
 
     FName CurrentDestinationTag = NAME_None;
+    TWeakObjectPtr<AActor> CurrentDestinationActor;
 };
