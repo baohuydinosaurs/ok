@@ -39,7 +39,7 @@ void UNIARNPCNavigationComponent::CompleteDestinationActivity(){
  else if(CurrentDestinationTag==TEXT("NIAR_Hygiene")) N->ApplyNeedRecovery(0,0,0,0,55);
  else if(CurrentDestinationTag==TEXT("NIAR_Socializing")) N->ApplyNeedRecovery(0,0,0,40,0);
  else if(CurrentDestinationTag==TEXT("NIAR_Exercising")) N->ApplyNeedRecovery(0,-8,-8,0,0);
- bHasActivityDestination=false;
+ bHasActivityDestination=true;
  RefreshActivityDestination();
 }
 FName UNIARNPCNavigationComponent::GetNeedDrivenDestinationTag(const UNIARNPCNeedsComponent* N) const{
