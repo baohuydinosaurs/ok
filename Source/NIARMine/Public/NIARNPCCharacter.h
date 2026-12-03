@@ -1,0 +1,51 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "NIARNPCCharacter.generated.h"
+
+class UNIARNPCScheduleComponent;
+
+/** Base human NPC. Identity constraints are enforced in native code. */
+UCLASS()
+class NIARMINE_API ANIARNPCCharacter : public ACharacter
+{
+    GENERATED_BODY()
+
+public:
+    ANIARNPCCharacter();
+
+    virtual void OnConstruction(const FTransform& Transform) override;
+    virtual void BeginPlay() override;
+
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Identity")
+    int32 GetAge() const { return Age; }
+
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Identity")
+    float GetHeightMeters() const { return HeightMeters; }
+
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Identity")
+    FText GetDisplayName() const { return DisplayName; }
+
+    UFUNCTION(BlueprintCallable, Category="NIAR|NPC|Identity")
+    void SetIdentity(FText NewDisplayName, int32 NewAge, float NewHeightMeters);
+
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC")
+    UNIARNPCScheduleComponent* GetScheduleComponent() const { return ScheduleComponent; }
+
+protected:
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Identity")
+    FText DisplayName;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Identity", meta=(ClampMin="25", ClampMax="50"))
+    int32 Age = 25;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Identity", meta=(ClampMin="1.681", ClampMax="2.5", Units="m"))
+    float HeightMeters = 1.72f;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC")
+    TObjectPtr<UNIARNPCScheduleComponent> ScheduleComponent;
+
+private:
+    void ApplyValidatedIdentity();
+};
