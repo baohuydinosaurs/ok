@@ -34,8 +34,8 @@ void ANIARWorldZone::BeginPlay()
 void ANIARWorldZone::HandleZoneBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
     UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-    if (OtherActor && OtherActor->IsA<APawn>() && OtherActor->GetInstigatorController() &&
-        OtherActor->GetInstigatorController()->IsPlayerController())
+    const APawn* Pawn = Cast<APawn>(OtherActor);
+    if (Pawn && Pawn->IsPlayerControlled())
     {
         OnPlayerEnteredZone(OtherActor);
     }
@@ -44,8 +44,8 @@ void ANIARWorldZone::HandleZoneBeginOverlap(UPrimitiveComponent* OverlappedCompo
 void ANIARWorldZone::HandleZoneEndOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
     UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
 {
-    if (OtherActor && OtherActor->IsA<APawn>() && OtherActor->GetInstigatorController() &&
-        OtherActor->GetInstigatorController()->IsPlayerController())
+    const APawn* Pawn = Cast<APawn>(OtherActor);
+    if (Pawn && Pawn->IsPlayerControlled())
     {
         OnPlayerExitedZone(OtherActor);
     }
@@ -77,9 +77,8 @@ void ANIARWorldZone::AddMinimumIssue(const TCHAR* Label, int32 Actual, int32 Req
 {
     if (Actual < Required)
     {
-        OutIssues.Add(FText::Format(
-            NSLOCTEXT("NIARMine", "WorldZoneMissingArt", "{0}: assigned {1}, minimum required {2}."),
-            FText::FromString(Label), FText::AsNumber(Actual), FText::AsNumber(Required)));
+        OutIssues.Add(FText::FromString(FString::Printf(
+            TEXT("%s: assigned %d, minimum required %d."), Label, Actual, Required)));
     }
 }
 
