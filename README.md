@@ -797,3 +797,31 @@ The demo seeds residential and commercial zones, two operational buildings, one 
 - Maintenance restores a simplified condition score; it does not consume resources or simulate contractors.
 - Zoning validation is a lightweight rule set, not a legal planning-code or geospatial parcel engine.
 - Modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. Syntax checks do not prove full browser integration, Android execution or GitHub Pages deployment.
+
+
+## Android web runtime: interactive world map batch
+
+Ten browser-native modules now provide the first interactive 2D map foundation:
+
+1. **WorldCoordinateSystem** — screen/world/tile coordinate conversion and distance helpers.
+2. **TileGridSystem** — editable tile grid with terrain, zone, water and walkability metadata.
+3. **TerrainSystem** — terrain painting and tile description.
+4. **ObjectPlacementSystem** — place/remove map objects with occupied-tile checks.
+5. **CameraController** — pan, zoom-at-point and camera state.
+6. **PathfindingSystem** — four-direction A* pathfinding across walkable tiles.
+7. **MapInteractionSystem** — inspect/select map tiles and interaction modes.
+8. **WorldMapSystem** — seed a small demonstration map with roads, water, park and objects.
+9. **WorldStreamingSystem** — track the tile window around the current camera.
+10. **WorldMapDirector** — update visible/loaded tile-window state.
+
+The runtime integrates map data with local save/restore. A responsive canvas is included in the mobile interface, with touch drag panning, tile selection, zoom controls and a sample route-finding action. It displays terrain colors, map objects and resident markers.
+
+### Limits and status
+
+- The current map is a small 24 × 16 tile demo, not a real geographic map or an unlimited procedural world.
+- Canvas drawing is a basic 2D visualization; there are no spritesheets, animation system, lighting, collision physics, building interiors or 3D rendering.
+- NPC markers are illustrative positions; NPCs do not yet autonomously navigate the map using A*.
+- Streaming tracks a logical tile window; it does not download assets or dynamically generate/unload large world chunks.
+- Pathfinding uses four-direction movement and simple blocked-tile checks; no diagonal movement, terrain costs, traffic rules or multi-agent avoidance.
+- Map objects and the building registry are separate data systems; they are not yet automatically synchronized.
+- Modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. Syntax checks do not prove full browser integration, Android execution or GitHub Pages deployment.
