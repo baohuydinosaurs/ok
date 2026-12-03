@@ -117,9 +117,9 @@ void ANIARNPCActivityStation::RemoveFromSeatedList(ANIARNPCCharacter* NPC, bool 
         const int32 PreviousSeatIndex = SeatIndex ? *SeatIndex : INDEX_NONE;
         SeatedNPCs.RemoveAt(RemovedIndex);
         SeatedSeatAssignments.Remove(TWeakObjectPtr<ANIARNPCCharacter>(NPC));
+        NPC->OnWaitingRoomSeatStateChanged(false, PreviousSeatIndex);
         if (bNotifyCalled)
         {
-            NPC->OnWaitingRoomSeatStateChanged(false, PreviousSeatIndex);
             OnNPCCalledToService(NPC);
         }
     }
