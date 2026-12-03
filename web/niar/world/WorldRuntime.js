@@ -24,6 +24,17 @@ import {MarketSystem} from "../economy/MarketSystem.js";
 import {ShoppingSystem} from "../economy/ShoppingSystem.js";
 import {UtilityBillingSystem} from "../economy/UtilityBillingSystem.js";
 import {DailyLifeDirector} from "./DailyLifeDirector.js";
+import {JobCatalog} from "../career/JobCatalog.js";
+import {SkillSystem} from "../career/SkillSystem.js";
+import {EmploymentSystem} from "../career/EmploymentSystem.js";
+import {WorkScheduleSystem} from "../career/WorkScheduleSystem.js";
+import {AttendanceSystem} from "../career/AttendanceSystem.js";
+import {PayrollSystem} from "../career/PayrollSystem.js";
+import {PerformanceSystem} from "../career/PerformanceSystem.js";
+import {PromotionSystem} from "../career/PromotionSystem.js";
+import {TrainingSystem} from "../career/TrainingSystem.js";
+import {RecruitmentSystem} from "../career/RecruitmentSystem.js";
+import {CareerDirector} from "./CareerDirector.js";
 import {BehaviorDirector} from "./BehaviorDirector.js";
 import {LocalSaveStore} from "../persistence/LocalSaveStore.js";
 
@@ -38,18 +49,21 @@ export class WorldRuntime {
     this.community=new CommunityGoalSystem(this.events);this.groups=new GroupActivitySystem(this.events);
     this.housing=new HousingSystem(this.events);this.households=new HouseholdSystem(this.events);this.chores=new HomeRoutineSystem(this.events);this.appointments=new AppointmentSystem(this.events);
     this.wallets=new NPCWalletSystem(this.events);this.budgets=new BudgetSystem();this.market=new MarketSystem(this.events);this.shopping=new ShoppingSystem();this.bills=new UtilityBillingSystem(this.events);
+    this.jobCatalog=new JobCatalog();this.skills=new SkillSystem();this.employment=new EmploymentSystem(this.events,this.jobCatalog,this.skills);this.workSchedule=new WorkScheduleSystem(this.events,this.employment);this.attendance=new AttendanceSystem(this.events);this.payroll=new PayrollSystem(this.events,this.wallets);this.performance=new PerformanceSystem(this.events);this.promotions=new PromotionSystem(this.events,this.employment,this.performance,this.skills);this.training=new TrainingSystem(this.events,this.skills);this.recruitment=new RecruitmentSystem(this.events,this.employment,this.skills,this.jobCatalog);
+
     this.dailyLife=new DailyLifeDirector({clock:this.clock,entities:this.entities,housing:this.housing,households:this.households,chores:this.chores,appointments:this.appointments,wallets:this.wallets,budgets:this.budgets,market:this.market,shopping:this.shopping,bills:this.bills,events:this.events});
     this.behavior=new BehaviorDirector({registry:this.entities,perception:this.perception,planner:this.planner,interactions:this.interactions,conversations:this.conversations,events:this.events,clock:this.clock,relationships:this.relationships,needs:this.needs,memories:this.memories,brain:this.brain});
+    this.career=new CareerDirector({clock:this.clock,entities:this.entities,employment:this.employment,schedule:this.workSchedule,attendance:this.attendance,payroll:this.payroll,performance:this.performance,promotions:this.promotions,training:this.training,events:this.events});
     this.saves=new LocalSaveStore();this.lastMinute=-1;
     this.community.create({id:"campus-welcome",title:"Chào đón cư dân mới",description:"Cùng xây dựng một cộng đồng thân thiện.",target:12});
     this.housing.addHome({id:"home-a",name:"Căn hộ A-1204",capacity:3,rent:120});
     this.housing.addHome({id:"home-b",name:"Căn hộ B-0802",capacity:2,rent:95});
   }
-  initializeResident(npc){this.wallets.open(npc.id,npc.money??250);this.budgets.set(npc.id,{dailyLimit:100,food:40,housing:35,leisure:15});}
+  initializeResident(npc){this.wallets.open(npc.id,npc.money??250);this.skills.ensure(npc.id);this.budgets.set(npc.id,{dailyLimit:100,food:40,housing:35,leisure:15});}
   tick(seconds){
     const elapsed=this.clock.advance(seconds);
     if(elapsed){this.needs.tick(elapsed);const absolute=(this.clock.day-1)*1440+this.clock.minuteOfDay;if(absolute!==this.lastMinute){this.schedule.update(this.clock.minuteOfDay);this.lastMinute=absolute}this.events.emit("world:tick",{clock:this.clock.snapshot(),elapsed})}
-    this.dailyLife.tick();this.behavior.tick(seconds);
+    this.dailyLife.tick();this.career.tick();this.behavior.tick(seconds);
   }
   actForNPC(id){const npc=this.entities.get(id);if(!npc)return null;const action=this.brain.choose(npc);this.brain.execute(npc,action,this.needs);this.memories.remember(id,{tag:"autonomous_action",summary:`NPC tự chăm sóc: ${action}`,minute:(this.clock.day-1)*1440+this.clock.minuteOfDay});return action}
   meetNearest(id){
@@ -63,15 +77,15 @@ export class WorldRuntime {
   startConversation(aId,bId,topic="greeting"){const a=this.entities.get(aId),b=this.entities.get(bId);if(!a||!b)return null;return this.conversations.start(a,b,topic)}
   purchase(npcId,itemId,quantity=1){const item=this.market.get(itemId),order=this.market.purchase(itemId,quantity);if(!item||!order)return null;if(!this.wallets.debit(npcId,order.total,"shopping:"+itemId)){this.market.setStock(itemId,item.stock);return null}this.shopping.add(npcId,itemId,quantity);this.events.emit("shopping:completed",{npcId,...order});return order}
   createAppointment(npcId,title,minute,location="Khu sinh hoạt"){const id="appt-"+crypto.randomUUID();const offset=Math.max(0,Math.trunc(Number(minute)||0));const day=this.clock.day+Math.floor(offset/1440);return this.appointments.book({id,npcId,title,day,minute:offset%1440,location})}
-  save(){return this.saves.save({clock:this.clock.snapshot(),entities:this.entities.snapshot(),relationships:this.relationships.snapshot(),memories:this.memories.snapshot(),community:this.community.snapshot(),groups:this.groups.snapshot(),conversations:this.conversations.snapshot(),housing:this.housing.snapshot(),households:this.households.snapshot(),chores:this.chores.snapshot(),appointments:this.appointments.snapshot(),wallets:this.wallets.snapshot(),budgets:this.budgets.snapshot(),market:this.market.snapshot(),shopping:this.shopping.snapshot(),bills:this.bills.snapshot()})}
+  save(){return this.saves.save({clock:this.clock.snapshot(),entities:this.entities.snapshot(),relationships:this.relationships.snapshot(),memories:this.memories.snapshot(),community:this.community.snapshot(),groups:this.groups.snapshot(),conversations:this.conversations.snapshot(),housing:this.housing.snapshot(),households:this.households.snapshot(),chores:this.chores.snapshot(),appointments:this.appointments.snapshot(),wallets:this.wallets.snapshot(),budgets:this.budgets.snapshot(),market:this.market.snapshot(),shopping:this.shopping.snapshot(),bills:this.bills.snapshot(),skills:this.skills.snapshot(),employment:this.employment.snapshot(),attendance:this.attendance.snapshot(),payroll:this.payroll.snapshot(),performance:this.performance.snapshot(),training:this.training.snapshot(),applications:this.recruitment.snapshot(),career:this.career.snapshot()})}
   load(){
     const d=this.saves.load();if(!d)return false;
     this.clock.restore(d.clock);this.entities.restore(d.entities);this.relationships.restore(d.relationships);this.memories.restore(d.memories);
     this.community.restore(d.community??[]);if(!this.community.get("campus-welcome"))this.community.create({id:"campus-welcome",title:"Chào đón cư dân mới",description:"Cùng xây dựng một cộng đồng thân thiện.",target:12});
     this.groups.restore(d.groups??[]);this.conversations.restore(d.conversations??[]);
     this.housing.restore(d.housing??[]);if(!this.housing.all().length){this.housing.addHome({id:"home-a",name:"Căn hộ A-1204",capacity:3,rent:120});this.housing.addHome({id:"home-b",name:"Căn hộ B-0802",capacity:2,rent:95});}this.households.restore(d.households??[]);this.chores.restore(d.chores??[]);this.appointments.restore(d.appointments??[]);
-    this.wallets.restore(d.wallets??[]);this.budgets.restore(d.budgets??[]);this.market.restore(d.market??[]);this.shopping.restore(d.shopping??[]);this.bills.restore(d.bills??[]);
+    this.wallets.restore(d.wallets??[]);this.skills.restore(d.skills??[]);this.employment.restore(d.employment??[]);this.attendance.restore(d.attendance??[]);this.payroll.restore(d.payroll??[]);this.performance.restore(d.performance??[]);this.training.restore(d.training??[]);this.recruitment.restore(d.applications??[]);this.career.restore(d.career??{});this.budgets.restore(d.budgets??[]);this.market.restore(d.market??[]);this.shopping.restore(d.shopping??[]);this.bills.restore(d.bills??[]);
     for(const npc of this.entities.all().filter(n=>n.kind==="npc"))this.wallets.open(npc.id,npc.money??250);
-    this.lastMinute=(this.clock.day-1)*1440+this.clock.minuteOfDay;this.dailyLife.lastDay=this.clock.day;this.dailyLife.lastMinute=this.clock.minuteOfDay;this.events.emit("world:loaded",{});return true;
+    this.lastMinute=(this.clock.day-1)*1440+this.clock.minuteOfDay;this.dailyLife.lastDay=this.clock.day;this.dailyLife.lastMinute=this.clock.minuteOfDay;this.career.lastDay=this.clock.day;this.career.lastMinute=this.clock.minuteOfDay;this.events.emit("world:loaded",{});return true;
   }
 }
