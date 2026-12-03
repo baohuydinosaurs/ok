@@ -3,6 +3,13 @@
 #include "NIARNPCNeedsComponent.h"
 #include "NIARNPCNavigationComponent.h"
 #include "NIAREmployeeComponent.h"
+#include "NIARSocialProfileComponent.h"
+#include "NIARRelationshipComponent.h"
+#include "NIARMemoryComponent.h"
+#include "NIAREmotionComponent.h"
+#include "NIARHabitComponent.h"
+#include "NIARFamilyComponent.h"
+#include "NIARConversationComponent.h"
 #include "AIController.h"
 #include "Components/CapsuleComponent.h"
 
@@ -15,6 +22,13 @@ ANIARNPCCharacter::ANIARNPCCharacter()
     NeedsComponent = CreateDefaultSubobject<UNIARNPCNeedsComponent>(TEXT("NeedsComponent"));
     NavigationComponent = CreateDefaultSubobject<UNIARNPCNavigationComponent>(TEXT("NavigationComponent"));
     EmployeeComponent = CreateDefaultSubobject<UNIAREmployeeComponent>(TEXT("EmployeeComponent"));
+    SocialProfileComponent = CreateDefaultSubobject<UNIARSocialProfileComponent>(TEXT("SocialProfileComponent"));
+    RelationshipComponent = CreateDefaultSubobject<UNIARRelationshipComponent>(TEXT("RelationshipComponent"));
+    MemoryComponent = CreateDefaultSubobject<UNIARMemoryComponent>(TEXT("MemoryComponent"));
+    EmotionComponent = CreateDefaultSubobject<UNIAREmotionComponent>(TEXT("EmotionComponent"));
+    HabitComponent = CreateDefaultSubobject<UNIARHabitComponent>(TEXT("HabitComponent"));
+    FamilyComponent = CreateDefaultSubobject<UNIARFamilyComponent>(TEXT("FamilyComponent"));
+    ConversationComponent = CreateDefaultSubobject<UNIARConversationComponent>(TEXT("ConversationComponent"));
     PersistentId = FGuid::NewGuid();
 }
 
