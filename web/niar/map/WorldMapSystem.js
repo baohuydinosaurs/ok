@@ -1,0 +1,4 @@
+export class WorldMapSystem {
+ constructor({grid,terrain,objects,events}){Object.assign(this,{grid,terrain,objects,events})}
+ generateDemo(){this.grid.generate(24,16,(x,y)=>{let terrain="grass";if(y===7||y===8)terrain="road";if(x===17&&y>2&&y<14)terrain="water";if(x>2&&x<8&&y>2&&y<6)terrain="park";return {terrain,walkable:!["water","forest"].includes(terrain),zoneId:x<8?"zone-residential":x>15?"zone-central":"zone-commercial"}});this.objects.place({id:"map-building-home",type:"building",name:"Chung cư A",x:4,y:4});this.objects.place({id:"map-plaza",type:"building",name:"Trung tâm NIAR",x:12,y:4});this.objects.place({id:"map-park-tree",type:"tree",name:"Cây công viên",x:6,y:5});this.events?.emit("map:generated",{width:24,height:16});return {width:24,height:16}}
+}
