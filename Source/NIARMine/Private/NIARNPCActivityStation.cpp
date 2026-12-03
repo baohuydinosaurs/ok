@@ -2,6 +2,7 @@
 #include "NIARNPCCharacter.h"
 #include "NIARNPCNeedsComponent.h"
 #include "NIARNPCNavigationComponent.h"
+#include "NIARRestaurantKitchen.h"
 #include "AIController.h"
 #include "Components/SceneComponent.h"
 
@@ -208,6 +209,21 @@ void ANIARNPCActivityStation::SetWaiterStage(ENIARWaiterStage NewStage)
     OnRestaurantWaiterStageChanged(AssignedWaiter, ActiveNPC.Get(), static_cast<uint8>(WaiterStage));
 }
 
+bool ANIARNPCActivityStation::SelectActiveMenuItem()
+{
+    ActiveDishId = NAME_None;
+    ActiveMenuItem = FNIARRestaurantMenuItem();
+    if (MenuItems.Num() == 0) return true;
+    const FName RequestedDish = ChooseRestaurantDish(ActiveNPC.Get());
+    const FNIARRestaurantMenuItem* Selected = MenuItems.FindByPredicate(
+        [RequestedDish](const FNIARRestaurantMenuItem& Item) { return Item.DishId == RequestedDish; });
+    if (!Selected) Selected = &MenuItems[0];
+    if (Selected->DishId.IsNone()) return false;
+    ActiveMenuItem = *Selected;
+    ActiveDishId = Selected->DishId;
+    return true;
+}
+
 void ANIARNPCActivityStation::StartWaiterWorkflow()
 {
     if (!bEnableWaiterDelivery || !IsValid(AssignedWaiter) || !IsValid(KitchenPoint) || !GetActiveCustomerSeatPoint())
@@ -217,6 +233,10 @@ void ANIARNPCActivityStation::StartWaiterWorkflow()
     }
     SetWaiterStage(ENIARWaiterStage::MoveToCustomer);
     WaiterStageSecondsRemaining = 0.0f;
+    bKitchenOrderSubmitted = false;
+    bActiveOrderSucceeded = true;
+    ActiveKitchenOrderId.Invalidate();
+    ActiveDishId = NAME_None;
     bWaiterMoveRequested = false;
     bServiceInProgress = true;
 }
@@ -267,6 +287,7 @@ void ANIARNPCActivityStation::TickWaiterWorkflow(float DeltaSeconds)
         WaiterStageSecondsRemaining -= DeltaSeconds;
         if (WaiterStageSecondsRemaining <= 0.0f)
         {
+            if (!SelectActiveMenuItem()) bActiveOrderSucceeded = false;
             SetWaiterStage(ENIARWaiterStage::MoveToKitchen);
             bWaiterMoveRequested = false;
         }
@@ -280,6 +301,19 @@ void ANIARNPCActivityStation::TickWaiterWorkflow(float DeltaSeconds)
         }
         if (FVector::DistSquared2D(AssignedWaiter->GetActorLocation(), KitchenLocation) <= FMath::Square(110.0f))
         {
+            if (!ActiveDishId.IsNone())
+            {
+                if (IsValid(KitchenSystem))
+                {
+                    ActiveKitchenOrderId = KitchenSystem->SubmitOrder(ActiveDishId);
+                    bKitchenOrderSubmitted = ActiveKitchenOrderId.IsValid();
+                    if (!bKitchenOrderSubmitted) bActiveOrderSucceeded = false;
+                }
+                else
+                {
+                    bActiveOrderSucceeded = false;
+                }
+            }
             SetWaiterStage(ENIARWaiterStage::PrepareFood);
             WaiterStageSecondsRemaining = FMath::Max(0.1f, FoodPreparationSeconds);
             bWaiterMoveRequested = false;
@@ -287,9 +321,28 @@ void ANIARNPCActivityStation::TickWaiterWorkflow(float DeltaSeconds)
         break;
 
     case ENIARWaiterStage::PrepareFood:
-        WaiterStageSecondsRemaining -= DeltaSeconds;
-        if (WaiterStageSecondsRemaining <= 0.0f)
+        if (bKitchenOrderSubmitted && IsValid(KitchenSystem))
         {
+            const ENIARKitchenOrderStatus Status = KitchenSystem->GetOrderStatus(ActiveKitchenOrderId);
+            if (Status == ENIARKitchenOrderStatus::Ready || Status == ENIARKitchenOrderStatus::Failed || Status == ENIARKitchenOrderStatus::Unknown)
+            {
+                bActiveOrderSucceeded = Status == ENIARKitchenOrderStatus::Ready;
+                SetWaiterStage(ENIARWaiterStage::ReturnToCustomer);
+                bWaiterMoveRequested = false;
+            }
+        }
+        else if (ActiveDishId.IsNone())
+        {
+            WaiterStageSecondsRemaining -= DeltaSeconds;
+            if (WaiterStageSecondsRemaining <= 0.0f)
+            {
+                SetWaiterStage(ENIARWaiterStage::ReturnToCustomer);
+                bWaiterMoveRequested = false;
+            }
+        }
+        else
+        {
+            bActiveOrderSucceeded = false;
             SetWaiterStage(ENIARWaiterStage::ReturnToCustomer);
             bWaiterMoveRequested = false;
         }
@@ -442,18 +495,16 @@ void ANIARNPCActivityStation::CompleteActiveService()
     if (IsValid(NPC))
     {
         UNIARNPCNeedsComponent* Needs = NPC->GetNeedsComponent();
-        if (Needs && StockCount != 0)
+        if (Needs && StockCount != 0 && bActiveOrderSucceeded)
         {
-            if (StockCount > 0)
-            {
-                --StockCount;
-            }
+            if (StockCount > 0) --StockCount;
+            const bool bHasMenuOrder = bEnableWaiterDelivery && !ActiveDishId.IsNone();
             Needs->ApplyNeedRecovery(
-                HungerRecovery,
-                ThirstRecovery - ThirstCost,
-                EnergyRecovery - EnergyCost,
-                SocialRecovery,
-                HygieneRecovery);
+                bHasMenuOrder ? ActiveMenuItem.HungerRecovery : HungerRecovery,
+                (bHasMenuOrder ? ActiveMenuItem.ThirstRecovery : ThirstRecovery) - ThirstCost,
+                (bHasMenuOrder ? ActiveMenuItem.EnergyRecovery : EnergyRecovery) - EnergyCost,
+                bHasMenuOrder ? ActiveMenuItem.SocialRecovery : SocialRecovery,
+                bHasMenuOrder ? ActiveMenuItem.HygieneRecovery : HygieneRecovery);
             if (UNIARNPCNavigationComponent* Navigation = NPC->GetNavigationComponent())
             {
                 Navigation->NotifyStationServiceCompleted(this);
