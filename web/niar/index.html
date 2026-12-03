@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d14"><meta name="description" content="NIAR MINE browser simulation prototype, designed for Android browsers.">
+<title>NIAR MINE · Web Runtime</title><link rel="stylesheet" href="./styles.css">
+</head>
+<body><main class="shell">
+<header class="hero"><div class="eyebrow">NIAR MINE · ANDROID WEB BUILD</div><h1>Living<br>Simulation</h1><p>Bản runtime web thử nghiệm. Theo dõi thời gian mô phỏng, nhu cầu, lịch sinh hoạt và hành vi tự chăm sóc của cư dân.</p></header>
+<section class="toolbar" aria-label="Điều khiển mô phỏng"><strong id="clock" class="clock">NGÀY 1 · 08:00</strong><button id="pause">Tạm dừng</button><select id="speed" aria-label="Tốc độ thời gian"><option value="0">Dừng thời gian</option><option value="1">1×</option><option value="5">5×</option><option value="15">15×</option><option value="60">60×</option></select></section>
+<div class="stats"><span>CƯ DÂN: <b id="population">0</b></span><span>·</span><span>LƯU TRỮ TRÊN THIẾT BỊ</span></div>
+<div class="toolbar"><button id="save" class="primary">Lưu tiến trình</button><button id="load">Tải bản lưu</button><button id="add">+ Thêm cư dân</button></div>
+<p id="notice" class="notice" role="status" aria-live="polite">Mô phỏng đã sẵn sàng.</p>
+<section id="people" class="people" aria-label="Danh sách cư dân"></section>
+<footer class="foot"><strong>Prototype · Chưa phải game hoàn chỉnh.</strong><br>Chạy trực tiếp trong trình duyệt hỗ trợ JavaScript module. Tiến trình lưu bằng localStorage trên thiết bị hiện tại. Không cần tài khoản, API trả phí hay máy chủ mô phỏng.</footer>
+</main><script type="module" src="./app.js"></script></body></html>
