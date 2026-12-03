@@ -60,8 +60,19 @@ void ANIARNPCActivityStation::MoveNPCToQueueSlot(ANIARNPCCharacter* NPC, int32 S
     }
     if (AAIController* AI = Cast<AAIController>(NPC->GetController()))
     {
-        const FVector QueueLocation = GetActorLocation()
-            - GetActorForwardVector() * QueueSpacing * static_cast<float>(SlotIndex + 1);
+        FVector QueueLocation;
+        if (WaitingSeatPoints.IsValidIndex(SlotIndex) && IsValid(WaitingSeatPoints[SlotIndex]))
+        {
+            QueueLocation = WaitingSeatPoints[SlotIndex]->GetActorLocation();
+        }
+        else
+        {
+            const int32 OverflowIndex = FMath::Max(0, SlotIndex - WaitingSeatPoints.Num());
+            QueueLocation = GetActorLocation()
+                - GetActorForwardVector() * QueueSpacing * static_cast<float>(OverflowIndex + 1);
+        }
+
+        RemoveFromSeatedList(NPC, false);
         AI->MoveToLocation(QueueLocation, 35.0f, true, true, true, false, nullptr, true);
     }
 }
@@ -78,6 +89,61 @@ void ANIARNPCActivityStation::UpdateQueuePositions()
     for (int32 Index = 0; Index < WaitingNPCs.Num(); ++Index)
     {
         MoveNPCToQueueSlot(WaitingNPCs[Index].Get(), Index);
+    }
+}
+
+void ANIARNPCActivityStation::RemoveFromSeatedList(ANIARNPCCharacter* NPC, bool bNotifyCalled)
+{
+    if (!IsValid(NPC))
+    {
+        return;
+    }
+    const int32 RemovedIndex = SeatedNPCs.IndexOfByPredicate(
+        [NPC](const TWeakObjectPtr<ANIARNPCCharacter>& Entry) { return Entry.Get() == NPC; });
+    if (RemovedIndex != INDEX_NONE)
+    {
+        SeatedNPCs.RemoveAt(RemovedIndex);
+        if (bNotifyCalled)
+        {
+            OnNPCCalledToService(NPC);
+        }
+    }
+}
+
+void ANIARNPCActivityStation::UpdateSeatedWaitingNPCs()
+{
+    for (int32 Index = SeatedNPCs.Num() - 1; Index >= 0; --Index)
+    {
+        if (!SeatedNPCs[Index].IsValid())
+        {
+            SeatedNPCs.RemoveAt(Index);
+        }
+    }
+
+    for (int32 Index = 0; Index < WaitingNPCs.Num(); ++Index)
+    {
+        if (!WaitingSeatPoints.IsValidIndex(Index) || !IsValid(WaitingSeatPoints[Index]))
+        {
+            continue;
+        }
+
+        ANIARNPCCharacter* NPC = WaitingNPCs[Index].Get();
+        if (!IsValid(NPC) || SeatedNPCs.Contains(NPC))
+        {
+            continue;
+        }
+
+        const FVector SeatLocation = WaitingSeatPoints[Index]->GetActorLocation();
+        if (FVector::DistSquared2D(NPC->GetActorLocation(), SeatLocation) <= FMath::Square(65.0f))
+        {
+            if (AAIController* AI = Cast<AAIController>(NPC->GetController()))
+            {
+                AI->StopMovement();
+            }
+            NPC->SetActorRotation(WaitingSeatPoints[Index]->GetActorRotation());
+            SeatedNPCs.Add(NPC);
+            OnNPCSeated(NPC, Index);
+        }
     }
 }
 
@@ -103,6 +169,7 @@ void ANIARNPCActivityStation::MoveActiveNPCToServicePoint()
 void ANIARNPCActivityStation::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    UpdateSeatedWaitingNPCs();
 
     if (!ActiveNPC.IsValid())
     {
@@ -115,6 +182,7 @@ void ANIARNPCActivityStation::Tick(float DeltaSeconds)
             if (Next.IsValid() && (StockCount < 0 || StockCount > 0))
             {
                 ActiveNPC = Next;
+                RemoveFromSeatedList(Next.Get(), true);
                 MoveActiveNPCToServicePoint();
                 UpdateQueuePositions();
             }
