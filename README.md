@@ -98,6 +98,13 @@ This repository contains an Android-first browser runtime prototype under `web/n
 | Utility bill and payment ledger | IMPLEMENTED, NOT DEVICE-TESTED |
 | Daily life director and daily wage prototype | IMPLEMENTED, NOT DEVICE-TESTED |
 | Android UI for home, wallet, market and appointments | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web job catalog and NPC skill profiles | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web employment contracts and recruitment | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web work schedules and attendance records | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web salary ledger and payroll processing | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web work performance and promotion review | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web multi-day skill training | IMPLEMENTED, NOT DEVICE-TESTED |
+| Android UI for careers, applications and training | IMPLEMENTED, NOT DEVICE-TESTED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
@@ -582,3 +589,32 @@ The local save payload now includes homes, households, chores, appointments, wal
 - Appointment due events and chore reminders do not yet cause physical NPC navigation or animated completion.
 - The current purchase UI exposes water only; other catalog items are available to the runtime API.
 - Modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. GitHub Pages deployment remains unverified.
+
+
+## Android web runtime: careers, employment and workforce batch
+
+Ten independent career modules have been added under `web/niar/career/` and integrated through `CareerDirector`:
+
+1. **JobCatalog** — local job definitions, sectors, required skills, shift times, salary and position limits.
+2. **SkillSystem** — per-NPC communication, technical, creativity, leadership and service skills.
+3. **EmploymentSystem** — job contracts, hiring, termination, position capacity and contract updates.
+4. **WorkScheduleSystem** — tracks shift windows and emits events only when an employee enters or leaves a shift.
+5. **AttendanceSystem** — daily clock-in/clock-out records and worked-minute totals.
+6. **PayrollSystem** — salary ledger and one salary payment per employee per workday.
+7. **PerformanceSystem** — performance scores from completed shifts.
+8. **PromotionSystem** — promotion eligibility review and persistent title/salary updates.
+9. **TrainingSystem** — multi-day skill courses and course completion rewards.
+10. **RecruitmentSystem** — job applications, skill qualification and hiring decisions.
+
+The supporting `CareerDirector` coordinates shift transitions, attendance, end-of-day payroll, workday counts and training progress. The demo roster now starts with three sample contracts. NPC cards show contract, salary and workday count, with controls for applying to a suitable job, enrolling in training and requesting promotion. The career overview reports active contracts, training courses and recorded salary payments.
+
+The career state is included in local saves: skills, contracts, attendance, payroll ledger, performance, training, applications and director shift state. Generic daily wage credits were removed from the life director to prevent duplicate salary payments alongside payroll.
+
+### Limits and status
+
+- Job catalog, wages and performance values are illustrative local simulation data, not a live labor market.
+- Hiring is an immediate local qualification decision, not a multi-stage interview or employer simulation.
+- Attendance is driven by simulation time; it does not yet move NPCs through a workplace or model breaks, overtime, leave or absences.
+- Salary is paid after the corresponding workday is closed by the next simulation day. No tax, insurance, employer cash-flow or salary negotiation system is included.
+- Promotion is a simple threshold check; training currently grants a fixed skill increase on completion.
+- Career modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. JavaScript syntax parsing was performed on the new career modules, runtime and app entrypoint; this does not verify browser execution or GitHub Pages deployment.
