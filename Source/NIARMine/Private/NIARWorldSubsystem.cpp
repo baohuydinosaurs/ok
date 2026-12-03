@@ -27,6 +27,7 @@ void UNIARWorldSubsystem::AdvanceMinute()
         TimeOfDayHours -= 24.0f;
         ++Day;
     }
+    OnMinuteAdvanced.Broadcast(TimeOfDayHours);
 }
 
 FText UNIARWorldSubsystem::GetClockText() const
