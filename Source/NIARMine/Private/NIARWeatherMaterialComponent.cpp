@@ -1,6 +1,6 @@
 #include "NIARWeatherMaterialComponent.h"
 
-#include "Components/PrimitiveComponent.h"
+#include "Components/PrimitiveComponent.h"\n#include "Materials/MaterialInstanceDynamic.h"
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
 
@@ -52,7 +52,7 @@ void UNIARWeatherMaterialComponent::RefreshWeatherMaterials()
     Owner->GetComponents<UPrimitiveComponent>(PrimitiveComponents);
     for (UPrimitiveComponent* Primitive : PrimitiveComponents)
     {
-        if (!Primitive || (!bApplyToAllPrimitiveComponents && Primitive->GetOwner() != Owner))
+        if (!Primitive)
         {
             continue;
         }
