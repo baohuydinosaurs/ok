@@ -2,6 +2,8 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Components/InputComponent.h"
+#include "Engine/World.h"
+#include "NIARInteractable.h"
 
 ANIARPlayerCharacter::ANIARPlayerCharacter()
 {
@@ -41,6 +43,7 @@ void ANIARPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
     PlayerInputComponent->BindAxis(TEXT("MoveRight"), this, &ANIARPlayerCharacter::MoveRight);
     PlayerInputComponent->BindAxis(TEXT("TurnCamera"), this, &ANIARPlayerCharacter::TurnCamera);
     PlayerInputComponent->BindAxis(TEXT("LookCamera"), this, &ANIARPlayerCharacter::LookCamera);
+    PlayerInputComponent->BindAction(TEXT("Interact"), IE_Pressed, this, &ANIARPlayerCharacter::Interact);
 }
 
 void ANIARPlayerCharacter::MoveForward(float Value)
@@ -67,4 +70,23 @@ void ANIARPlayerCharacter::TurnCamera(float Value)
 void ANIARPlayerCharacter::LookCamera(float Value)
 {
     AddControllerPitchInput(Value);
+}
+
+void ANIARPlayerCharacter::Interact()
+{
+    if (!FollowCamera) return;
+
+    const FVector Start = FollowCamera->GetComponentLocation();
+    const FVector End = Start + FollowCamera->GetForwardVector() * 450.0f;
+    FHitResult Hit;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(NIARPlayerInteract), false, this);
+
+    if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params))
+    {
+        AActor* Target = Hit.GetActor();
+        if (Target && Target->GetClass()->ImplementsInterface(UNIARInteractable::StaticClass()))
+        {
+            INIARInteractable::Execute_Interact(Target, this);
+        }
+    }
 }
