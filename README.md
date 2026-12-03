@@ -265,3 +265,24 @@ Edit the actor spline to follow the intended sidewalk/path alignment, then add o
 ### Scope and limitations
 
 This actor places authored meshes; it does not generate trees, foliage, flowers, street furniture, terrain, landscape materials, or lighting assets. It does not perform terrain projection, slope/ground collision sampling, obstacle avoidance, utility clearance, intersection-aware placement, procedural biome selection, growth simulation, or seasonal changes. It should be placed along a prepared spline on a reasonably level surface until terrain-aware placement is added. UE compilation, editor reconstruction, visual review, collision, and Android performance have not been tested. Do not describe this source utility as completed city scenery or as a production-ready vegetation system.
+
+
+## Deterministic weather and material response (source implemented, UE validation pending)
+
+Added a local `UNIARWeatherSubsystem` that advances from the existing simulation-clock minute event, not wall-clock timers or external services. Weather states include Clear, Cloudy, Rain, Storm, and Fog. The subsystem tracks intensity, wind speed/direction, surface wetness, fog density, and a deterministic random seed. Weather transitions are scheduled in simulated minutes; owners/Blueprints can override the current state and duration through `SetWeather`. Wetness accumulates during rain/storm and decays gradually after precipitation. The subsystem broadcasts `OnWeatherChanged` when the weather profile or meaningful wetness changes.
+
+Added `UNIARWeatherMaterialComponent` for environment actors whose materials expose optional scalar parameters:
+- `NIAR_Wetness`
+- `NIAR_RainIntensity`
+- `NIAR_WindStrength`
+- `NIAR_FogDensity`
+
+Parameter names are editable per component. It creates dynamic material instances for the owning actor's primitive components, applies current weather on BeginPlay, listens for weather changes, and unbinds on EndPlay. This is an opt-in material response hook; it does not create rain particles, puddle geometry, wet-road shaders, wind-bent foliage, global fog, cloud layers, sky lighting, thunder audio, or weather animation assets. Those visuals/audio must be authored and connected separately. The subsystem is deterministic for a fixed seed and event sequence, but the current weather state is not yet included in SaveGame persistence. UE compilation and runtime behavior are not tested.
+
+## Road spline detailing extension (source implemented, UE validation pending)
+
+Extended `ANIARRoadSpline` with optional left/right curb strips and an optional centre-lane marking strip, in addition to the road surface and sidewalks. Configure curb width and lane-marking width independently. The marking mesh/material should be authored with a repeating or dashed UV pattern if dashed road lines are desired; the code does not create painted line art. Curb and marking meshes are optional references, and no production road assets are bundled. Intersection geometry, crosswalks, lane arrows, traffic signals, drains, tactile paving, ramps, parking bays, road signs, and traffic logic remain separate work.
+
+## Current environment implementation boundary
+
+The environment source now includes road/sidewalk spline construction, optional curb/centre-marking strips, deterministic instanced roadside prop placement, world-zone art readiness checks, a local weather state simulation, and a material response component. These are authoring/runtime code foundations, not completed scenery. No production terrain, foliage, building, road, furniture, weather VFX, or material library has been supplied. No UE5 compile, editor validation, packaged build, or Android device test has been performed.
