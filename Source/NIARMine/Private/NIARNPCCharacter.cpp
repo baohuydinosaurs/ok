@@ -1,13 +1,18 @@
 #include "NIARNPCCharacter.h"
 #include "NIARNPCScheduleComponent.h"
 #include "NIARNPCNeedsComponent.h"
+#include "NIARNPCNavigationComponent.h"
+#include "AIController.h"
 #include "Components/CapsuleComponent.h"
 
 ANIARNPCCharacter::ANIARNPCCharacter()
 {
     PrimaryActorTick.bCanEverTick = false;
+    AIControllerClass = AAIController::StaticClass();
+    AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
     ScheduleComponent = CreateDefaultSubobject<UNIARNPCScheduleComponent>(TEXT("ScheduleComponent"));
     NeedsComponent = CreateDefaultSubobject<UNIARNPCNeedsComponent>(TEXT("NeedsComponent"));
+    NavigationComponent = CreateDefaultSubobject<UNIARNPCNavigationComponent>(TEXT("NavigationComponent"));
     PersistentId = FGuid::NewGuid();
 }
 
