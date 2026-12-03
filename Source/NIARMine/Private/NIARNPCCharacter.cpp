@@ -1,11 +1,14 @@
 #include "NIARNPCCharacter.h"
 #include "NIARNPCScheduleComponent.h"
+#include "NIARNPCNeedsComponent.h"
 #include "Components/CapsuleComponent.h"
 
 ANIARNPCCharacter::ANIARNPCCharacter()
 {
     PrimaryActorTick.bCanEverTick = false;
     ScheduleComponent = CreateDefaultSubobject<UNIARNPCScheduleComponent>(TEXT("ScheduleComponent"));
+    NeedsComponent = CreateDefaultSubobject<UNIARNPCNeedsComponent>(TEXT("NeedsComponent"));
+    PersistentId = FGuid::NewGuid();
 }
 
 void ANIARNPCCharacter::OnConstruction(const FTransform& Transform)
@@ -36,5 +39,13 @@ void ANIARNPCCharacter::ApplyValidatedIdentity()
     if (UCapsuleComponent* Capsule = GetCapsuleComponent())
     {
         Capsule->SetCapsuleHalfHeight(HeightMeters * 50.0f, true);
+    }
+}
+
+void ANIARNPCCharacter::SetPersistentId(FGuid NewId)
+{
+    if (NewId.IsValid())
+    {
+        PersistentId = NewId;
     }
 }
