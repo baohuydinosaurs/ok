@@ -739,3 +739,32 @@ The demo seeds a convenience shop, restaurant, hotel, supplier, inventory stock,
 - Manufacturing consumes recipe inputs and creates outputs immediately on completion; there is no machinery, production time, quality control or factory workforce simulation.
 - Contracts and customer support are local workflow records, not legally binding agreements or connected customer-service channels.
 - Modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. Syntax checks do not prove full browser integration, Android execution or GitHub Pages deployment.
+
+
+## Android web runtime: environment and ecology batch
+
+Ten browser-native modules have been added under `web/niar/environment/` plus the world director:
+
+1. **WeatherSystem** — local weather state, temperature, humidity, wind, cloud cover and rainfall.
+2. **DayNightSystem** — day phase, sun-angle estimate and darkness state derived from simulation time.
+3. **PlantEcologySystem** — plant health, growth and weather-sensitive water stress.
+4. **AnimalSystem** — habitat populations, food reserve and simplified health state.
+5. **SeasonSystem** — four abstract 90-day seasons within a 360-day simulation year.
+6. **BiomeSystem** — named urban and wetland zones with vegetation and biodiversity scores.
+7. **WaterBodySystem** — river/lake volume, capacity and simplified water-quality/pollution values.
+8. **AirQualitySystem** — emission sources and illustrative AQI-like zone readings with wind dispersion.
+9. **NoiseSystem** — decibel source aggregation and simplified zone noise classification.
+10. **WorldEcologyDirector** — hourly coordination of environment and ecology updates.
+
+The demo seeds an urban center and riverside wetland, example trees, birds and fish populations, a river and lake, plus traffic/industry air and noise sources. The environment dashboard displays weather, day phase, season, plant/animal counts, water quality, air readings and noise. A button cycles through sample weather states. Ecology data and director state are included in local save/restore.
+
+### Limits and status
+
+- Weather, day/night, seasons, biomes, water, air and noise are abstract local simulation values, not forecasts or real sensor readings.
+- Daylight is a simplified time-of-day curve, not astronomical sun positioning or dynamic rendered lighting.
+- Seasons use a fictional 360-day calendar; they do not model a specific real-world climate.
+- Plant growth and animal health are simple hourly rules. There is no pathfinding, reproduction, food-web simulation, disease model or animated wildlife.
+- Water volume and pollution are illustrative counters, not fluid dynamics, hydrology or water-safety measurements.
+- AQI-like values and noise aggregation are gameplay indicators, not regulatory measurements or public-health guidance.
+- Biomes are named data zones; no terrain mesh, procedural landscape, river geometry or 3D vegetation rendering is included.
+- Modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. Syntax checks do not prove full browser integration, Android execution or GitHub Pages deployment.
