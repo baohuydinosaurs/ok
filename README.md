@@ -142,3 +142,23 @@ Blueprint animation hook-up: create a Blueprint child of `ANIARNPCActivityStatio
 Place the seat markers inside the actual waiting room, with a continuous NavMesh path from the entrance to each marker and from each marker to the service counter. Marker actor rotation defines the seated facing direction.
 
 Limitations: there is no chair collision/occupancy component, IK or physical attachment to a chair yet. The sitting pose depends on the project's NPC Animation Blueprint implementing the events. UE compilation and in-engine behavior remain unverified.
+
+## Restaurant waiter order and table-delivery workflow (source implemented, runtime unverified)
+
+A station can optionally use waiter-led table service instead of sending the customer to a counter. Configure on the station instance:
+- Enable `bEnableWaiterDelivery`.
+- Assign `AssignedWaiter` to an NPC with an AI controller.
+- Assign `KitchenPoint` to an actor placed at the kitchen pass.
+- Configure `WaitingSeatPoints` with the customer table/chair markers inside the restaurant.
+- Tune `OrderTakingSeconds`, `FoodPreparationSeconds`, and `FoodDeliverySeconds`.
+
+Flow:
+1. The customer enters and navigates to an assigned waiting-room seat. When a seat marker is configured, the station does not promote that customer until the NPC has arrived and entered the seated state.
+2. The waiter walks to the seated customer and spends the order-taking duration.
+3. The waiter walks to the kitchen marker and waits for the preparation duration.
+4. The waiter returns to the same customer table and spends the delivery duration.
+5. The station completes service, consumes one stock unit, applies the configured need recovery/cost, releases the customer's seat, and advances the FIFO queue.
+
+Blueprint animation hook: implement `OnRestaurantWaiterStageChanged(Waiter, Customer, Stage)` on a Blueprint child of the station. Stage values are 0=Disabled, 1=MoveToCustomer, 2=TakeOrder, 3=MoveToKitchen, 4=PrepareFood, 5=ReturnToCustomer, 6=DeliverFood. Use this event to drive waiter poses such as greeting, writing an order, carrying a tray, and placing food. The event reports state; no animation or food prop asset is included by this code.
+
+This is a single-waiter, single-active-order prototype. It does not yet model a menu, specific dishes, payment, kitchen inventory, cooks, multiple waiters, table reservations, or actual food objects. The preparation and delivery phases are timers, not a fully simulated kitchen. If the waiter has no AI controller or required references are missing, the station falls back to the existing counter-service behavior. UE compilation and in-engine behavior remain unverified.
