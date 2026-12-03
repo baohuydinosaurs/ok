@@ -936,3 +936,37 @@ The social director is integrated into the existing life simulation director and
 - Reputation and group cohesion are simplified numerical models.
 - The interface's current social actions use the first two residents in the roster as a demo pair.
 - JavaScript syntax and structural integration checks were run. This does **NOT** establish live browser execution, Android device testing or GitHub Pages deployment.
+
+
+## Android web runtime: life cycle, generations and NPC population cap
+
+Ten new modules add a multi-generation life-cycle foundation:
+
+1. **NPCAgingSystem** — advances resident age by one year per 365 simulation days.
+2. **NPCBirthSystem** — creates newborn residents from valid adult parents and adds parent-child relationships.
+3. **NPCChildDevelopment** — tracks simplified learning, social and care development.
+4. **NPCParentingSystem** — records parent-provided care, affection and education.
+5. **NPCEducationProgression** — enrolls eligible residents and advances educational programs.
+6. **NPCLifeStageSystem** — assigns infant, toddler, child, teen, young adult, adult, senior and elder stages.
+7. **NPCInheritanceSystem** — distributes a deceased resident's simple entity-money balance to eligible relatives.
+8. **NPCDeathSystem** — records death and triggers inheritance settlement.
+9. **NPCLegacySystem** — preserves a compact summary of a resident's recent memories.
+10. **LifeCycleDirector** — coordinates aging, child development, life stages, death, inheritance and legacy.
+
+### Hard NPC population limit
+
+- The project enforces a hard maximum of **1,000 living NPCs** in EntityRegistry, not only in the birth button.
+- NPCBirthSystem checks the same cap before creating a newborn.
+- Deceased NPC records remain in the registry as history but do not count toward the 1,000 living-NPC limit.
+- WorldRuntime.getNPCPopulation() reports living, deceased and remaining capacity.
+- The browser UI shows population usage and disables the birth action when capacity is full.
+- The cap applies to every normal EntityRegistry.add() call, so other gameplay systems cannot bypass it by creating NPC entities directly.
+
+### Limits and status
+
+- Aging is intentionally accelerated: one simulated year equals 365 in-game days. This is not tied to real-world time.
+- Death currently occurs automatically at age 100; manual death events are also supported by the death system.
+- Child development, parenting and education are simplified progress records, not full school or caregiver simulations.
+- Inheritance currently distributes the entity's money field; it is not yet connected to every wallet, property, business or household asset.
+- Family lineage is stored as parent IDs and family membership, not a complete legal genealogy model.
+- JavaScript syntax and integration structure were checked. This does NOT establish live browser execution, Android device testing or GitHub Pages deployment.
