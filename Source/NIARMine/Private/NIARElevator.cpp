@@ -1,52 +1,35 @@
 #include "NIARElevator.h"
 #include "NIARAccessComponent.h"
 #include "Components/SceneComponent.h"
-#include "Components/StaticMeshComponent.h"
-#include "GameFramework/Actor.h"
-#include "UObject/ConstructorHelpers.h"
 
 ANIARElevator::ANIARElevator()
 {
     PrimaryActorTick.bCanEverTick = true;
-
     CabinRoot = CreateDefaultSubobject<USceneComponent>(TEXT("CabinRoot"));
     SetRootComponent(CabinRoot);
-
-    CabinMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("CabinMesh"));
-    CabinMesh->SetupAttachment(CabinRoot);
-    CabinMesh->SetCollisionProfileName(TEXT("BlockAll"));
-    CabinMesh->SetMobility(EComponentMobility::Movable);
-
-    static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
-    if (CubeMesh.Succeeded())
-    {
-        CabinMesh->SetStaticMesh(CubeMesh.Object);
-        CabinMesh->SetRelativeScale3D(FVector(2.2f, 2.2f, 0.12f));
-    }
 }
 
 void ANIARElevator::BeginPlay()
 {
     Super::BeginPlay();
-    if (ServedFloors.Num() > 0)
+
+    const UNIARFloorDefinition* NearestFloor = nullptr;
+    float BestDistance = TNumericLimits<float>::Max();
+    for (const UNIARFloorDefinition* Floor : ServedFloors)
     {
-        const UNIARFloorDefinition* NearestFloor = ServedFloors[0];
-        float BestDistance = TNumericLimits<float>::Max();
-        for (const UNIARFloorDefinition* Floor : ServedFloors)
+        if (!Floor) continue;
+        const float Distance = FMath::Abs(Floor->WorldHeight - GetActorLocation().Z);
+        if (Distance < BestDistance)
         {
-            if (!Floor) continue;
-            const float Distance = FMath::Abs(Floor->WorldHeight - GetActorLocation().Z);
-            if (Distance < BestDistance)
-            {
-                BestDistance = Distance;
-                NearestFloor = Floor;
-            }
+            BestDistance = Distance;
+            NearestFloor = Floor;
         }
-        if (NearestFloor)
-        {
-            CurrentFloor = NearestFloor->FloorNumber;
-            TargetFloor = CurrentFloor;
-        }
+    }
+
+    if (NearestFloor)
+    {
+        CurrentFloor = NearestFloor->FloorNumber;
+        TargetFloor = CurrentFloor;
     }
 }
 
@@ -59,6 +42,25 @@ const UNIARFloorDefinition* ANIARElevator::FindFloor(int32 FloorNumber) const
     return nullptr;
 }
 
+void ANIARElevator::SetState(ENIARElevatorState NewState)
+{
+    if (State == NewState) return;
+    State = NewState;
+    OnStateChanged.Broadcast(State);
+}
+
+void ANIARElevator::StartDoorOpening()
+{
+    SetState(ENIARElevatorState::DoorsOpening);
+    StateTimeRemaining = DoorTransitionSeconds;
+}
+
+void ANIARElevator::StartDoorClosing()
+{
+    SetState(ENIARElevatorState::DoorsClosing);
+    StateTimeRemaining = DoorTransitionSeconds;
+}
+
 bool ANIARElevator::RequestFloor(int32 FloorNumber, AActor* Requester)
 {
     const UNIARFloorDefinition* Destination = FindFloor(FloorNumber);
@@ -68,69 +70,85 @@ bool ANIARElevator::RequestFloor(int32 FloorNumber, AActor* Requester)
     const int32 Clearance = Access ? Access->GetClearanceLevel() : 0;
     if (Clearance < Destination->RequiredClearance)
     {
-        State = ENIARElevatorState::AccessDenied;
+        SetState(ENIARElevatorState::AccessDenied);
+        StateTimeRemaining = 1.0f;
         return false;
     }
 
     TargetFloor = FloorNumber;
-    DoorDwellRemaining = 0.0f;
-    State = (CurrentFloor == TargetFloor)
-        ? ENIARElevatorState::DoorsOpen
-        : ENIARElevatorState::DoorsClosing;
+    if (CurrentFloor == TargetFloor)
+    {
+        StartDoorOpening();
+    }
+    else
+    {
+        StartDoorClosing();
+    }
     return true;
-}
-
-void ANIARElevator::BeginDoorDwell()
-{
-    State = ENIARElevatorState::DoorsOpen;
-    DoorDwellRemaining = DoorDwellSeconds;
 }
 
 void ANIARElevator::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
 
-    if (State == ENIARElevatorState::AccessDenied)
+    switch (State)
     {
-        State = ENIARElevatorState::Idle;
-        return;
-    }
+        case ENIARElevatorState::AccessDenied:
+            StateTimeRemaining -= DeltaSeconds;
+            if (StateTimeRemaining <= 0.0f) SetState(ENIARElevatorState::Idle);
+            break;
 
-    if (State == ENIARElevatorState::DoorsClosing)
-    {
-        State = ENIARElevatorState::Moving;
-    }
+        case ENIARElevatorState::DoorsOpening:
+            StateTimeRemaining -= DeltaSeconds;
+            if (StateTimeRemaining <= 0.0f)
+            {
+                SetState(ENIARElevatorState::DoorsOpen);
+                StateTimeRemaining = DoorDwellSeconds;
+            }
+            break;
 
-    if (State == ENIARElevatorState::Moving)
-    {
-        const UNIARFloorDefinition* Destination = FindFloor(TargetFloor);
-        if (!Destination)
+        case ENIARElevatorState::DoorsOpen:
+            StateTimeRemaining -= DeltaSeconds;
+            if (StateTimeRemaining <= 0.0f) StartDoorClosing();
+            break;
+
+        case ENIARElevatorState::DoorsClosing:
+            StateTimeRemaining -= DeltaSeconds;
+            if (StateTimeRemaining <= 0.0f)
+            {
+                if (CurrentFloor == TargetFloor) SetState(ENIARElevatorState::Idle);
+                else SetState(ENIARElevatorState::Moving);
+            }
+            break;
+
+        case ENIARElevatorState::Moving:
         {
-            State = ENIARElevatorState::Idle;
-            return;
+            const UNIARFloorDefinition* Destination = FindFloor(TargetFloor);
+            if (!Destination)
+            {
+                SetState(ENIARElevatorState::Idle);
+                break;
+            }
+
+            FVector NextLocation = GetActorLocation();
+            NextLocation.Z = FMath::FInterpConstantTo(
+                NextLocation.Z, Destination->WorldHeight, DeltaSeconds, TravelSpeed);
+            SetActorLocation(NextLocation);
+
+            if (FMath::Abs(NextLocation.Z - Destination->WorldHeight) <= FloorArrivalTolerance)
+            {
+                NextLocation.Z = Destination->WorldHeight;
+                SetActorLocation(NextLocation);
+                const int32 PreviousFloor = CurrentFloor;
+                CurrentFloor = TargetFloor;
+                OnFloorArrived.Broadcast(PreviousFloor, CurrentFloor);
+                StartDoorOpening();
+            }
+            break;
         }
 
-        FVector Next = GetActorLocation();
-        Next.Z = FMath::FInterpConstantTo(Next.Z, Destination->WorldHeight, DeltaSeconds, TravelSpeed);
-        SetActorLocation(Next);
-
-        if (FMath::Abs(Next.Z - Destination->WorldHeight) <= FloorArrivalTolerance)
-        {
-            Next.Z = Destination->WorldHeight;
-            SetActorLocation(Next);
-            CurrentFloor = TargetFloor;
-            BeginDoorDwell();
-        }
-        return;
-    }
-
-    if (State == ENIARElevatorState::DoorsOpen)
-    {
-        DoorDwellRemaining -= DeltaSeconds;
-        if (DoorDwellRemaining <= 0.0f)
-        {
-            State = ENIARElevatorState::Idle;
-        }
+        default:
+            break;
     }
 }
 
