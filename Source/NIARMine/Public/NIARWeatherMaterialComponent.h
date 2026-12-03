@@ -26,6 +26,9 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="NIAR|Environment|Weather")
     FName WindParameter = TEXT("NIAR_WindStrength");
 
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="NIAR|Environment|Weather")
+    FName FogParameter = TEXT("NIAR_FogDensity");
+
     UFUNCTION(BlueprintCallable, Category="NIAR|Environment|Weather")
     void RefreshWeatherMaterials();
 
@@ -38,7 +41,7 @@ protected:
         float NewWindSpeed, float NewWetness, float NewFogDensity);
 
 private:
-    void ApplyWeatherValues(float RainIntensity, float WindSpeed, float Wetness);
+    void ApplyWeatherValues(float RainIntensity, float WindSpeed, float Wetness, float FogDensity);
 
     UPROPERTY(Transient)
     TArray<TObjectPtr<UMaterialInstanceDynamic>> DynamicMaterials;
