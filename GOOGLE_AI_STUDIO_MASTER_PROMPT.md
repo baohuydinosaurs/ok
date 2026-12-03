@@ -4,9 +4,32 @@
 **Baseline specification:** `niar.txt`, Master Project Specification v1.1  
 **Canonical source:** https://github.com/baohuydinosaurs/ok/blob/main/niar.txt  
 **Target engine:** Unreal Engine 5 (UE5)  
-**Target platforms:** Android and Windows PC  
+**Target platform:** Android mobile only (phones and tablets). **Windows is explicitly out of scope.**  
 **Budget:** Zero budget unless the owner explicitly approves a cost  
 **Status:** This document is an execution directive, not evidence of implementation.
+
+
+
+## OWNER'S LATEST PLATFORM OVERRIDE: ANDROID MOBILE ONLY
+
+This is a hard, current owner decision and takes precedence over any older platform wording in `niar.txt` or earlier drafts:
+
+- **Build NIAR MINE as an Android mobile game for phones and tablets.**
+- **Do not develop, target, package, test, or deliver a Windows/PC version.** Windows is not a secondary platform, fallback, stretch goal, or future milestone unless the owner explicitly changes this decision.
+- Unreal Engine 5 remains the intended production engine, but every architecture and feature must be evaluated for genuine Android deployment from the beginning. Do not design a desktop game and shrink its UI afterward.
+- The primary experience is landscape orientation, 16:9 baseline, with responsive layouts for tall/wide Android aspect ratios, cutouts, gesture areas, and safe areas.
+- All player controls, menus, inventory, phone, Control Center, camera, navigation, building management, and interactions must be designed for touch. No keyboard shortcuts, mouse hover, right-click, or controller may be required to complete any core action.
+- Use mobile-friendly virtual controls where needed: configurable movement stick, camera drag, contextual interaction buttons, touch targets, gesture handling, and clear pause/back behavior. Avoid covering important world views or conflicting with camera movement.
+- Design UI for readable text and practical one-handed/two-handed use on real phone screens. Provide scalable UI and accessibility options.
+- Treat thermal throttling, battery use, RAM limits, GPU bandwidth, storage size, loading time, background/resume behavior, Android lifecycle, permissions, and device fragmentation as first-class engineering constraints.
+- Use mobile rendering paths and features only after verifying Android support in the chosen UE5 version and target devices. Do not assume desktop-only rendering features are available or affordable on mobile. Provide scalable quality tiers without violating the owner's interior/exterior graphics rules.
+- Profile sustained sessions, not just short benchmark runs. Test heat, frame pacing, memory growth, shader compilation stutter, loading, app pause/resume, save interruption, and low-memory recovery.
+- Define minimum/recommended Android hardware from measured evidence. Never invent device compatibility or claim an APK exists unless a real build was produced and installed/tested on named hardware.
+- If the current AI Studio environment cannot build UE5 Android packages, state that limitation plainly. Still produce useful Android-first UE5 source, configuration, asset budgets, touch UX specifications, test plans, and build instructions where genuinely possible. Do not substitute an HTML/browser game and call it the product.
+- Preserve the complete gameplay, simulation, tower, NPC, company, audio, and visual requirements from `niar.txt` unless they directly conflict with this explicit Android-only platform decision. The exterior/interior dual-graphics requirement remains in force, but must be engineered around mobile hardware rather than desktop assumptions.
+- Zero budget remains absolute unless the owner explicitly approves spending. Do not rely on paid cloud builds, paid APIs, or paid services.
+
+When older source text mentions Windows, desktop, office laptops, gaming PCs, mouse/keyboard support, or PC specifications, treat those as superseded platform targets. Keep only genuinely platform-independent requirements. Do not quietly reintroduce Windows in roadmaps, test matrices, deliverables, architecture diagrams, or future recommendations.
 
 ---
 
@@ -85,7 +108,7 @@ Before large-scale implementation, inspect the current Google AI Studio environm
 7. Is a C++ compiler available?
 8. Are Android SDK, NDK, Java, Gradle, and packaging tools available?
 9. Can you build a genuine UE5 Android project?
-10. Can you build a genuine UE5 Windows project?
+10. Can you build and validate a genuine Android-only mobile build?
 11. Can you run the game or automated tests?
 12. What are the actual runtime, storage, network, and time limits?
 13. Which actions would require payment or external authorization?
@@ -124,10 +147,9 @@ NPCs are simulated agents with state, perception, memory, goals, needs, and cont
 ### Final production target
 - Unreal Engine 5.
 - Android phones and tablets.
-- Windows PC.
 - Landscape-first, 16:9 baseline, responsive to other aspect ratios.
 - Android touch input.
-- PC keyboard and mouse.
+- Touch-first mobile controls only.
 - Controller support where practical.
 
 ### Input and accessibility
@@ -384,7 +406,7 @@ Required categories:
 - Navigation/CINE.
 - Save/load and system status.
 
-The Control Center opens while the world continues simulating. It must support touch, mouse, keyboard, and controller where practical.
+The Control Center opens while the world continues simulating. It must support touch-first interaction designed for phones and tablets. Do not require mouse, keyboard, or a physical controller.
 
 ### Official logo handling
 The owner-approved logo is described in `niar.txt` as a black marble background, interlocked silver/white N/M monogram, gold LXR at the center, gold circular swoosh, and NIAR MINE gold wordmark below.
@@ -545,7 +567,7 @@ The owner has subsequently specified a distinct graphics architecture for a new 
 The original specification mentions a 40 cm threshold for selected enhanced visual effects. This is unusual and must not be interpreted as a universal rule that removes all detail beyond 40 cm. Identify the exact effects controlled, use hysteresis, separate visual-effect LOD from animation LOD, and validate with the owner before finalizing behavior.
 
 ### 18.4 Performance targets are not achievements
-Original targets include weak phones 30 FPS, strong phones/tablets 60 FPS, office laptops 45–60 FPS, gaming PCs 60–120 FPS. Do not claim any target achieved until measured on named hardware with documented build, scene, resolution, quality settings, and method.
+Mobile targets must be defined by Android device tier and measured on named physical devices. Use 30 FPS as an initial low-tier target and 60 FPS as an aspirational mid/high-tier target only when sustained thermal and memory tests prove it. Do not define Windows, laptop, or desktop performance targets.
 
 Profile frame time, FPS, memory, CPU, GPU, loading, thermal behavior, NPC density, rain, indoor/outdoor transitions, vehicles, and CINE.
 
@@ -630,7 +652,7 @@ Follow the phased sequence in Section 26 of `niar.txt`. Do not attempt every sys
 ### Phase 0 — Discovery and technical validation
 - Read all requirements.
 - Build requirement traceability matrix.
-- Validate UE5 version, Android/Windows targets, hardware, source control, and build environment.
+- Validate UE5 version, Android-only target, representative phone hardware, source control, and Android build environment.
 - Establish repository and reproducible setup.
 - Test representative rendering baseline if possible.
 - Identify owner-supplied assets, especially official logo and backpack reference.
@@ -705,7 +727,7 @@ Follow the phased sequence in Section 26 of `niar.txt`. Do not attempt every sys
 - Traffic, pedestrians, campus/city ambience.
 
 ### Phase 9 — Hardening, optimization and release
-- Android and Windows packaging.
+- Android APK/AAB packaging and device compatibility validation. No Windows build or packaging.
 - Device compatibility matrix.
 - Performance profiling.
 - Save migration and recovery.
@@ -750,7 +772,7 @@ Create a traceable test matrix. At minimum:
 - Save/load preserves company state.
 
 ### Phone, voice and audio
-- Phone works with touch and mouse.
+- Phone UI and all core interactions work with touch. No mouse dependency.
 - Notifications are state-driven.
 - Microphone permission is explicit.
 - Voice fallback works if speech services fail.
@@ -778,7 +800,7 @@ Create a traceable test matrix. At minimum:
 - No exterior quality rule silently removes gameplay or simulation.
 - Audio source quality remains consistent between interior/exterior.
 - FPS, frame time, memory, CPU/GPU, loading and thermal behavior measured on named hardware.
-- Test weak/mid/high Android devices and representative Windows hardware.
+- Test low/mid/high-tier Android phones and tablets. Do not test or target Windows.
 - Test dense NPC scenes, rain, indoor/outdoor transitions, vehicles, CINE.
 
 ### Persistence
@@ -806,7 +828,7 @@ Keep unresolved items visible in a decision log, including:
 - Runtime NPC population size.
 - Detailed company financial model, salaries, dividends, taxes, and economy.
 - City map boundaries and district names.
-- Minimum Android and recommended PC specifications.
+- Minimum and recommended Android device specifications only.
 - Localization beyond Vietnamese-first support.
 - Paid services/assets/cloud compute/plugins.
 
@@ -826,7 +848,7 @@ Before extensive coding, return a concise but substantive report containing:
 ### B. Environment capability
 - State actual available tools, runtime, filesystem, engine, and build capability.
 - State clearly whether genuine UE5 project creation/building is possible here.
-- State Android/Windows packaging capability only if verified.
+- State Android packaging capability only if verified. Windows packaging is not part of this project.
 
 ### C. Understanding
 - Summarize the product and non-negotiable requirements.
