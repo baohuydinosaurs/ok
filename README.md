@@ -23,7 +23,7 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | Simulation clock and NPC schedule source | IMPLEMENTED, NOT COMPILED |
 | Local save/load source | IMPLEMENTED, NOT COMPILED |
 | Data-driven floor definition and access component | IMPLEMENTED, NOT COMPILED |
-| Elevator travel/access controller source | IMPLEMENTED, NOT COMPILED |\n| Elevator Blueprint events and timed door-state machine | IMPLEMENTED, NOT COMPILED |
+| Elevator travel/access controller source | IMPLEMENTED, NOT COMPILED |\n| Elevator Blueprint events and timed door-state machine | IMPLEMENTED, NOT COMPILED |\n| NPC base character with age/height validation and schedule component | IMPLEMENTED, NOT COMPILED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
