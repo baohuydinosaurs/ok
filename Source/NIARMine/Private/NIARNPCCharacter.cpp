@@ -1,0 +1,40 @@
+#include "NIARNPCCharacter.h"
+#include "NIARNPCScheduleComponent.h"
+#include "Components/CapsuleComponent.h"
+
+ANIARNPCCharacter::ANIARNPCCharacter()
+{
+    PrimaryActorTick.bCanEverTick = false;
+    ScheduleComponent = CreateDefaultSubobject<UNIARNPCScheduleComponent>(TEXT("ScheduleComponent"));
+}
+
+void ANIARNPCCharacter::OnConstruction(const FTransform& Transform)
+{
+    Super::OnConstruction(Transform);
+    ApplyValidatedIdentity();
+}
+
+void ANIARNPCCharacter::BeginPlay()
+{
+    Super::BeginPlay();
+    ApplyValidatedIdentity();
+}
+
+void ANIARNPCCharacter::SetIdentity(FText NewDisplayName, int32 NewAge, float NewHeightMeters)
+{
+    DisplayName = NewDisplayName;
+    Age = NewAge;
+    HeightMeters = NewHeightMeters;
+    ApplyValidatedIdentity();
+}
+
+void ANIARNPCCharacter::ApplyValidatedIdentity()
+{
+    Age = FMath::Clamp(Age, 25, 50);
+    HeightMeters = FMath::Clamp(HeightMeters, 1.681f, 2.5f);
+
+    if (UCapsuleComponent* Capsule = GetCapsuleComponent())
+    {
+        Capsule->SetCapsuleHalfHeight(HeightMeters * 50.0f, true);
+    }
+}
