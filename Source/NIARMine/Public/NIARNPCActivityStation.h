@@ -17,12 +17,16 @@ class NIARMINE_API ANIARNPCActivityStation : public AActor
 
 public:
     ANIARNPCActivityStation();
+    virtual void Tick(float DeltaSeconds) override;
 
     UFUNCTION(BlueprintPure, Category="NIAR|NPC|Station")
     bool CanServe(FName RequestedTag) const;
 
     UFUNCTION(BlueprintCallable, Category="NIAR|NPC|Station")
     bool TryServeNPC(ANIARNPCCharacter* NPC);
+
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Station")
+    int32 GetWaitingCount() const { return WaitingNPCs.Num() + (ActiveNPC.IsValid() ? 1 : 0); }
 
     UFUNCTION(BlueprintPure, Category="NIAR|NPC|Station")
     int32 GetRemainingStock() const { return StockCount; }
@@ -33,6 +37,9 @@ protected:
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
     FName DestinationTag = TEXT("NIAR_Drinking");
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station", meta=(ClampMin="0.1"))
+    float ServiceDurationSeconds = 4.0f;
 
     /** Negative value means unlimited stock. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station", meta=(ClampMin="-1"))
@@ -58,4 +65,10 @@ protected:
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
     float ThirstCost = 0.0f;
+
+private:
+    void CompleteActiveService();
+    TArray<TWeakObjectPtr<ANIARNPCCharacter>> WaitingNPCs;
+    TWeakObjectPtr<ANIARNPCCharacter> ActiveNPC;
+    float ServiceSecondsRemaining = 0.0f;
 };
