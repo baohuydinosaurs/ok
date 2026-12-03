@@ -8,6 +8,13 @@ class UNIARNPCScheduleComponent;
 class UNIARNPCNeedsComponent;
 class UNIARNPCNavigationComponent;
 class UNIAREmployeeComponent;
+class UNIARSocialProfileComponent;
+class UNIARRelationshipComponent;
+class UNIARMemoryComponent;
+class UNIAREmotionComponent;
+class UNIARHabitComponent;
+class UNIARFamilyComponent;
+class UNIARConversationComponent;
 
 /** Base human NPC. Identity constraints are enforced in native code. */
 UCLASS()
@@ -48,6 +55,14 @@ public:
     UFUNCTION(BlueprintPure, Category="NIAR|NPC|Employment")
     UNIAREmployeeComponent* GetEmployeeComponent() const { return EmployeeComponent; }
 
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Social") UNIARSocialProfileComponent* GetSocialProfile() const { return SocialProfileComponent; }
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Social") UNIARRelationshipComponent* GetRelationships() const { return RelationshipComponent; }
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Social") UNIARMemoryComponent* GetMemory() const { return MemoryComponent; }
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Social") UNIAREmotionComponent* GetEmotion() const { return EmotionComponent; }
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Social") UNIARHabitComponent* GetHabits() const { return HabitComponent; }
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Social") UNIARFamilyComponent* GetFamily() const { return FamilyComponent; }
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Social") UNIARConversationComponent* GetConversation() const { return ConversationComponent; }
+
     UFUNCTION(BlueprintPure, Category="NIAR|NPC|Identity")
     FGuid GetPersistentId() const { return PersistentId; }
 
@@ -75,6 +90,14 @@ protected:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Employment")
     TObjectPtr<UNIAREmployeeComponent> EmployeeComponent;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Social") TObjectPtr<UNIARSocialProfileComponent> SocialProfileComponent;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Social") TObjectPtr<UNIARRelationshipComponent> RelationshipComponent;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Social") TObjectPtr<UNIARMemoryComponent> MemoryComponent;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Social") TObjectPtr<UNIAREmotionComponent> EmotionComponent;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Social") TObjectPtr<UNIARHabitComponent> HabitComponent;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Social") TObjectPtr<UNIARFamilyComponent> FamilyComponent;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Social") TObjectPtr<UNIARConversationComponent> ConversationComponent;
 
     UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="NIAR|NPC|Identity")
     FGuid PersistentId;
