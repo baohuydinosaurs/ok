@@ -8,6 +8,7 @@ class USplineComponent;
 class UBoxComponent;
 class UHierarchicalInstancedStaticMeshComponent;
 class UStaticMesh;
+class UPrimitiveComponent;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FNIARParkingSlotChanged, int32, SlotIndex, AActor*, Occupant, bool, bOccupied);
 
@@ -38,7 +39,7 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Parking|Dimensions", meta=(ClampMin="200.0"))
     float SlotDepth = 550.f;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Parking|Dimensions"))
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Parking|Dimensions")
     float RowOffset = 0.f;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Parking|Meshes")
