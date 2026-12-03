@@ -6,3 +6,5 @@
 .career-panel{border-color:#40515e;background:linear-gradient(125deg,#1b2637,#111b26)}.career-summary{font-size:11px!important;color:#c7d9ff!important;line-height:1.5;margin:8px 0!important}.career-panel h2{font-size:18px;margin:6px 0}.career-panel p{font-size:12px;color:var(--muted);line-height:1.6;margin:5px 0}.person .actions button{min-height:38px}
 
 .transport-panel{border-color:#31566a;background:linear-gradient(125deg,#172c38,#101b25)}.transport-panel h2{font-size:18px;margin:6px 0}.transport-panel p{font-size:12px;color:var(--muted);line-height:1.6;margin:5px 0}.transport-panel .actions{margin-top:10px}
+
+.infrastructure-panel{border-color:#4a5949;background:linear-gradient(125deg,#26342b,#111c25)}.infrastructure-panel h2{font-size:18px;margin:6px 0}.infrastructure-panel p{font-size:12px;color:var(--muted);line-height:1.65;margin:6px 0}.infrastructure-panel .actions{margin-top:10px}
