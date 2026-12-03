@@ -29,6 +29,9 @@ public:
     UFUNCTION(BlueprintPure, Category="NIAR|NPC|Identity")
     FText GetDisplayName() const { return DisplayName; }
 
+    UFUNCTION(BlueprintImplementableEvent, Category="NIAR|NPC|Animation")
+    void OnWaitingRoomSeatStateChanged(bool bIsSeated, int32 SeatIndex);
+
     UFUNCTION(BlueprintCallable, Category="NIAR|NPC|Identity")
     void SetIdentity(FText NewDisplayName, int32 NewAge, float NewHeightMeters);
 
