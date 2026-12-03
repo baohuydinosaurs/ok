@@ -105,6 +105,11 @@ This repository contains an Android-first browser runtime prototype under `web/n
 | Web work performance and promotion review | IMPLEMENTED, NOT DEVICE-TESTED |
 | Web multi-day skill training | IMPLEMENTED, NOT DEVICE-TESTED |
 | Android UI for careers, applications and training | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web vehicle registry and ownership | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web public transit stops and bus routes | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web taxi dispatch and route planning | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web traffic flow and parking state | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web NPC commute planning and Android UI | IMPLEMENTED, NOT DEVICE-TESTED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
@@ -618,3 +623,31 @@ The career state is included in local saves: skills, contracts, attendance, payr
 - Salary is paid after the corresponding workday is closed by the next simulation day. No tax, insurance, employer cash-flow or salary negotiation system is included.
 - Promotion is a simple threshold check; training currently grants a fixed skill increase on completion.
 - Career modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. JavaScript syntax parsing was performed on the new career modules, runtime and app entrypoint; this does not verify browser execution or GitHub Pages deployment.
+
+
+## Android web runtime: transport and mobility batch
+
+Ten transport modules have been added under `web/niar/transport/` and connected to `WorldRuntime`:
+
+1. **VehicleRegistry** — registers vehicles and tracks availability, type, fuel and status.
+2. **VehicleOwnershipSystem** — assigns personal vehicles to NPC owners.
+3. **TransitNetwork** — defines public transport stops and ordered routes.
+4. **BusStopSystem** — finds nearby stops and validates NPC boarding requests.
+5. **BusServiceSystem** — dispatches buses and advances them along route stops as simulation minutes pass.
+6. **TaxiDispatchSystem** — assigns the nearest available taxi and records trip completion.
+7. **RoutePlanner** — finds a shortest path through a small weighted road graph.
+8. **TrafficFlowSystem** — tracks road-segment occupancy and free/busy/congested states.
+9. **ParkingSystem** — manages parking capacity, parking and release.
+10. **CommuteDirector** — plans NPC home-to-work routes and records departure/arrival state.
+
+The demo seeds one bus, two taxis, three public-transport stops, one bus route, a small road graph, one road traffic sample and one parking lot. The Android web UI now displays a transport overview, offers a bus dispatch control, and adds NPC actions for commute planning, arrival and taxi requests. Transport state is included in local saves.
+
+### Limits and status
+
+- The road graph is a small abstract node network, not a geographic map or turn-by-turn navigation engine.
+- Commute planning currently sets a planned route and a separate manual arrival action; it does not animate movement along road segments or calculate realistic travel time.
+- Bus progress advances one stop per simulation minute, but passenger capacity, fares, timetables and vehicle movement animation are not implemented.
+- Taxi assignment and completion are state transitions; there is no animated pickup, fare calculation or route simulation.
+- Vehicle ownership, traffic occupancy and parking are available through runtime APIs, but do not yet have full management screens or an autonomous traffic simulation.
+- Public transport stops are local simulation coordinates, not real-world locations.
+- JavaScript syntax parsing passed for the ten transport modules, the runtime and the app entrypoint. This does not constitute browser integration testing. The transport batch is **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED** and GitHub Pages deployment remains unverified.
