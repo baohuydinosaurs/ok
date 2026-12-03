@@ -25,11 +25,22 @@ function drawWorldMap(){
  const cam=world.camera.get(),cell=28*cam.zoom,ox=cam.x,oy=cam.y;
  const colors={grass:"#476b4d",road:"#65717b",water:"#28617c",sand:"#b79c66",forest:"#28583f",concrete:"#78818a",park:"#56835c"};
  for(const tile of world.tileGrid.all()){const x=ox+tile.x*cell,y=oy+tile.y*cell;if(x+cell<0||y+cell<0||x>w||y>h)continue;ctx.fillStyle=colors[tile.terrain]||"#476b4d";ctx.fillRect(x,y,cell-1,cell-1)}
- for(const obj of world.mapObjects.all()){const x=ox+(obj.x+.5)*cell,y=oy+(obj.y+.5)*cell;ctx.fillStyle=obj.type==="building"?"#e0b76c":"#a7d18a";ctx.beginPath();ctx.arc(x,y,Math.max(4,cell*.28),0,Math.PI*2);ctx.fill();ctx.fillStyle="#f3f5f7";ctx.font="11px sans-serif";ctx.fillText(obj.name,x+cell*.3,y-4)}
+ for(const obj of world.mapObjects.all()){
+  const x=ox+(obj.x+.5)*cell,y=oy+(obj.y+.5)*cell;
+  if(obj.type==="fence-h"||obj.type==="fence-v"){
+   ctx.strokeStyle="#d7d0bd";ctx.lineWidth=Math.max(3,cell*.13);ctx.beginPath();
+   if(obj.type==="fence-h"){ctx.moveTo(x-cell*.5,y);ctx.lineTo(x+cell*.5,y)}else{ctx.moveTo(x,y-cell*.5);ctx.lineTo(x,y+cell*.5)}
+   ctx.stroke();continue;
+  }
+  if(obj.type==="gate"){ctx.fillStyle="#d6a84f";ctx.fillRect(x-cell*.48,y-cell*.12,cell*.96,cell*.24);ctx.fillStyle="#fff";ctx.font="bold 10px sans-serif";ctx.fillText("CỔNG",x-cell*.45,y-cell*.2);continue}
+  if(obj.type==="fountain"){ctx.fillStyle="#5ec5e8";ctx.beginPath();ctx.arc(x,y,cell*.48,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#d5f5ff";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#fff";ctx.font="bold 10px sans-serif";ctx.fillText("ĐÀI PHUN NƯỚC",x-cell*.9,y-cell*.58);continue}
+  if(obj.type==="tunnel"){ctx.fillStyle="#343e49";ctx.fillRect(x-cell*.4,y-cell*.28,cell*.8,cell*.56);ctx.fillStyle="#fff";ctx.font="9px sans-serif";ctx.fillText("HẦM",x-cell*.25,y+3);continue}
+  ctx.fillStyle=obj.type==="building"?"#e0b76c":"#a7d18a";ctx.fillRect(x-cell*.34,y-cell*.28,cell*.68,cell*.56);ctx.fillStyle="#f3f5f7";ctx.font="10px sans-serif";ctx.fillText(obj.name,x+cell*.35,y-4);
+ }
  for(const npc of world.entities.all().filter(n=>n.kind==="npc")){const p=npc.position??{x:0,y:0},x=ox+(p.x+.5)*cell,y=oy+(p.y+.5)*cell;const anim=world.simulation.animation.get(npc.id);ctx.fillStyle=anim.state==="walking"?"#8ee8e0":"#f0d66c";ctx.beginPath();ctx.arc(x,y,Math.max(4,cell*(anim.state==="walking"?.22:.19)),0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.fillText(npc.name,x+7,y-7)}
  if(selectedMapPath.length){ctx.strokeStyle="#ffe18a";ctx.lineWidth=3;ctx.beginPath();selectedMapPath.forEach((p,i)=>{const x=ox+(p.x+.5)*cell,y=oy+(p.y+.5)*cell;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.stroke()}
  const selected=world.mapInteraction.getSelection();if(selected){ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(ox+selected.x*cell,oy+selected.y*cell,cell,cell)}
- const moving=world.entities.all().filter(n=>n.kind==="npc"&&world.simulation.navigation.get(n.id)?.status==="moving").length;$("#map-status").textContent="24 × 16 ô · "+world.mapObjects.all().length+" vật thể · "+world.tileGrid.all().filter(t=>t.terrain==="road").length+" ô đường · "+moving+" NPC đang đi · "+world.streaming.loaded.size+" ô đang tải"+(selected?" · Đang chọn ô "+selected.x+","+selected.y:"");
+ const moving=world.entities.all().filter(n=>n.kind==="npc"&&world.simulation.navigation.get(n.id)?.status==="moving").length;$("#map-status").textContent="Khuôn viên NIAR MINE · Hàng rào bao quanh · Cổng chính phía mặt đường · "+world.mapObjects.all().length+" hạng mục · "+moving+" NPC đang đi"+(selected?" · Ô "+selected.x+","+selected.y:"");
 }
 function drawInteriorRoom(){
  const canvas=$("#interior-map");if(!canvas)return;const ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height,cols=8,rows=6,cw=w/cols,ch=h/rows;ctx.clearRect(0,0,w,h);ctx.fillStyle="#17232b";ctx.fillRect(0,0,w,h);
