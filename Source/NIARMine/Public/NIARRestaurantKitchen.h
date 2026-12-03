@@ -4,6 +4,8 @@
 #include "GameFramework/Actor.h"
 #include "NIARRestaurantKitchen.generated.h"
 
+class ANIARNPCCharacter;
+
 UENUM(BlueprintType)
 enum class ENIARKitchenOrderStatus : uint8
 {
@@ -63,9 +65,18 @@ public:
     UFUNCTION(BlueprintImplementableEvent, Category="NIAR|Restaurant|Kitchen")
     void OnKitchenOrderStateChanged(FGuid OrderId, FName DishId, ENIARKitchenOrderStatus NewStatus);
 
+    UFUNCTION(BlueprintImplementableEvent, Category="NIAR|Restaurant|Kitchen")
+    void OnChefWorkStageChanged(ANIARNPCCharacter* Chef, FGuid OrderId, uint8 Stage);
+
 protected:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Restaurant|Kitchen")
     TArray<FNIARKitchenRecipe> Recipes;
+
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="NIAR|Restaurant|Kitchen|Chef")
+    TObjectPtr<ANIARNPCCharacter> AssignedChef;
+
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="NIAR|Restaurant|Kitchen|Chef")
+    TObjectPtr<AActor> ChefWorkPoint;
 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Restaurant|Kitchen")
     bool bRequireTrackedIngredients = false;
@@ -88,4 +99,8 @@ private:
 
     FGuid ActiveOrder;
     float ActivePreparationRemaining = 0.0f;
+    bool bChefMoveRequested = false;
+    bool bChefHasArrived = false;
+    bool bUsingChef = false;
+    void UpdateChefWork(float DeltaSeconds);
 };
