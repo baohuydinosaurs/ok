@@ -5,6 +5,9 @@
 #include "Engine/World.h"
 #include "NIARInteractable.h"
 #include "NIARAccessComponent.h"
+#include "NIARInventoryComponent.h"
+#include "NIARWalletComponent.h"
+#include "NIARReputationComponent.h"
 
 ANIARPlayerCharacter::ANIARPlayerCharacter()
 {
@@ -30,6 +33,9 @@ ANIARPlayerCharacter::ANIARPlayerCharacter()
     FollowCamera->bUsePawnControlRotation = false;
 
     AccessComponent = CreateDefaultSubobject<UNIARAccessComponent>(TEXT("AccessComponent"));
+    InventoryComponent = CreateDefaultSubobject<UNIARInventoryComponent>(TEXT("InventoryComponent"));
+    WalletComponent = CreateDefaultSubobject<UNIARWalletComponent>(TEXT("WalletComponent"));
+    ReputationComponent = CreateDefaultSubobject<UNIARReputationComponent>(TEXT("ReputationComponent"));
 }
 
 void ANIARPlayerCharacter::BeginPlay()
