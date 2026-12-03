@@ -79,6 +79,9 @@ void ANIARIntersectionController::AdvancePhase()
             }
             break;
         case ENIARIntersectionPhase::PedestrianWalk:
+            EnterPhase(ENIARIntersectionPhase::PedestrianFlashingClearance, FMath::Max(1.f, PedestrianFlashingDuration));
+            break;
+        case ENIARIntersectionPhase::PedestrianFlashingClearance:
             EnterPhase(ENIARIntersectionPhase::PedestrianClearance, FMath::Max(1.f, PedestrianClearanceDuration));
             break;
         case ENIARIntersectionPhase::PedestrianClearance:
@@ -120,6 +123,9 @@ void ANIARIntersectionController::ApplyPhaseToSignals()
             break;
         case ENIARIntersectionPhase::PedestrianWalk:
             PedestrianAspect = ENIARPedestrianSignalAspect::Walk;
+            break;
+        case ENIARIntersectionPhase::PedestrianFlashingClearance:
+            PedestrianAspect = ENIARPedestrianSignalAspect::FlashingDontWalk;
             break;
         case ENIARIntersectionPhase::AllRedToA:
         case ENIARIntersectionPhase::AllRedToB:
