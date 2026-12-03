@@ -5,6 +5,7 @@
 #include "NIARNPCCharacter.generated.h"
 
 class UNIARNPCScheduleComponent;
+class UNIARNPCNeedsComponent;
 
 /** Base human NPC. Identity constraints are enforced in native code. */
 UCLASS()
@@ -33,6 +34,15 @@ public:
     UFUNCTION(BlueprintPure, Category="NIAR|NPC")
     UNIARNPCScheduleComponent* GetScheduleComponent() const { return ScheduleComponent; }
 
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC")
+    UNIARNPCNeedsComponent* GetNeedsComponent() const { return NeedsComponent; }
+
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Identity")
+    FGuid GetPersistentId() const { return PersistentId; }
+
+    UFUNCTION(BlueprintCallable, Category="NIAR|NPC|Identity")
+    void SetPersistentId(FGuid NewId);
+
 protected:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Identity")
     FText DisplayName;
@@ -45,6 +55,12 @@ protected:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC")
     TObjectPtr<UNIARNPCScheduleComponent> ScheduleComponent;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC")
+    TObjectPtr<UNIARNPCNeedsComponent> NeedsComponent;
+
+    UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="NIAR|NPC|Identity")
+    FGuid PersistentId;
 
 private:
     void ApplyValidatedIdentity();
