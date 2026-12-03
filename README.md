@@ -90,6 +90,14 @@ This repository contains an Android-first browser runtime prototype under `web/n
 | Group activity membership and capacity | IMPLEMENTED, NOT DEVICE-TESTED |
 | Autonomous NPC behavior director | IMPLEMENTED, NOT DEVICE-TESTED |
 | Android web UI for meetings, conversations and community goals | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web housing, home assignment and household registry | IMPLEMENTED, NOT DEVICE-TESTED |
+| Web household routines and chore scheduling | IMPLEMENTED, NOT DEVICE-TESTED |
+| NPC appointments and due-time events | IMPLEMENTED, NOT DEVICE-TESTED |
+| NPC wallets and daily budget plans | IMPLEMENTED, NOT DEVICE-TESTED |
+| Local market, stock and shopping inventory | IMPLEMENTED, NOT DEVICE-TESTED |
+| Utility bill and payment ledger | IMPLEMENTED, NOT DEVICE-TESTED |
+| Daily life director and daily wage prototype | IMPLEMENTED, NOT DEVICE-TESTED |
+| Android UI for home, wallet, market and appointments | IMPLEMENTED, NOT DEVICE-TESTED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
@@ -545,3 +553,32 @@ The web runtime save payload now includes relationships, memories, community goa
 - Social interactions use deterministic rule outcomes, not nuanced human psychology.
 - Group activities and community goals are data/state systems; they do not yet create animated world events or physically move NPCs.
 - The sample UI and modules are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. No claim is made that GitHub Pages is enabled or that the site has been launched on Android.
+
+
+## Android web runtime: everyday life, housing and economy batch
+
+This batch adds ten browser-native modules and connects them to the web runtime:
+
+1. **HousingSystem** — creates homes, defines capacity/rent/ownership fields, assigns residents and looks up a resident's home.
+2. **HouseholdSystem** — forms households, manages members and tracks shared funds.
+3. **HomeRoutineSystem** — schedules daily household chores such as cleaning, cooking, laundry and repairs.
+4. **AppointmentSystem** — books NPC appointments and emits due events at the scheduled simulation time.
+5. **NPCWalletSystem** — tracks NPC balances, income and expenses with guarded credit/debit operations.
+6. **BudgetSystem** — stores daily spending limits and budget allocations.
+7. **MarketSystem** — provides a local catalog, prices, stock and purchase transactions.
+8. **ShoppingSystem** — stores per-NPC purchased item quantities and supports consumption.
+9. **UtilityBillingSystem** — issues household utility bills and processes payment through NPC wallets.
+10. **DailyLifeDirector** — coordinates daily routine events, appointment checks and once-per-new-day wage credits.
+
+The browser UI now displays resident housing and wallet balances, home occupancy, and local market prices. Each NPC card includes a simple water purchase and appointment action. The demo seeds two homes, a small household, and a pair of recurring household chores.
+
+The local save payload now includes homes, households, chores, appointments, wallets, budgets, market stock, shopping inventories and bills. Older saves without housing data retain the default sample homes.
+
+### Limits and status
+
+- Rent, utility billing and household shared funds have data models, but automatic monthly rent collection and household bill splitting are not implemented yet.
+- Wages are a prototype daily credit for NPCs with a job, not a full employer/payroll contract.
+- Market stock and prices are local simulation values, not connected to a real economy or server.
+- Appointment due events and chore reminders do not yet cause physical NPC navigation or animated completion.
+- The current purchase UI exposes water only; other catalog items are available to the runtime API.
+- Modules and UI are **IMPLEMENTED IN SOURCE, NOT DEVICE-TESTED**. GitHub Pages deployment remains unverified.
