@@ -19,6 +19,10 @@ class NIARMINE_API ANIARPlayerCharacter : public ACharacter
 public:
     ANIARPlayerCharacter();
 
+    /** Can be bound to a large on-screen Android interaction button in UMG. */
+    UFUNCTION(BlueprintCallable, Category="NIAR|Interaction")
+    void Interact();
+
 protected:
     virtual void BeginPlay() override;
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
