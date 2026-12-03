@@ -7,6 +7,7 @@
 class UNIARNPCScheduleComponent;
 class UNIARNPCNeedsComponent;
 class UNIARNPCNavigationComponent;
+class UNIAREmployeeComponent;
 
 /** Base human NPC. Identity constraints are enforced in native code. */
 UCLASS()
@@ -44,6 +45,9 @@ public:
     UFUNCTION(BlueprintPure, Category="NIAR|NPC|Navigation")
     UNIARNPCNavigationComponent* GetNavigationComponent() const { return NavigationComponent; }
 
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Employment")
+    UNIAREmployeeComponent* GetEmployeeComponent() const { return EmployeeComponent; }
+
     UFUNCTION(BlueprintPure, Category="NIAR|NPC|Identity")
     FGuid GetPersistentId() const { return PersistentId; }
 
@@ -68,6 +72,9 @@ protected:
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Navigation")
     TObjectPtr<UNIARNPCNavigationComponent> NavigationComponent;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Employment")
+    TObjectPtr<UNIAREmployeeComponent> EmployeeComponent;
 
     UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Category="NIAR|NPC|Identity")
     FGuid PersistentId;
