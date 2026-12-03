@@ -13,8 +13,8 @@ ANIARParkingFacility::ANIARParkingFacility()
     ParkingRowSpline = CreateDefaultSubobject<USplineComponent>(TEXT("ParkingRowSpline"));
     SetRootComponent(ParkingRowSpline);
     ParkingRowSpline->SetMobility(EComponentMobility::Static);
-    ParkingRowSpline->AddSplinePoint(FVector(-1600.f, 0.f, 0.f), ESplineCoordinateSpace::Local, false);
-    ParkingRowSpline->AddSplinePoint(FVector(1600.f, 0.f, 0.f), ESplineCoordinateSpace::Local, false);
+    ParkingRowSpline->AddSplinePoint(FVector(-1680.f, 0.f, 0.f), ESplineCoordinateSpace::Local, false);
+    ParkingRowSpline->AddSplinePoint(FVector(1680.f, 0.f, 0.f), ESplineCoordinateSpace::Local, false);
     ParkingRowSpline->UpdateSpline();
 }
 
