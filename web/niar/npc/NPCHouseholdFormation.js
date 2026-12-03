@@ -1,0 +1,5 @@
+export class NPCHouseholdFormation {
+ constructor(entities,families,households,housing,events){Object.assign(this,{entities,families,households,housing,events})}
+ suggest(id){const n=this.entities.get(id);if(!n)return [];return this.entities.all().filter(x=>x.kind==="npc"&&x.id!==id&&x.status!=="deceased"&&x.district===n.district).map(x=>({npcId:x.id,name:x.name,compatibility:Math.round(100-Math.abs((n.age??25)-(x.age??25))*1.5)})).sort((a,b)=>b.compatibility-a.compatibility).slice(0,5)}
+ form(id,otherId,homeId=null){if(!this.entities.get(id)||!this.entities.get(otherId)||id===otherId)return false;const fam=this.families.create({id:"household-"+id+"-"+otherId,name:"Hộ gia đình",members:[id,otherId],homeId});if(!fam)return false;if(homeId&&this.housing?.get?.(homeId))this.housing.assign(homeId,id);this.events?.emit("household:formed",{id,otherId,homeId});return fam}
+}
