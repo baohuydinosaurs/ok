@@ -69,7 +69,7 @@ export class WorldRuntime {
     this.clock.restore(d.clock);this.entities.restore(d.entities);this.relationships.restore(d.relationships);this.memories.restore(d.memories);
     this.community.restore(d.community??[]);if(!this.community.get("campus-welcome"))this.community.create({id:"campus-welcome",title:"Chào đón cư dân mới",description:"Cùng xây dựng một cộng đồng thân thiện.",target:12});
     this.groups.restore(d.groups??[]);this.conversations.restore(d.conversations??[]);
-    this.housing.restore(d.housing??[]);this.households.restore(d.households??[]);this.chores.restore(d.chores??[]);this.appointments.restore(d.appointments??[]);
+    this.housing.restore(d.housing??[]);if(!this.housing.all().length){this.housing.addHome({id:"home-a",name:"Căn hộ A-1204",capacity:3,rent:120});this.housing.addHome({id:"home-b",name:"Căn hộ B-0802",capacity:2,rent:95});}this.households.restore(d.households??[]);this.chores.restore(d.chores??[]);this.appointments.restore(d.appointments??[]);
     this.wallets.restore(d.wallets??[]);this.budgets.restore(d.budgets??[]);this.market.restore(d.market??[]);this.shopping.restore(d.shopping??[]);this.bills.restore(d.bills??[]);
     for(const npc of this.entities.all().filter(n=>n.kind==="npc"))this.wallets.open(npc.id,npc.money??250);
     this.lastMinute=(this.clock.day-1)*1440+this.clock.minuteOfDay;this.dailyLife.lastDay=this.clock.day;this.dailyLife.lastMinute=this.clock.minuteOfDay;this.events.emit("world:loaded",{});return true;
