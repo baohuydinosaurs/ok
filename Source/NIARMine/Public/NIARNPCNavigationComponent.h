@@ -18,6 +18,8 @@ protected:
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 private:
     void HandleActivityChanged(ENIARNPCActivity Previous, ENIARNPCActivity Current);
+    void HandleNeedsChanged();
+    FName GetNeedDrivenDestinationTag(const class UNIARNPCNeedsComponent* Needs) const;
     FName GetDestinationTag(ENIARNPCActivity Activity) const;
     UPROPERTY(EditDefaultsOnly, Category="NIAR|NPC|Navigation", meta=(ClampMin="50.0"))
     float AcceptanceRadius = 120.0f;
