@@ -56,6 +56,16 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | World point-of-interest actor | IMPLEMENTED, NOT COMPILED |
 | Clearance/keycard access terminal | IMPLEMENTED, NOT COMPILED |
 | Keycard item definition | IMPLEMENTED, NOT COMPILED |
+| Company definition data asset | IMPLEMENTED, NOT COMPILED |
+| Department definition data asset | IMPLEMENTED, NOT COMPILED |
+| Job role definition data asset | IMPLEMENTED, NOT COMPILED |
+| NPC employee identity/status component | IMPLEMENTED, NOT COMPILED |
+| Employee shift schedule component | IMPLEMENTED, NOT COMPILED |
+| Work task definition data asset | IMPLEMENTED, NOT COMPILED |
+| Workstation actor foundation | IMPLEMENTED, NOT COMPILED |
+| Assigned-employee work task subsystem | IMPLEMENTED, NOT COMPILED |
+| Company financial ledger component | IMPLEMENTED, NOT COMPILED |
+| Company-funded payroll subsystem | IMPLEMENTED, NOT COMPILED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
@@ -407,3 +417,25 @@ The player character now owns native Access, Inventory, Wallet and Reputation co
 ### Limits and verification
 
 All ten modules are native C++ source and are **IMPLEMENTED, NOT COMPILED**. No Unreal Editor, UBT build, Android package, device runtime, authored Data Assets, inventory UI, wallet UI, map UI, or objective UI has been verified. Wallet, inventory, reputation and objective data are not yet wired into the existing SaveGame schema. Do not treat the reward value in an objective definition as automatically paid: reward settlement is not implemented.
+
+
+## Foundation batch: company and workforce simulation
+
+Ten additional native UE5 modules now define the first company-management layer:
+
+1. **Company definition** — Primary Data Asset with stable company ID, legal/public names, starting-capital metadata and headquarters POI reference.
+2. **Department definition** — Data Asset for department identity, purpose, parent department and office POI.
+3. **Job-role definition** — Data Asset for role title, base daily pay, clearance requirement and management flag.
+4. **Employee component** — Employee GUID, employer/department/role IDs, agreed daily pay and employment states (unemployed, active, leave, suspended, terminated). NPC base characters now own this component by default.
+5. **Shift schedule component** — Configurable workdays and one or more daily time windows, including overnight shifts. Day-of-week convention is supplied by the caller and must be standardized by the future calendar/UI layer.
+6. **Work-task definition** — Static task content, department ownership, required work units and completion-bonus metadata.
+7. **Workstation actor** — Authored workplace identity, department/role/clearance requirements, work pose and Blueprint start/stop events. It does not yet reserve seats or move employees.
+8. **Work-task subsystem** — Runtime task assignment and progress ledger. Only the assigned employee GUID can contribute progress. No task rewards are automatically paid.
+9. **Company ledger component** — Integer minor-unit income/expense accounting with change notifications. It is an accounting balance, not a bank integration.
+10. **Payroll subsystem** — Explicitly settles an approved amount from a company ledger to an employee wallet. It checks available company balance and rolls back the expense if wallet credit fails. It does not calculate payroll, taxes, overtime, benefits or automatic pay cycles.
+
+### Integration and limits
+
+The NPC base class now creates an employee component for each NPC. Payroll requires the caller to provide both the company's ledger component and the employee actor. Company definitions, departments, roles, tasks and workstation actors are content foundations; no hiring UI, org chart, recruitment, employee pathing, workstation occupancy, automatic shift attendance, performance review, business ownership/dividends or persistence integration has been built.
+
+All ten modules are **IMPLEMENTED as source, NOT COMPILED or runtime-tested**. Existing zero-budget constraint is preserved: no paid API, cloud payroll service or external asset is required.
