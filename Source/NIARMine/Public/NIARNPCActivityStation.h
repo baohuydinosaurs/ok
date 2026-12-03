@@ -41,6 +41,9 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station", meta=(ClampMin="0.1"))
     float ServiceDurationSeconds = 4.0f;
 
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station", meta=(ClampMin="50.0"))
+    float QueueSpacing = 110.0f;
+
     /** Negative value means unlimited stock. */
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station", meta=(ClampMin="-1"))
     int32 StockCount = 20;
@@ -68,6 +71,11 @@ protected:
 
 private:
     void CompleteActiveService();
+    void UpdateQueuePositions();
+    void MoveNPCToQueueSlot(ANIARNPCCharacter* NPC, int32 SlotIndex);
+    void MoveActiveNPCToServicePoint();
+    bool bActiveMovingToService = false;
+    bool bServiceInProgress = false;
     TArray<TWeakObjectPtr<ANIARNPCCharacter>> WaitingNPCs;
     TWeakObjectPtr<ANIARNPCCharacter> ActiveNPC;
     float ServiceSecondsRemaining = 0.0f;
