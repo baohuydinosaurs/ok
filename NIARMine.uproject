@@ -1,0 +1,10 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "Games",
+  "Description": "NIAR MINE | THE LIVING TOWER. Android-first UE5 simulation.",
+  "Modules": [
+    { "Name": "NIARMine", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "TargetPlatforms": [ "Android" ]
+}
