@@ -162,3 +162,23 @@ Flow:
 Blueprint animation hook: implement `OnRestaurantWaiterStageChanged(Waiter, Customer, Stage)` on a Blueprint child of the station. Stage values are 0=Disabled, 1=MoveToCustomer, 2=TakeOrder, 3=MoveToKitchen, 4=PrepareFood, 5=ReturnToCustomer, 6=DeliverFood. Use this event to drive waiter poses such as greeting, writing an order, carrying a tray, and placing food. The event reports state; no animation or food prop asset is included by this code.
 
 This is a single-waiter, single-active-order prototype. It does not yet model a menu, specific dishes, payment, kitchen inventory, cooks, multiple waiters, table reservations, or actual food objects. The preparation and delivery phases are timers, not a fully simulated kitchen. If the waiter has no AI controller or required references are missing, the station falls back to the existing counter-service behavior. UE compilation and in-engine behavior remain unverified.
+
+## Restaurant menu and kitchen order queue (source implemented, runtime unverified)
+
+A dedicated `ANIARRestaurantKitchen` actor now provides a FIFO kitchen queue:
+- Recipes map a dish ID to an ingredient ID, required ingredient units, and preparation duration.
+- Stations submit a dish order and retain its order GUID.
+- The kitchen processes one order at a time and exposes `Queued`, `Preparing`, `Ready`, and `Failed` states.
+- Optional tracked ingredient inventory can reject an order when the required ingredient stock is missing or insufficient.
+- Blueprint event `OnKitchenOrderStateChanged` exposes order transitions for kitchen animations, UI, and sound.
+
+The restaurant station now has editable `MenuItems`. Each menu entry defines a dish ID, display name, and the need recovery delivered by that dish. Implement `ChooseRestaurantDish(Customer)` in the station Blueprint to select a menu item; if it returns an invalid/unlisted dish, the first configured menu entry is used as the deterministic fallback. The station sends the selected dish to its assigned `KitchenSystem`, waits for the kitchen order to become Ready, and only then returns the waiter to the customer. A failed/missing recipe or insufficient tracked ingredients does not grant the dish's need recovery.
+
+Authoring:
+1. Place an `ANIARRestaurantKitchen` actor in the level.
+2. Add recipe rows with unique dish IDs, ingredient IDs, units, and preparation durations.
+3. If `bRequireTrackedIngredients` is enabled, populate `IngredientStock` with ingredient quantities.
+4. On the restaurant station, assign `KitchenSystem`, add `MenuItems` using the same dish IDs as the kitchen recipes, and implement `ChooseRestaurantDish` if customer-specific selection is desired.
+5. Keep the waiter and customer routes covered by NavMesh.
+
+Limitations: the menu is a data list, not yet a rendered in-game menu UI. Dish selection is delegated to Blueprint and defaults to the first item; there is no built-in price, payment, food mesh, plate/tray, chef character, ingredient supplier, spoilage, or persistence for kitchen orders/inventory. The kitchen is a deterministic queue/timer, not a cooking animation simulation. UE compilation and runtime remain unverified.
