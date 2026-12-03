@@ -48,6 +48,10 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Parking")
     bool bGenerateBayMarkings = true;
 
+    /** Only actors carrying this tag count as parked vehicles. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|Parking")
+    FName VehicleActorTag = TEXT("NIAR_Vehicle");
+
     UPROPERTY(BlueprintAssignable, Category="NIAR|Parking")
     FNIARParkingSlotChanged OnParkingSlotChanged;
 
