@@ -66,6 +66,16 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | Assigned-employee work task subsystem | IMPLEMENTED, NOT COMPILED |
 | Company financial ledger component | IMPLEMENTED, NOT COMPILED |
 | Company-funded payroll subsystem | IMPLEMENTED, NOT COMPILED |
+| NPC social profile component | IMPLEMENTED, NOT COMPILED |
+| Per-person relationship and trust component | IMPLEMENTED, NOT COMPILED |
+| Bounded NPC event memory component | IMPLEMENTED, NOT COMPILED |
+| Emotion state and intensity component | IMPLEMENTED, NOT COMPILED |
+| Daily habit evaluation component | IMPLEMENTED, NOT COMPILED |
+| NPC family-link component | IMPLEMENTED, NOT COMPILED |
+| Social event definition data asset | IMPLEMENTED, NOT COMPILED |
+| World social event log subsystem | IMPLEMENTED, NOT COMPILED |
+| Dialogue topic definition data asset | IMPLEMENTED, NOT COMPILED |
+| NPC conversation lifecycle component | IMPLEMENTED, NOT COMPILED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
@@ -439,3 +449,29 @@ Ten additional native UE5 modules now define the first company-management layer:
 The NPC base class now creates an employee component for each NPC. Payroll requires the caller to provide both the company's ledger component and the employee actor. Company definitions, departments, roles, tasks and workstation actors are content foundations; no hiring UI, org chart, recruitment, employee pathing, workstation occupancy, automatic shift attendance, performance review, business ownership/dividends or persistence integration has been built.
 
 All ten modules are **IMPLEMENTED as source, NOT COMPILED or runtime-tested**. Existing zero-budget constraint is preserved: no paid API, cloud payroll service or external asset is required.
+
+
+## Foundation batch: NPC social life and relationships
+
+Ten independent native UE5 modules have been added for the social simulation layer:
+
+1. **Social profile component** — Public-facing name and authored personality archetype. It does not infer protected traits or generate identity data.
+2. **Relationship component** — Per-person relationship type, affinity and trust, with values clamped to -100..+100 and change events.
+3. **Memory component** — Bounded event memory with participant IDs, tags, summaries, importance and simulation-minute timestamps.
+4. **Emotion component** — Explicit emotion state and normalized intensity from 0 to 1, with change notifications.
+5. **Habit component** — Authored daily habit windows, tolerance and strength; exposes the strongest habit due at a supplied minute of day.
+6. **Family component** — Family links keyed by persistent person GUID, with authored kinship roles.
+7. **Social event definition** — Data Asset for event identity, title, description and intended affinity/trust deltas. No automatic effect application is wired yet.
+8. **Social event subsystem** — Bounded world event log for two participants, event ID and simulation-minute timestamp.
+9. **Dialogue topic definition** — Data Asset for topic identity, player prompt and optional relationship tag requirement. No dialogue tree/content runner is included.
+10. **Conversation component** — Minimal conversation lifecycle state with begin/end events and partner reference. No voice, text generation, line selection or distance-based interruption is implemented.
+
+### NPC integration and Android-only workflow
+
+The NPC base character now creates the social profile, relationship, memory, emotion, habit, family and conversation components by default, in addition to its existing identity, needs, schedule, navigation and employment components.
+
+**Development workflow constraint:** The owner currently has Android only. Continue using browser-accessible GitHub/web workflows and source-level changes that can be reviewed from Android. Do not require a desktop PC, local Unreal Editor, local terminal or paid build service. Do not claim a native UE5 build, web build, APK or playable test unless a real build/test environment has actually run it. The current repository remains a native UE5 Android project source tree; browser editing is not itself a web-game conversion.
+
+### Limits and verification
+
+The ten modules and NPC integration are **IMPLEMENTED as source, NOT COMPILED**. Social components are not yet connected to the existing SaveGame serializer, dialogue UI, animation/face rig, NPC utility AI, world event triggers or a complete relationship graph. The event definition's affinity/trust deltas are metadata only; callers must explicitly apply them through relationship APIs.
