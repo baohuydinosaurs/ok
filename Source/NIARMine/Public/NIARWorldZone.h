@@ -5,6 +5,7 @@
 #include "NIARWorldZone.generated.h"
 
 class UBoxComponent;
+class UPrimitiveComponent;
 class UMaterialInterface;
 class UStaticMesh;
 
