@@ -4,6 +4,8 @@
 #include "Subsystems/WorldSubsystem.h"
 #include "NIARWorldSubsystem.generated.h"
 
+DECLARE_MULTICAST_DELEGATE_OneParam(FNIARMinuteAdvanced, float);
+
 /** Deterministic in-game clock. Simulation time is independent of wall-clock time. */
 UCLASS()
 class NIARMINE_API UNIARWorldSubsystem : public UWorldSubsystem
@@ -11,6 +13,8 @@ class NIARMINE_API UNIARWorldSubsystem : public UWorldSubsystem
     GENERATED_BODY()
 
 public:
+    FNIARMinuteAdvanced OnMinuteAdvanced;
+
     virtual void OnWorldBeginPlay(UWorld& InWorld) override;
     virtual void Deinitialize() override;
 
