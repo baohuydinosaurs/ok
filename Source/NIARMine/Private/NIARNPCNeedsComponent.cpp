@@ -96,6 +96,7 @@ void UNIARNPCNeedsComponent::SetNeeds(float NewHunger, float NewThirst, float Ne
     Hygiene = NewHygiene;
     ClampNeeds();
     OnNeedsChanged.Broadcast();
+    OnNeedsChangedNative.Broadcast();
 }
 
 void UNIARNPCNeedsComponent::ApplyNeedRecovery(float HungerRecovery, float ThirstRecovery,
@@ -108,6 +109,7 @@ void UNIARNPCNeedsComponent::ApplyNeedRecovery(float HungerRecovery, float Thirs
     Hygiene += HygieneRecovery;
     ClampNeeds();
     OnNeedsChanged.Broadcast();
+    OnNeedsChangedNative.Broadcast();
 }
 
 void UNIARNPCNeedsComponent::ClampNeeds()
