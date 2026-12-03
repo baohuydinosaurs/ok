@@ -1,0 +1,36 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "NIARPlayerCharacter.generated.h"
+
+class UCameraComponent;
+class USpringArmComponent;
+
+/**
+ * Touch-first third-person player pawn.
+ * Axis names are configured in DefaultInput.ini and driven by UE virtual joysticks.
+ */
+UCLASS()
+class NIARMINE_API ANIARPlayerCharacter : public ACharacter
+{
+    GENERATED_BODY()
+
+public:
+    ANIARPlayerCharacter();
+
+protected:
+    virtual void BeginPlay() override;
+    virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+
+    void MoveForward(float Value);
+    void MoveRight(float Value);
+    void TurnCamera(float Value);
+    void LookCamera(float Value);
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|Camera")
+    TObjectPtr<USpringArmComponent> CameraBoom;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|Camera")
+    TObjectPtr<UCameraComponent> FollowCamera;
+};
