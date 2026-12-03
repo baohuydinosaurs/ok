@@ -26,9 +26,6 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="NIAR|Environment|Weather")
     FName WindParameter = TEXT("NIAR_WindStrength");
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="NIAR|Environment|Weather")
-    bool bApplyToAllPrimitiveComponents = true;
-
     UFUNCTION(BlueprintCallable, Category="NIAR|Environment|Weather")
     void RefreshWeatherMaterials();
 
