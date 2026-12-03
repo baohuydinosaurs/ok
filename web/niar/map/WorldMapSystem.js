@@ -19,9 +19,9 @@ export class WorldMapSystem {
   // Central fountain is the campus focal point.
   place("campus-fountain","fountain","ĐÀI PHUN NƯỚC TRUNG TÂM",12,8,false);
   // All front-facing commercial buildings face inward toward the fountain.
-  place("campus-hotel","building","NIAR MINE GRAND HOTEL · MẶT TIỀN ↘",7,10);
+  place("campus-hotel","building","NIAR MINE GRAND HOTEL · MẶT TIỀN ↗",7,10);
   place("campus-cafe","building","QUÁN CAFE · cạnh khách sạn",5,11);
-  place("campus-mall","building","TRUNG TÂM THƯƠNG MẠI · MẶT TIỀN ↙",17,10);
+  place("campus-mall","building","TRUNG TÂM THƯƠNG MẠI · MẶT TIỀN ↖",17,10);
   place("campus-restaurant","building","NHÀ HÀNG · cạnh TTTM",19,11);
   // Rear underground garage access and front main gate.
   place("campus-garage-ramp","tunnel","Lối hầm lên bãi xe",12,1,false);
