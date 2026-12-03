@@ -1,0 +1,61 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "NIARNPCActivityStation.generated.h"
+
+class ANIARNPCCharacter;
+
+/**
+ * A logical NPC service point. Attach a visual mesh in a Blueprint child if desired.
+ * StockCount < 0 means unlimited service; zero means unavailable.
+ */
+UCLASS()
+class NIARMINE_API ANIARNPCActivityStation : public AActor
+{
+    GENERATED_BODY()
+
+public:
+    ANIARNPCActivityStation();
+
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Station")
+    bool CanServe(FName RequestedTag) const;
+
+    UFUNCTION(BlueprintCallable, Category="NIAR|NPC|Station")
+    bool TryServeNPC(ANIARNPCCharacter* NPC);
+
+    UFUNCTION(BlueprintPure, Category="NIAR|NPC|Station")
+    int32 GetRemainingStock() const { return StockCount; }
+
+protected:
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
+    TObjectPtr<USceneComponent> SceneRoot;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
+    FName DestinationTag = TEXT("NIAR_Drinking");
+
+    /** Negative value means unlimited stock. */
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station", meta=(ClampMin="-1"))
+    int32 StockCount = 20;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
+    float HungerRecovery = 0.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
+    float ThirstRecovery = 55.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
+    float EnergyRecovery = 0.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
+    float SocialRecovery = 0.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
+    float HygieneRecovery = 0.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
+    float EnergyCost = 0.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
+    float ThirstCost = 0.0f;
+};
