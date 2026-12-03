@@ -1064,3 +1064,70 @@ Three modules from the original ten-module plan have also been created as founda
 - Mood, expression, gesture and body-language outputs are lightweight simulation state, not rendered facial animation, voice acting or natural-language understanding.
 - Emotional memories are bounded per NPC and are stored as simulation events.
 - No live Android device test, production performance benchmark or GitHub Pages deployment is claimed.
+
+
+## Android web runtime: Batch 19 — 50 social behavior modules
+
+Batch 19 retains its original ten modules (01–10) and adds forty new modules (11–50). All 50 are implemented as separate JavaScript modules under `web/niar/npc/` and are registered by `LifeSimulationDirector` in `this.batch19`. The examples below are illustrative scenarios using the existing NPC ID namespace; they do not create 50 new residents.
+
+| # | Module | Responsibility | Example |
+|---:|---|---|---|
+| 1 | **NPCEmotionExpressionSystem** | Chuyển trạng thái cảm xúc thành nét mặt. | NPC 1 vui nên biểu cảm mỉm cười. |
+| 2 | **NPCGestureSystem** | Quản lý cử chỉ. | NPC 2 vẫy tay chào NPC 3. |
+| 3 | **NPCBodyLanguageSystem** | Tư thế, ánh mắt và khoảng cách. | NPC 4 căng thẳng nên đứng khép người. |
+| 4 | **NPCVoiceProfileSystem** | Hồ sơ chất giọng mô phỏng. | NPC 5 có giọng chậm và trang trọng. |
+| 5 | **NPCAdvancedDialogueSystem** | Tạo phản hồi hội thoại theo ngữ cảnh cảm xúc. | NPC 6 trả lời ngắn khi đang căng thẳng. |
+| 6 | **NPCConversationTopicSystem** | Sở thích chủ đề trò chuyện. | NPC 7 thích nói về công nghệ. |
+| 7 | **NPCRumorSystem** | Lưu tin đồn và độ tin cậy. | NPC 8 nghe một tin đồn về NPC 9. |
+| 8 | **NPCSecretSystem** | Lưu bí mật và người biết bí mật. | NPC 10 giữ riêng một bí mật. |
+| 9 | **NPCTrustEvolutionSystem** | Tiến triển mức độ tin tưởng. | NPC 11 tăng tin tưởng sau khi được giúp đỡ. |
+| 10 | **NPCSocialInteractionDirector** | Điều phối một lượt tương tác xã hội. | NPC 12 chọn trò chuyện với NPC 13. |
+| 11 | **NPCMoodDynamicsSystem** | Tâm trạng biến đổi và hồi phục theo thời gian. | NPC 14 vui sau một sự kiện tích cực. |
+| 12 | **NPCEmotionalMemorySystem** | Ghi nhớ sự kiện gắn với cảm xúc. | NPC 15 nhớ lần NPC 16 giúp mình. |
+| 13 | **NPCMoodTriggerSystem** | Kích hoạt tâm trạng theo sự kiện. | NPC 17 buồn khi bị hủy cuộc hẹn. |
+| 14 | **NPCEmotionalRegulationSystem** | Điều hòa cảm xúc. | NPC 18 bình tĩnh lại sau khi nghỉ ngơi. |
+| 15 | **NPCSocialSignalSystem** | Quan sát tín hiệu xã hội. | NPC 19 nhận thấy NPC 20 đang né ánh mắt. |
+| 16 | **NPCVoiceStyleDynamicsSystem** | Điều chỉnh nhịp và sắc thái giọng theo tâm trạng. | NPC 21 nói chậm khi buồn. |
+| 17 | **NPCSpeechPatternSystem** | Thói quen diễn đạt và độ dài câu. | NPC 22 thường nói trực tiếp, ngắn gọn. |
+| 18 | **NPCDialogueContextSystem** | Giữ ngữ cảnh hội thoại gần nhất. | NPC 23 nhớ các câu vừa trao đổi. |
+| 19 | **NPCDialogueResponseSystem** | Xếp hạng ý định phản hồi. | NPC 24 chọn xin lỗi khi người đối diện đang giận. |
+| 20 | **NPCConversationTurnSystem** | Luân phiên người nói. | NPC 25 nhường lượt cho NPC 26. |
+| 21 | **NPCConversationTopicMemory** | Ghi nhớ chủ đề từng trao đổi giữa hai NPC. | NPC 27 không lặp lại chủ đề vừa nói với NPC 28. |
+| 22 | **NPCSmallTalkSystem** | Gợi ý câu chuyện xã giao. | NPC 29 hỏi thăm ngày hôm nay. |
+| 23 | **NPCQuestionGenerationSystem** | Tạo câu hỏi từ chủ đề đã biết. | NPC 30 hỏi NPC 31 về sở thích âm nhạc. |
+| 24 | **NPCActiveListeningSystem** | Ghi nhận và xác nhận nội dung lắng nghe. | NPC 32 xác nhận đã hiểu NPC 33. |
+| 25 | **NPCConversationEndingSystem** | Kết thúc hội thoại và lưu lý do. | NPC 34 kết thúc cuộc trò chuyện tự nhiên. |
+| 26 | **NPCSocialEtiquetteSystem** | Kiểm tra phép lịch sự xã hội. | NPC 35 không ngắt lời NPC 36. |
+| 27 | **NPCRumorPropagationSystem** | Lan truyền tin đồn có giới hạn. | NPC 37 truyền tin cho một người quen. |
+| 28 | **NPCRumorVerificationSystem** | Ghi nhận chứng cứ kiểm chứng tin đồn. | NPC 38 kiểm tra thông tin trước khi tin. |
+| 29 | **NPCSecretDiscoverySystem** | Tính khả năng phát hiện bí mật qua manh mối. | NPC 39 tìm ra bí mật nhờ nhiều manh mối. |
+| 30 | **NPCTrustRepairSystem** | Khôi phục lòng tin sau xin lỗi hoặc bù đắp. | NPC 40 được NPC 41 tha thứ. |
+| 31 | **NPCTrustDecaySystem** | Giảm lòng tin khi bị thất hứa hoặc bỏ bê. | NPC 42 mất dần lòng tin sau nhiều lần thất hứa. |
+| 32 | **NPCRelationshipConflictSystem** | Theo dõi bất đồng chưa giải quyết. | NPC 43 và NPC 44 đang có mâu thuẫn. |
+| 33 | **NPCApologySystem** | Ghi nhận lời xin lỗi và sự chấp nhận. | NPC 45 xin lỗi NPC 46. |
+| 34 | **NPCBoundarySystem** | Quy tắc ranh giới cá nhân. | NPC 47 không muốn người khác chạm vào đồ riêng. |
+| 35 | **NPCGroupBehaviorSystem** | Ước lượng mức gắn kết nhóm. | NPC 48 hợp tác tốt với nhóm của mình. |
+| 36 | **NPCGroupConversationSystem** | Quản lý thành viên và lượt nói trong nhóm. | NPC 49 tham gia cuộc trò chuyện nhóm. |
+| 37 | **NPCSocialReputationSystem** | Danh tiếng trong cộng đồng. | NPC 50 được cộng đồng đánh giá tích cực. |
+| 38 | **NPCStatusDynamicsSystem** | Vị thế xã hội dựa trên uy tín và đóng góp. | NPC 1 được cộng đồng công nhận. |
+| 39 | **NPCSocialNormSystem** | Quy tắc ứng xử của cộng đồng. | NPC 2 tuân thủ quy tắc khu dân cư. |
+| 40 | **NPCCooperationSystem** | Nhiệm vụ hợp tác và đóng góp. | NPC 3 và NPC 4 cùng sửa công viên. |
+| 41 | **NPCCompetitionSystem** | Thi đua thân thiện và bảng điểm. | NPC 5 thi chạy với NPC 6. |
+| 42 | **NPCEmpathySystem** | Gợi ý phản ứng đồng cảm. | NPC 7 an ủi NPC 8 khi buồn. |
+| 43 | **NPCPersuasionSystem** | Đánh giá sức thuyết phục. | NPC 9 thuyết phục NPC 10 tham gia sự kiện. |
+| 44 | **NPCDeceptionDetectionSystem** | Phát hiện mâu thuẫn giữa lời khai và dữ kiện đã biết. | NPC 11 nhận ra câu chuyện không khớp dữ kiện. |
+| 45 | **NPCSocialEventPlanner** | Lập sự kiện cộng đồng. | NPC 12 tổ chức buổi gặp mặt. |
+| 46 | **NPCCommunityRoleSystem** | Vai trò của NPC trong cộng đồng. | NPC 13 làm tình nguyện viên. |
+| 47 | **NPCInteractionHistorySystem** | Lịch sử tương tác xã hội. | NPC 14 lưu lần gặp NPC 15. |
+| 48 | **NPCSocialCooldownSystem** | Thời gian chờ chống lặp hành động xã hội. | NPC 16 không gửi lời mời liên tục cho NPC 17. |
+| 49 | **NPCHumanBehaviorDirector** | Điều phối hành vi xã hội theo tâm trạng và tình huống. | NPC 18 chọn rút lui khi quá căng thẳng. |
+| 50 | **NPCSocialBehaviorRulesSystem** | Luật cho phép hoặc chặn hành vi xã hội. | NPC 19 chỉ vào phòng riêng khi được mời. |
+
+### Integration and constraints
+
+- The original modules 01–10 were preserved; modules 11–50 are additive. No original module was replaced.
+- `LifeSimulationDirector` constructs the Batch 19 systems, connects the interaction director to trust, etiquette and interaction history, and includes module state in snapshot/restore where supported.
+- These are deterministic local simulation systems. They do not call an external LLM, generate real audio, or perform psychological assessment.
+- NPC examples are references to existing entities. No module in this batch creates NPC entities.
+- The global population ceiling remains **1,000 NPC entities total**, including living, deceased and hibernated entities.
+- Source files and integration were committed to `main`. No live Android device test or production benchmark is claimed.
