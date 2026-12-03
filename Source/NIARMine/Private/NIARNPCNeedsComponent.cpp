@@ -83,6 +83,7 @@ void UNIARNPCNeedsComponent::HandleMinuteAdvanced(float HourOfDay)
 
     ClampNeeds();
     OnNeedsChanged.Broadcast();
+    OnNeedsChangedNative.Broadcast();
 }
 
 void UNIARNPCNeedsComponent::SetNeeds(float NewHunger, float NewThirst, float NewEnergy,
