@@ -852,3 +852,31 @@ The runtime now updates NPC navigation during simulation frames and saves/restor
 - Building-map links are explicit records and do not yet synchronize building placement, construction completion or interiors automatically.
 - Interaction points are abstract map coordinates; NPCs do not yet open doors, enter buildings, use furniture or execute location-specific activities.
 - NPC movement is integrated into the browser runtime but **NOT DEVICE-TESTED**. Syntax checks do not prove full browser integration, Android execution or GitHub Pages deployment.
+
+
+## Android web runtime: NPC actions, building entry and interior activities batch
+
+Ten more independent modules extend the resident simulation into building interiors:
+
+1. **NPCActionSystem** — queues and tracks resident actions.
+2. **ObjectInteractionSystem** — resolves interactions with placed objects.
+3. **DoorSystem** — registers doors and tracks open, closed and locked states.
+4. **BuildingEntranceSystem** — maps outdoor entrance points to building and room records.
+5. **InteriorNavigationSystem** — finds simple grid routes inside rooms and advances residents along them.
+6. **FurnitureInteractionSystem** — validates nearby furniture use and applies simple needs recovery.
+7. **AnimationController** — tracks short action animation states.
+8. **PhysicsWorldSystem** — provides a lightweight velocity/body simulation foundation.
+9. **TriggerZoneSystem** — detects residents entering and leaving world-coordinate trigger zones.
+10. **ActivitySimulationDirector** — coordinates entry requests, doors, interior navigation, furniture use, animation, physics and triggers.
+
+The browser UI now lets a resident walk to the sample apartment entrance, enter the living room, move to the sofa, use it to recover energy, and leave the building. A small 8 × 6 room view displays the sofa and residents currently inside. Activity state, door state, entrance definitions, pending entry requests and interior routes are included in local save/load.
+
+### Limits and status
+
+- Only the sample apartment entrance and living room are wired into the demonstration. Other buildings do not yet have generated doors, rooms or walkable interiors.
+- Interior movement is discrete tile stepping on a small abstract grid. It is not a 3D walkable floor plan, and room furniture is represented by simple shapes.
+- Furniture effects are illustrative needs adjustments, not detailed animations or full object-specific activity workflows.
+- The physics module is a lightweight body/velocity foundation and is not yet connected to a full collision solver, rigid-body simulation or map movement.
+- Trigger zones currently observe outdoor world positions; interior-specific trigger logic is still basic.
+- The action queue and animation controller are foundations; most resident activities are still explicit UI actions rather than a fully autonomous action planner.
+- JavaScript syntax and integration structure were checked. This does **NOT** establish live browser execution, Android device testing or GitHub Pages deployment.
