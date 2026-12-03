@@ -106,11 +106,25 @@ void ANIARRoadSpline::RebuildRoad()
 
     const float SafeRoadWidth = FMath::Max(100.f, RoadWidth);
     const float SafeSidewalkWidth = FMath::Max(50.f, SidewalkWidth);
+    const float SafeCurbWidth = FMath::Max(5.f, CurbWidth);
 
     // Meshes are authored 100 cm wide across local Y; scale adjusts to configured dimensions.
     BuildSplineStrip(RoadSurfaceMesh, 0.f, SafeRoadWidth / 100.f, TEXT("RoadSurface"));
 
-    const float SidewalkOffset = SafeRoadWidth * 0.5f + SidewalkGap + SafeSidewalkWidth * 0.5f;
+    if (bGenerateCenterLaneMarking && LaneMarkingMesh)
+    {
+        BuildSplineStrip(LaneMarkingMesh, 0.f, FMath::Max(0.02f, LaneMarkingWidth / 100.f), TEXT("CenterLaneMarking"));
+    }
+
+    if (bGenerateCurbs && CurbMesh)
+    {
+        const float CurbOffset = SafeRoadWidth * 0.5f + SafeCurbWidth * 0.5f;
+        BuildSplineStrip(CurbMesh, -CurbOffset, SafeCurbWidth / 100.f, TEXT("LeftCurb"));
+        BuildSplineStrip(CurbMesh, CurbOffset, SafeCurbWidth / 100.f, TEXT("RightCurb"));
+    }
+
+    const float SidewalkOffset = SafeRoadWidth * 0.5f + (bGenerateCurbs && CurbMesh ? SafeCurbWidth : 0.f)
+        + SidewalkGap + SafeSidewalkWidth * 0.5f;
     if (bGenerateLeftSidewalk)
     {
         BuildSplineStrip(SidewalkMesh, -SidewalkOffset, SafeSidewalkWidth / 100.f, TEXT("LeftSidewalk"));
