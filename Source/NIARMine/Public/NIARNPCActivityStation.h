@@ -6,6 +6,8 @@
 
 class ANIARNPCCharacter;
 
+enum class ENIARWaiterStage : uint8 { Disabled, MoveToCustomer, TakeOrder, MoveToKitchen, PrepareFood, ReturnToCustomer, DeliverFood };
+
 /**
  * A logical NPC service point. Attach a visual mesh in a Blueprint child if desired.
  * StockCount < 0 means unlimited service; zero means unavailable.
@@ -86,8 +88,16 @@ private:
     void RemoveFromSeatedList(ANIARNPCCharacter* NPC, bool bNotifyCalled);
     void MoveNPCToQueueSlot(ANIARNPCCharacter* NPC, int32 SlotIndex);
     void MoveActiveNPCToServicePoint();
+    void StartWaiterWorkflow();
+    void TickWaiterWorkflow(float DeltaSeconds);
+    void ReleaseActiveCustomerSeat();
+    AActor* GetActiveCustomerSeatPoint() const;
+    void CompleteRestaurantDelivery();
     bool bActiveMovingToService = false;
     bool bServiceInProgress = false;
+    ENIARWaiterStage WaiterStage = ENIARWaiterStage::Disabled;
+    float WaiterStageSecondsRemaining = 0.0f;
+    bool bWaiterMoveRequested = false;
     TArray<TWeakObjectPtr<ANIARNPCCharacter>> WaitingNPCs;
     TArray<TWeakObjectPtr<ANIARNPCCharacter>> SeatedNPCs;
     TMap<TWeakObjectPtr<ANIARNPCCharacter>, int32> SeatedSeatAssignments;
