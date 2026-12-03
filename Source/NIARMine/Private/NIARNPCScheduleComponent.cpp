@@ -32,15 +32,22 @@ void UNIARNPCScheduleComponent::EndPlay(const EEndPlayReason::Type EndPlayReason
     Super::EndPlay(EndPlayReason);
 }
 
+void UNIARNPCScheduleComponent::SetCurrentActivity(ENIARNPCActivity NewActivity)
+{
+    if (CurrentActivity == NewActivity) return;
+    const ENIARNPCActivity Previous = CurrentActivity;
+    CurrentActivity = NewActivity;
+    OnActivityChanged.Broadcast(Previous, CurrentActivity);
+}
+
 void UNIARNPCScheduleComponent::HandleMinuteAdvanced(float HourOfDay)
 {
-    CurrentActivity = EvaluateActivity(HourOfDay);
+    SetCurrentActivity(EvaluateActivity(HourOfDay));
 }
 
 ENIARNPCActivity UNIARNPCScheduleComponent::EvaluateActivity(float HourOfDay) const
 {
     const float Hour = FMath::Fmod(FMath::Max(0.0f, HourOfDay), 24.0f);
-
     if (Hour >= SleepHour || Hour < WakeHour) return ENIARNPCActivity::Sleeping;
     if (Hour < WakeHour + 0.75f) return ENIARNPCActivity::Preparing;
     if (Hour >= WorkStartHour - 0.5f && Hour < WorkStartHour) return ENIARNPCActivity::Commuting;
@@ -62,7 +69,7 @@ void UNIARNPCScheduleComponent::RefreshFromWorldClock()
     {
         if (const UNIARWorldSubsystem* Clock = World->GetSubsystem<UNIARWorldSubsystem>())
         {
-            CurrentActivity = EvaluateActivity(Clock->GetTimeOfDayHours());
+            SetCurrentActivity(EvaluateActivity(Clock->GetTimeOfDayHours()));
         }
     }
 }
