@@ -56,6 +56,24 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station", meta=(ClampMin="0.1"))
     float ServiceDurationSeconds = 4.0f;
 
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="NIAR|NPC|Restaurant")
+    bool bEnableWaiterDelivery = false;
+
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="NIAR|NPC|Restaurant")
+    TObjectPtr<ANIARNPCCharacter> AssignedWaiter;
+
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="NIAR|NPC|Restaurant")
+    TObjectPtr<AActor> KitchenPoint;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Restaurant", meta=(ClampMin="0.1"))
+    float OrderTakingSeconds = 3.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Restaurant", meta=(ClampMin="0.1"))
+    float FoodPreparationSeconds = 12.0f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Restaurant", meta=(ClampMin="0.1"))
+    float FoodDeliverySeconds = 2.0f;
+
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station", meta=(ClampMin="50.0"))
     float QueueSpacing = 110.0f;
 
