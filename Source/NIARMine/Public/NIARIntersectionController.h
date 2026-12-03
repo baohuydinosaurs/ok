@@ -16,6 +16,7 @@ enum class ENIARIntersectionPhase : uint8
     ApproachB_Amber,
     AllRedToA,
     PedestrianWalk,
+    PedestrianFlashingClearance,
     PedestrianClearance
 };
 
@@ -52,7 +53,10 @@ public:
     float PedestrianWalkDuration = 10.f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="NIAR|Traffic|Intersection|Timing", meta=(ClampMin="1.0"))
-    float PedestrianClearanceDuration = 5.f;
+    float PedestrianFlashingDuration = 3.f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="NIAR|Traffic|Intersection|Timing", meta=(ClampMin="1.0"))
+    float PedestrianClearanceDuration = 2.f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="NIAR|Traffic|Intersection")
     bool bControllerEnabled = true;
