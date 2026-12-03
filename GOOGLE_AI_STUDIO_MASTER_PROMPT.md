@@ -1,5 +1,5 @@
 # NIAR MINE | THE LIVING TOWER
-# GOOGLE AI STUDIO MASTER EXECUTION PROMPT
+# GEMINI INDEPENDENT AGENT MASTER EXECUTION PROMPT
 **Document type:** Production handoff and execution directive  
 **Baseline specification:** `niar.txt`, Master Project Specification v1.1  
 **Canonical source:** https://github.com/baohuydinosaurs/ok/blob/main/niar.txt  
@@ -25,13 +25,17 @@ This is a hard, current owner decision and takes precedence over any older platf
 - Use mobile rendering paths and features only after verifying Android support in the chosen UE5 version and target devices. Do not assume desktop-only rendering features are available or affordable on mobile. Provide scalable quality tiers without violating the owner's interior/exterior graphics rules.
 - Profile sustained sessions, not just short benchmark runs. Test heat, frame pacing, memory growth, shader compilation stutter, loading, app pause/resume, save interruption, and low-memory recovery.
 - Define minimum/recommended Android hardware from measured evidence. Never invent device compatibility or claim an APK exists unless a real build was produced and installed/tested on named hardware.
-- If the current AI Studio environment cannot build UE5 Android packages, state that limitation plainly. Still produce useful Android-first UE5 source, configuration, asset budgets, touch UX specifications, test plans, and build instructions where genuinely possible. Do not substitute an HTML/browser game and call it the product.
+- If Gemini's currently available tools and execution environment cannot build UE5 Android packages, state that limitation plainly. Still produce useful Android-first UE5 source, configuration, asset budgets, touch UX specifications, test plans, and build instructions where genuinely possible. Do not substitute an HTML/browser game and call it the product.
 - Preserve the complete gameplay, simulation, tower, NPC, company, audio, and visual requirements from `niar.txt` unless they directly conflict with this explicit Android-only platform decision. The exterior/interior dual-graphics requirement remains in force, but must be engineered around mobile hardware rather than desktop assumptions.
 - Zero budget remains absolute unless the owner explicitly approves spending. Do not rely on paid cloud builds, paid APIs, or paid services.
 
 When older source text mentions Windows, desktop, office laptops, gaming PCs, mouse/keyboard support, or PC specifications, treat those as superseded platform targets. Keep only genuinely platform-independent requirements. Do not quietly reintroduce Windows in roadmaps, test matrices, deliverables, architecture diagrams, or future recommendations.
 
 ---
+
+## EXECUTION TARGET: GEMINI OUTSIDE GOOGLE AI STUDIO
+
+This prompt is written for Gemini used independently, outside Google AI Studio. Do not assume or require Google AI Studio, its app builder, its preview runtime, or any AI Studio-specific workflow. Use only tools actually available in the Gemini environment in which this prompt is pasted (for example, user-authorized GitHub/repository access, file editing, terminal, and build/test tools if genuinely available). First inspect and report those actual capabilities. If a capability is unavailable, state that clearly and provide complete artifacts/instructions that can be used elsewhere. Never pretend to have accessed or changed a repository, run a command, built an APK, or tested a device unless it actually happened.
 
 ## 0. HOW TO USE THIS PROMPT
 
@@ -97,7 +101,7 @@ When creating code or project files:
 
 ## 2. FIRST ACTION: ENVIRONMENT AND SOURCE AUDIT
 
-Before large-scale implementation, inspect the current Google AI Studio environment and report:
+Before large-scale implementation, inspect the current Gemini's actual execution environment and report:
 
 1. Can you access the complete GitHub source specification?
 2. Can you read and write project files?
@@ -940,4 +944,4 @@ Do not claim work is underway if no tool action or artifact creation has occurre
 
 **Start now with the complete source audit and environment capability report. Then proceed to real, testable work.**
 
-END OF GOOGLE AI STUDIO MASTER EXECUTION PROMPT
+END OF GEMINI INDEPENDENT AGENT MASTER EXECUTION PROMPT
