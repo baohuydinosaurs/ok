@@ -26,6 +26,13 @@ void UNIARNPCNavigationComponent::EndPlay(const EEndPlayReason::Type Reason){
  Super::EndPlay(Reason);
 }
 void UNIARNPCNavigationComponent::HandleActivityChanged(ENIARNPCActivity,ENIARNPCActivity){ RefreshActivityDestination(); }
+void UNIARNPCNavigationComponent::NotifyStationServiceCompleted(AActor* Station){
+ if(CurrentDestinationActor.Get()!=Station)return;
+ bHasActivityDestination=false;
+ CurrentDestinationActor.Reset();
+ CurrentDestinationTag=NAME_None;
+ RefreshActivityDestination();
+}
 void UNIARNPCNavigationComponent::HandleNeedsChanged(){ RefreshActivityDestination(); }
 void UNIARNPCNavigationComponent::HandleMoveCompleted(FAIRequestID, TEnumAsByte<EPathFollowingResult::Type> Result){
  if(Result==EPathFollowingResult::Success) CompleteDestinationActivity();
