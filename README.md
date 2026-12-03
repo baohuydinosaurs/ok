@@ -330,3 +330,22 @@ Save schema version 3 now stores the active weather state and intensity. Loading
 ### Verification boundary
 
 These additions are native UE5 C++ source and authoring foundations only. They have not been compiled in Unreal Editor, exercised in a map, packaged, or profiled on Android. No production road, vehicle, parking, terrain, water, or environment assets are included. Route splines are not a completed traffic simulation, and parking overlap events are not a complete parking-management product.
+
+
+## Traffic signal and pedestrian crossing foundation (source implemented, UE validation pending)
+
+Added `ANIARTrafficSignal` and `ANIARPedestrianSignal` as authored signal-head actors. Each accepts an assigned static mesh/material and can drive an emissive/vector material parameter named `NIAR_SignalColor` (configurable). Traffic heads expose Red, Amber, and Green aspects. Pedestrian heads expose Don't Walk, Walk, and Flashing Don't Walk states; flashing presentation is left to the assigned Blueprint/material.
+
+Added `ANIARIntersectionController`, a deterministic two-approach signal state machine:
+- Approach A green, amber, all-red clearance.
+- Approach B green, amber, all-red clearance.
+- Queued pedestrian crossing request.
+- Pedestrian Walk and clearance phases while both vehicle approaches remain red.
+- Editable phase durations and a fail-safe all-red state when disabled.
+- Blueprint phase-change event for presentation, traffic logic, and debugging.
+
+Added `ANIARPedestrianCrossingRequest`, an overlap volume that requests a crossing from its assigned controller. It can accept any Pawn, only player-controlled Pawns, or actors carrying a configured tag. Requests are queued as a boolean and served at the next safe pedestrian phase.
+
+Authoring requirements: place one controller per compatible two-approach intersection; assign every signal head to the correct approach array; assign pedestrian signal heads; place crossing request volumes and point them to the controller; assign meshes/materials with the configured vector parameter. No signal meshes/materials are bundled.
+
+Limitations: this is a two-approach fixed-time prototype, not a general multi-lane traffic controller. It has no vehicle detectors, adaptive timing, turn arrows, protected left turns, multi-intersection coordination, emergency preemption, traffic-light networking, vehicle stopping/queue simulation, crosswalk geometry, or autonomous vehicle driving. Pedestrian Flashing Don't Walk is an exposed presentation state but is not yet inserted into the controller's phase sequence. The controller currently uses world DeltaSeconds, not the NIAR simulation clock. UE compile, map integration, and Android testing have not been performed.
