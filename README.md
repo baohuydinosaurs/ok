@@ -1131,3 +1131,70 @@ Batch 19 retains its original ten modules (01–10) and adds forty new modules (
 - NPC examples are references to existing entities. No module in this batch creates NPC entities.
 - The global population ceiling remains **1,000 NPC entities total**, including living, deceased and hibernated entities.
 - Source files and integration were committed to `main`. No live Android device test or production benchmark is claimed.
+
+
+## Android web runtime: Batch 20 NPC health, needs and wellbeing (50 modules)
+
+Batch 20 adds 50 separate wellbeing modules under `web/niar/npc/`. These modules store simulation-only resident state, use bounded records, and attach to existing NPC IDs. They do not create residents, provide medical advice, diagnose real conditions, or call external services.
+
+| # | Module | Responsibility |
+|---:|---|---|
+| 1 | **NPCVitalStatsSystem** | Vitality, constitution and resilience. |
+| 2 | **NPCHealthConditionSystem** | Non-diagnostic simulated health conditions. |
+| 3 | **NPCInjurySystem** | Simulated injuries and severity. |
+| 4 | **NPCIllnessSystem** | Temporary illness states. |
+| 5 | **NPCImmunitySystem** | Abstract resistance modifiers. |
+| 6 | **NPCRecoverySystem** | Recovery progress over simulation time. |
+| 7 | **NPCPainSystem** | Abstract pain intensity and relief. |
+| 8 | **NPCFatigueSystem** | Fatigue accumulation and reduction. |
+| 9 | **NPCSleepDebtSystem** | Unmet sleep minutes. |
+| 10 | **NPCSleepScheduleSystem** | Preferred sleep windows. |
+| 11 | **NPCSleepQualitySystem** | Restorative sleep quality. |
+| 12 | **NPCHungerSystem** | Hunger need. |
+| 13 | **NPCNutritionSystem** | Abstract nutrition balance. |
+| 14 | **NPCHydrationSystem** | Hydration need. |
+| 15 | **NPCThirstSystem** | Thirst intensity. |
+| 16 | **NPCHygieneSystem** | Personal cleanliness need. |
+| 17 | **NPCBathroomNeedsSystem** | Restroom urgency. |
+| 18 | **NPCComfortSystem** | Environmental comfort. |
+| 19 | **NPCTemperatureRegulationSystem** | Hot and cold exposure. |
+| 20 | **NPCWeatherExposureSystem** | Outdoor exposure load. |
+| 21 | **NPCStaminaSystem** | Short-term exertion reserve. |
+| 22 | **NPCEnergySystem** | Available daily energy. |
+| 23 | **NPCStressLoadSystem** | Accumulated stress load. |
+| 24 | **NPCBurnoutSystem** | Prolonged overload and recovery. |
+| 25 | **NPCMentalWellbeingSystem** | Abstract mood and wellbeing balance. |
+| 26 | **NPCRelaxationSystem** | Restorative activities. |
+| 27 | **NPCExerciseSystem** | Activity duration and exertion. |
+| 28 | **NPCFitnessProgressSystem** | Gradual simulated fitness progress. |
+| 29 | **NPCMobilitySystem** | Movement capability modifiers. |
+| 30 | **NPCDisabilitySupportSystem** | Requested support accommodations. |
+| 31 | **NPCAccessibilityNeedsSystem** | Access requirements. |
+| 32 | **NPCMedicationScheduleSystem** | Fictional in-world care schedules. |
+| 33 | **NPCTreatmentPlanSystem** | Fictional treatment milestones. |
+| 34 | **NPCFirstAidSystem** | Basic in-world aid events. |
+| 35 | **NPCHealthRiskSystem** | Aggregated simulation risk factors. |
+| 36 | **NPCHealthHistorySystem** | Bounded health event history. |
+| 37 | **NPCWellbeingGoalSystem** | Resident-defined wellbeing goals. |
+| 38 | **NPCHabitTrackingSystem** | Recurring self-care habits. |
+| 39 | **NPCRoutineAdherenceSystem** | Planned routine completion. |
+| 40 | **NPCCaregiverSystem** | Assigned care relationships. |
+| 41 | **NPCEmergencyResponseSystem** | Simulated emergency states. |
+| 42 | **NPCHealthServiceSystem** | Access to in-world services. |
+| 43 | **NPCClinicQueueSystem** | Bounded clinic waiting lists. |
+| 44 | **NPCMedicalResourceSystem** | Fictional care resource availability. |
+| 45 | **NPCHealthInsuranceSystem** | Fictional coverage flags and limits. |
+| 46 | **NPCWellbeingAssessmentSystem** | Transparent simulation-only assessments. |
+| 47 | **NPCNeedsPrioritySystem** | Urgent need ranking. |
+| 48 | **NPCWellbeingRulesSystem** | Bounded wellbeing state transitions. |
+| 49 | **NPCWellbeingDirector** | Coordinates the 48 subsystem modules. |
+| 50 | **NPCLifeSupportSystem** | Essential-needs facade over injected systems. |
+
+### Runtime contract
+
+- `NPCWellbeingModule` is the shared bounded state primitive: records are capped at 1,000 per module, values are copied on read/write, and snapshots can be restored.
+- `NPCWellbeingDirector` constructs the 48 domain modules, exposes `getModule(name)`, `ensureResident(npcId)`, `tick(minutes, activeNpcIds)`, and snapshot/restore.
+- `NPCLifeSupportSystem` is an optional facade. It uses only systems explicitly injected by the caller.
+- The 1,000-NPC world cap remains a separate global entity-registry responsibility. Batch 20 does not spawn NPCs or increase that cap.
+- The data model is illustrative game simulation, not clinical modelling. Medication/treatment entries are fictional gameplay records, not real-world instructions.
+- Source creation and GitHub integration are complete. Live browser execution, Android device testing and performance benchmarking have not been performed in this turn.
