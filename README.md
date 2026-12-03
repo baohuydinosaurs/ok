@@ -1037,3 +1037,30 @@ Ten independent modules add richer identity and daily-life profiles to residents
 - Biography chapters must be added by gameplay events; the life-story output is a structured summary, not long-form narrative generation.
 - Group participation uses the existing group membership API and is limited by each group's configured capacity.
 - Source integration has been committed. No live Android device test, production performance benchmark or GitHub Pages deployment is claimed.
+
+
+## Android web runtime: Batch 19 social expression and emotional foundations (in progress)
+
+Batch 19 preserves the original ten planned social-interaction modules and expands the batch toward 50 total modules. The first implementation slice adds five distinct supporting modules:
+
+1. **NPCMoodDynamicsSystem** — applies event-driven mood changes and gradually returns emotional values toward a resident baseline.
+2. **NPCEmotionalMemorySystem** — records bounded emotional-event memories per existing NPC and can recall them by emotion.
+3. **NPCMoodTriggerSystem** — maps named simulation events to mood effects without hard-coding those effects into dialogue or interaction code.
+4. **NPCEmotionalRegulationSystem** — provides bounded calm-down, encouragement and comfort actions.
+5. **NPCSocialSignalSystem** — lets one NPC observe another NPC's current posture, gaze, movement and active gesture.
+
+Three modules from the original ten-module plan have also been created as foundational pieces: **NPCEmotionExpressionSystem**, **NPCGestureSystem** and **NPCBodyLanguageSystem**. These are part of the original ten, not counted among the 40 additions.
+
+### Runtime integration
+
+- LifeSimulationDirector now owns and ticks the mood dynamics system.
+- Emotion expression and body-language state are evaluated for existing NPCs during life-simulation ticks.
+- Mood triggers, emotional regulation, gestures and social signals are exposed through the life director.
+- New module state is included in the life snapshot and restore path.
+- These systems attach data to existing NPC IDs; they do not spawn NPC entities or change the hard 1,000-NPC population cap.
+
+### Limits and status
+
+- Mood, expression, gesture and body-language outputs are lightweight simulation state, not rendered facial animation, voice acting or natural-language understanding.
+- Emotional memories are bounded per NPC and are stored as simulation events.
+- No live Android device test, production performance benchmark or GitHub Pages deployment is claimed.
