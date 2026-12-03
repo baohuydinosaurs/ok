@@ -58,3 +58,16 @@ Destination actor tags:
 - `NIAR_Relaxing`
 
 UE5 level setup still required: place destination actors, assign the tags above, add a NavMeshBoundsVolume covering walkable space, and build navigation data. NPCs must be spawned/placed with AI possession enabled. This code does not create rooms, furniture, schedules per individual, crowd avoidance, elevator traversal, or guarantee a reachable path. Missing destination or AI controller means no movement request is issued. No UE build or runtime test has been performed.
+
+## Needs-driven NPC goals (source implemented, runtime unverified)
+
+NPC navigation now checks urgent needs before falling back to the scheduled activity. Priority order and destination actor tags:
+1. Thirst below 25: `NIAR_Drinking`
+2. Hunger below 25: `NIAR_Eating`
+3. Energy below 20: `NIAR_Resting`
+4. Hygiene below 20: `NIAR_Hygiene`
+5. Social below 20: `NIAR_Socializing`
+
+The needs component broadcasts a native change event after simulation updates or explicit recovery, allowing navigation to reconsider the NPC's goal. Repeated movement requests are skipped while the same destination request remains active.
+
+This is goal selection and movement-request plumbing, not a complete needs-action loop. Level authors must provide tagged destination actors and NavMesh. Reaching a destination does not yet trigger eating, drinking, bathing, sleeping, or social interaction automatically; those interactions and their animations/recovery triggers remain future work. If no matching destination exists, the NPC stops rather than inventing a location. No build or runtime test has been performed.
