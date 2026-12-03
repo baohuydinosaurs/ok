@@ -224,3 +224,12 @@ The high-detail art target applies to the **entire playable world**, not only th
 Before claiming the world art pipeline is established, create and review representative UE5 scenes for: (1) tower lobby and a furnished office floor, (2) campus plaza and landscaped grounds, (3) a connected city street with traffic and storefronts, (4) a restaurant/shop interior, (5) a residential/public-service street block, and (6) a sanctuary habitat. These are art-validation slices, not substitutes for completing the world. Each slice must use real UE5 meshes, materials, lighting, collision, and streaming setup rather than static concept mockups.
 
 **Current status:** this repository currently contains gameplay/source scaffolding only. No production environment meshes, material library, texture sets, lighting scenes, foliage sets, vehicle art, character art, or finished UE5 environment levels are included. This section records the owner-facing visual direction and acceptance criteria; it does not claim that high-detail graphics have already been created or tested.
+
+
+## World-zone art authoring actor (source implemented, UE validation pending)
+
+Added `ANIARWorldZone`, a reusable UE5 authoring actor for every major world area. Supported zone types include tower interiors, campus, city streets, commercial interiors, residential districts, public services, and the wildlife sanctuary. The actor provides an overlap volume with Blueprint enter/exit events, an art-tier label, accessibility/interior-visibility requirements, references for architecture/interior/prop/foliage meshes and surface materials, plus lighting-rig and hero-landmark assignments.
+
+Use `ValidateArtReadiness` in the editor to check that a zone has a minimum set of assigned art references, materials, foliage where relevant, a lighting rig, and a landmark. These are minimum authoring gates, not a guarantee of photorealism or a substitute for visual review. Meshes and materials are soft references; this actor does not fabricate assets or automatically populate a scene.
+
+Recommended first authored zones: campus plaza, connected city street, commercial/restaurant interior, residential/public-service block, sanctuary habitat, and tower lobby/office floor. The same art-readiness rules apply outside and inside the tower. No production art assets, UE build, editor validation, or runtime overlap test are included in this commit.
