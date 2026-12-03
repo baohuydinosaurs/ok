@@ -46,6 +46,16 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | Route-bound traffic stop-line markers | IMPLEMENTED, NOT COMPILED |
 | Vehicle spline follower with speed limit and acceleration/braking | IMPLEMENTED, NOT COMPILED |
 | Signal-aware stopping at configured intersections | IMPLEMENTED, NOT COMPILED |
+| Player wallet component | IMPLEMENTED, NOT COMPILED |
+| Item definition Primary Data Asset | IMPLEMENTED, NOT COMPILED |
+| ID-based inventory component | IMPLEMENTED, NOT COMPILED |
+| Faction definition data asset | IMPLEMENTED, NOT COMPILED |
+| Per-faction reputation component | IMPLEMENTED, NOT COMPILED |
+| Objective definition data asset | IMPLEMENTED, NOT COMPILED |
+| Runtime objective progress subsystem | IMPLEMENTED, NOT COMPILED |
+| World point-of-interest actor | IMPLEMENTED, NOT COMPILED |
+| Clearance/keycard access terminal | IMPLEMENTED, NOT COMPILED |
+| Keycard item definition | IMPLEMENTED, NOT COMPILED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
