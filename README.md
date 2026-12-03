@@ -375,3 +375,25 @@ Added `UNIARVehicleRouteFollowerComponent`, an attachable component for a vehicl
 Authoring sequence: create a vehicle actor with a visible mesh and collision setup; add the route follower component; assign an authored `ANIARVehicleRoute`; add a stop-line actor for each controlled intersection approach and assign its route/controller/approach/distance; add those stop-line actors to the vehicle component's StopLines array; call `StartFollowingRoute` from the vehicle Blueprint or gameplay logic. The actor should carry the `NIAR_Vehicle` tag if it should count toward parking occupancy.
 
 Limitations: this is a kinematic spline follower, not a complete vehicle physics or traffic AI system. It does not yet perform lane changing, car-following distance control, collision avoidance, intersection reservation, route choice, path replanning, parking maneuvers, turning decisions, pedestrian yielding, multi-lane support, or vehicle spawn/despawn management. It currently follows the spline's forward direction and does not interpret the route's one-way metadata. Signal stopping is based on explicitly assigned stop-line markers. The follower moves the owning actor with swept movement but does not currently reconcile route progress when a collision blocks that movement. UE compile, vehicle Blueprint integration, map behavior, and Android performance are not tested.
+
+
+## Foundation batch: economy, inventory, social standing, objectives and access
+
+Ten additional native UE5 modules have been added as separate C++ systems:
+
+1. **Wallet component** — integer minor-unit balance, validated credit/debit, overflow checks, and atomic wallet-to-wallet transfer with change events. Currency formatting and a real payment provider are not included.
+2. **Item definition** — Primary Data Asset catalog entries with stable item ID, category, description, stack limit, and base value.
+3. **Inventory component** — ID-based item stacks, add/remove/count/has queries, and change events. It does not yet resolve catalog assets, equip items, or persist through the save subsystem.
+4. **Faction definition** — authorable faction identity, display text, description, and optional emblem reference.
+5. **Reputation component** — per-faction standing clamped to -100..+100 with change notifications. No NPC dialogue or faction AI consumes it yet.
+6. **Objective definition** — static objective content and required progress/reward metadata.
+7. **Objective subsystem** — runtime objective start/progress/completion ledger with Blueprint events. It is not yet connected to SaveGame, UI, objective definitions, rewards, or world event triggers.
+8. **Point of interest actor** — stable world destination metadata for landmarks, shops, restaurants, offices, residences, public services, recreation and sanctuary locations. Discovery callback is exposed but no map/phone discovery registry exists yet.
+9. **Access terminal actor** — interactable terminal that checks the user's native clearance component and, optionally, possession of a required keycard item ID. Blueprint children provide visuals and granted/denied behavior.
+10. **Keycard definition** — item catalog specialization carrying clearance-level and access-group metadata. Current terminal authorization checks possession of its configured item ID plus the player's clearance; it does not yet compare the keycard asset's metadata to the terminal's group/level.
+
+The player character now owns native Access, Inventory, Wallet and Reputation components by default. This is a source-level integration point, not a finished inventory/economy interface.
+
+### Limits and verification
+
+All ten modules are native C++ source and are **IMPLEMENTED, NOT COMPILED**. No Unreal Editor, UBT build, Android package, device runtime, authored Data Assets, inventory UI, wallet UI, map UI, or objective UI has been verified. Wallet, inventory, reputation and objective data are not yet wired into the existing SaveGame schema. Do not treat the reward value in an objective definition as automatically paid: reward settlement is not implemented.
