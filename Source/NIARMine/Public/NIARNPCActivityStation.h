@@ -32,6 +32,16 @@ public:
     int32 GetRemainingStock() const { return StockCount; }
 
 protected:
+    /** Place seat-marker actors inside the waiting room. Array order defines FIFO seat order. */
+    UPROPERTY(EditInstanceOnly, BlueprintReadOnly, Category="NIAR|NPC|Station|Waiting Room")
+    TArray<TObjectPtr<AActor>> WaitingSeatPoints;
+
+    UFUNCTION(BlueprintImplementableEvent, Category="NIAR|NPC|Station|Waiting Room")
+    void OnNPCSeated(ANIARNPCCharacter* NPC, int32 SeatIndex);
+
+    UFUNCTION(BlueprintImplementableEvent, Category="NIAR|NPC|Station|Waiting Room")
+    void OnNPCCalledToService(ANIARNPCCharacter* NPC);
+
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NIAR|NPC|Station")
     TObjectPtr<USceneComponent> SceneRoot;
 
@@ -72,11 +82,14 @@ protected:
 private:
     void CompleteActiveService();
     void UpdateQueuePositions();
+    void UpdateSeatedWaitingNPCs();
+    void RemoveFromSeatedList(ANIARNPCCharacter* NPC, bool bNotifyCalled);
     void MoveNPCToQueueSlot(ANIARNPCCharacter* NPC, int32 SlotIndex);
     void MoveActiveNPCToServicePoint();
     bool bActiveMovingToService = false;
     bool bServiceInProgress = false;
     TArray<TWeakObjectPtr<ANIARNPCCharacter>> WaitingNPCs;
+    TArray<TWeakObjectPtr<ANIARNPCCharacter>> SeatedNPCs;
     TWeakObjectPtr<ANIARNPCCharacter> ActiveNPC;
     float ServiceSecondsRemaining = 0.0f;
 };
