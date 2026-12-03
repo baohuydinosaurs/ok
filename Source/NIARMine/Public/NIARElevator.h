@@ -74,5 +74,4 @@ private:
     int32 TargetFloor = 0;
     float DoorDwellRemaining = 0.0f;
     ENIARElevatorState State = ENIARElevatorState::Idle;
-    FVector CabinClosedLocation = FVector::ZeroVector;
 };
