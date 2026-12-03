@@ -1,0 +1,6 @@
+export class NPCPopulationManager {
+ constructor(entities,{limit=1000}={}){this.entities=entities;this.limit=limit}
+ all(){return this.entities.all().filter(n=>n.kind==="npc")}
+ stats(){const rows=this.all(),living=rows.filter(n=>n.status!=="deceased");const ages={infant:0,toddler:0,child:0,teen:0,adult:0,senior:0};for(const n of living){const a=n.age??18;ages[a<2?"infant":a<6?"toddler":a<13?"child":a<18?"teen":a<60?"adult":"senior"]++}const genders={male:0,female:0,other:0,unspecified:0};for(const n of living){const g=String(n.gender??"").toLowerCase();if(g==="male"||g==="nam")genders.male++;else if(g==="female"||g==="nữ")genders.female++;else if(g)genders.other++;else genders.unspecified++}return {total:rows.length,living:living.length,deceased:rows.length-living.length,capacity:this.limit,available:Math.max(0,this.limit-rows.length),ages,genders,active:living.filter(n=>n.active!==false).length,hibernated:living.filter(n=>n.active===false).length}}
+ canCreate(count=1){return Number.isInteger(count)&&count>=0&&this.all().length+count<=this.limit}
+}
