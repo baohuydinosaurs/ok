@@ -42,3 +42,19 @@ No HTML/Three.js prototype is used. No paid service or asset is required by this
 ### NPC persistence scope
 
 Save schema v2 stores the persistent GUID, display name, age, height, transform, and five needs values for NPC actors already present in the loaded world. Loading restores matching actors by GUID. It does not spawn missing NPCs, serialize navigation/relationships/inventory, or prove persistence in a running UE build.
+
+## NPC schedule-driven navigation (source implemented, runtime unverified)
+
+NPCs now include a native `UNIARNPCNavigationComponent`. When their deterministic schedule changes activity, the component searches the current level for the first actor carrying the matching destination tag and asks the NPC's `AAIController` to move there.
+
+Destination actor tags:
+- `NIAR_Sleeping`
+- `NIAR_Preparing`
+- `NIAR_Commuting`
+- `NIAR_Working`
+- `NIAR_Eating`
+- `NIAR_Exercising`
+- `NIAR_Socializing`
+- `NIAR_Relaxing`
+
+UE5 level setup still required: place destination actors, assign the tags above, add a NavMeshBoundsVolume covering walkable space, and build navigation data. NPCs must be spawned/placed with AI possession enabled. This code does not create rooms, furniture, schedules per individual, crowd avoidance, elevator traversal, or guarantee a reachable path. Missing destination or AI controller means no movement request is issued. No UE build or runtime test has been performed.
