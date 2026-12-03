@@ -33,6 +33,8 @@ public:
 
 protected:
     virtual void BeginPlay() override;
+    virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+    void HandleMinuteAdvanced(float HourOfDay);
 
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="NIAR|NPC|Schedule")
     float WakeHour = 6.5f;
