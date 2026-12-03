@@ -1,6 +1,7 @@
 #include "NIARNPCNavigationComponent.h"
 #include "NIARNPCCharacter.h"
 #include "NIARNPCNeedsComponent.h"
+#include "NIARNPCActivityStation.h"
 #include "AIController.h"
 #include "Navigation/PathFollowingComponent.h"
 #include "Engine/World.h"
@@ -32,14 +33,10 @@ void UNIARNPCNavigationComponent::HandleMoveCompleted(FAIRequestID, TEnumAsByte<
 }
 void UNIARNPCNavigationComponent::CompleteDestinationActivity(){
  ANIARNPCCharacter* NPC=Cast<ANIARNPCCharacter>(GetOwner()); if(!NPC)return;
- UNIARNPCNeedsComponent* N=NPC->GetNeedsComponent(); if(!N)return;
- if(CurrentDestinationTag==TEXT("NIAR_Drinking")) N->ApplyNeedRecovery(0,55,0,0,0);
- else if(CurrentDestinationTag==TEXT("NIAR_Eating")) N->ApplyNeedRecovery(45,8,0,0,0);
- else if(CurrentDestinationTag==TEXT("NIAR_Resting")||CurrentDestinationTag==TEXT("NIAR_Sleeping")) N->ApplyNeedRecovery(0,0,45,0,0);
- else if(CurrentDestinationTag==TEXT("NIAR_Hygiene")) N->ApplyNeedRecovery(0,0,0,0,55);
- else if(CurrentDestinationTag==TEXT("NIAR_Socializing")) N->ApplyNeedRecovery(0,0,0,40,0);
- else if(CurrentDestinationTag==TEXT("NIAR_Exercising")) N->ApplyNeedRecovery(0,-8,-8,0,0);
- bHasActivityDestination=true;
+ ANIARNPCActivityStation* Station=Cast<ANIARNPCActivityStation>(CurrentDestinationActor.Get());
+ const bool bServed=Station&&Station->TryServeNPC(NPC);
+ bHasActivityDestination=bServed;
+ if(!bServed) CurrentDestinationActor.Reset();
  RefreshActivityDestination();
 }
 FName UNIARNPCNavigationComponent::GetNeedDrivenDestinationTag(const UNIARNPCNeedsComponent* N) const{
@@ -74,13 +71,16 @@ void UNIARNPCNavigationComponent::RefreshActivityDestination(){
  if(Tag==CurrentDestinationTag&&bHasActivityDestination)return;
  CurrentDestinationTag=Tag;
  UWorld* W=GetWorld(); if(!W)return;
- for(TActorIterator<AActor> It(W);It;++It){
-  AActor* A=*It;
-  if(A&&A!=NPC&&A->ActorHasTag(Tag)){
-   const EPathFollowingRequestResult::Type R=AI->MoveToActor(A,AcceptanceRadius,true,true,true,nullptr,true);
+ for(TActorIterator<ANIARNPCActivityStation> It(W);It;++It){
+  ANIARNPCActivityStation* Station=*It;
+  if(Station&&Station->CanServe(Tag)){
+   const EPathFollowingRequestResult::Type R=AI->MoveToActor(Station,AcceptanceRadius,true,true,true,nullptr,true);
    bHasActivityDestination=(R!=EPathFollowingRequestResult::Failed);
+   if(bHasActivityDestination) CurrentDestinationActor=Station;
+   else CurrentDestinationActor.Reset();
    return;
   }
  }
+ CurrentDestinationActor.Reset();
  AI->StopMovement(); bHasActivityDestination=false;
 }
