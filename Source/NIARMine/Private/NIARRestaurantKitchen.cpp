@@ -1,4 +1,6 @@
 #include "NIARRestaurantKitchen.h"
+#include "NIARNPCCharacter.h"
+#include "AIController.h"
 
 ANIARRestaurantKitchen::ANIARRestaurantKitchen()
 {
@@ -71,6 +73,23 @@ bool ANIARRestaurantKitchen::TryBeginNextOrder()
 
         ActiveOrder = NextOrder.OrderId;
         ActivePreparationRemaining = FMath::Max(0.1f, Recipe->PreparationSeconds);
+        bUsingChef = IsValid(AssignedChef) && IsValid(ChefWorkPoint) && IsValid(AssignedChef->GetController());
+        bChefMoveRequested = false;
+        bChefHasArrived = !bUsingChef;
+        if (bUsingChef)
+        {
+            if (AAIController* ChefAI = Cast<AAIController>(AssignedChef->GetController()))
+            {
+                ChefAI->MoveToActor(ChefWorkPoint, 100.0f);
+                bChefMoveRequested = true;
+                OnChefWorkStageChanged(AssignedChef, ActiveOrder, 1);
+            }
+            else
+            {
+                bUsingChef = false;
+                bChefHasArrived = true;
+            }
+        }
         SetOrderStatus(NextOrder.OrderId, NextOrder.DishId, ENIARKitchenOrderStatus::Preparing);
         return true;
     }
@@ -87,6 +106,29 @@ void ANIARRestaurantKitchen::Tick(float DeltaSeconds)
         return;
     }
 
+    if (bUsingChef && !bChefHasArrived)
+    {
+        if (!IsValid(AssignedChef) || !IsValid(ChefWorkPoint))
+        {
+            const FGuid FailedOrder = ActiveOrder;
+            const FName* Dish = OrderDishes.Find(FailedOrder);
+            SetOrderStatus(FailedOrder, Dish ? *Dish : NAME_None, ENIARKitchenOrderStatus::Failed);
+            ActiveOrder.Invalidate();
+            bUsingChef = false;
+            TryBeginNextOrder();
+            return;
+        }
+        if (FVector::DistSquared2D(AssignedChef->GetActorLocation(), ChefWorkPoint->GetActorLocation()) <= FMath::Square(150.0f))
+        {
+            bChefHasArrived = true;
+            OnChefWorkStageChanged(AssignedChef, ActiveOrder, 2);
+        }
+        else
+        {
+            return;
+        }
+    }
+
     ActivePreparationRemaining -= DeltaSeconds;
     if (ActivePreparationRemaining <= 0.0f)
     {
@@ -96,6 +138,13 @@ void ANIARRestaurantKitchen::Tick(float DeltaSeconds)
         ActiveOrder.Invalidate();
         ActivePreparationRemaining = 0.0f;
         SetOrderStatus(FinishedOrder, FinishedDish, ENIARKitchenOrderStatus::Ready);
+        if (bUsingChef && IsValid(AssignedChef))
+        {
+            OnChefWorkStageChanged(AssignedChef, FinishedOrder, 3);
+        }
+        bUsingChef = false;
+        bChefMoveRequested = false;
+        bChefHasArrived = false;
         TryBeginNextOrder();
     }
 }
