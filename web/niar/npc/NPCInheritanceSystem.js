@@ -1,0 +1,6 @@
+export class NPCInheritanceSystem {
+ constructor(entities,families,events){Object.assign(this,{entities,families,events});this.records=[]}
+ settle(npcId){const dead=this.entities.get(npcId);if(!dead||dead.status!=="deceased"||dead.inheritanceSettled)return false;const relatives=(dead.parents??[]).concat(this.families.of(npcId).flatMap(f=>f.members.map(m=>typeof m==="string"?m:m.id))).filter(id=>id!==npcId&&this.entities.get(id)?.status!=="deceased");const heirs=[...new Set(relatives)];const amount=Math.max(0,Number(dead.money)||0);if(heirs.length&&amount>0){const share=amount/heirs.length;for(const id of heirs){const n=this.entities.get(id);this.entities.update(id,{money:(Number(n.money)||0)+share})}}this.entities.update(npcId,{inheritanceSettled:true,money:0});const record={npcId,heirs,amount,minute:dead.deathMinute??0};this.records.push(record);this.events?.emit("npc:inheritance-settled",record);return {...record}}
+ snapshot(){return this.records.map(r=>({...r,heirs:[...r.heirs]}))}
+ restore(rows=[]){this.records=rows.map(r=>({...r,heirs:[...r.heirs]}))}
+}
