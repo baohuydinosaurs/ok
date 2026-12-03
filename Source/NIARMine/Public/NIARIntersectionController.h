@@ -76,6 +76,12 @@ public:
     UFUNCTION(BlueprintCallable, Category="NIAR|Traffic|Intersection")
     void SetControllerEnabled(bool bEnabled);
 
+    UFUNCTION(BlueprintPure, Category="NIAR|Traffic|Intersection")
+    bool IsApproachAAllowedToProceed() const { return bControllerEnabled && CurrentPhase == ENIARIntersectionPhase::ApproachA_Green; }
+
+    UFUNCTION(BlueprintPure, Category="NIAR|Traffic|Intersection")
+    bool IsApproachBAllowedToProceed() const { return bControllerEnabled && CurrentPhase == ENIARIntersectionPhase::ApproachB_Green; }
+
     UFUNCTION(BlueprintImplementableEvent, Category="NIAR|Traffic|Intersection")
     void OnIntersectionPhaseChanged(ENIARIntersectionPhase NewPhase);
 
