@@ -53,7 +53,12 @@ void UNIARWeatherSubsystem::HandleMinuteAdvanced(float TimeOfDayHours)
     // Wetness decays gradually after precipitation rather than snapping to dry.
     const float WetnessTarget = (WeatherState == ENIARWeatherState::Rain || WeatherState == ENIARWeatherState::Storm)
         ? Intensity : 0.f;
+    const float PreviousWetness = SurfaceWetness;
     SurfaceWetness = FMath::FInterpTo(SurfaceWetness, WetnessTarget, 1.f, WetnessTarget > SurfaceWetness ? 0.025f : 0.004f);
+    if (FMath::Abs(SurfaceWetness - PreviousWetness) >= 0.005f)
+    {
+        OnWeatherChanged.Broadcast(WeatherState, Intensity, WindSpeed, SurfaceWetness, FogDensity);
+    }
 
     if (MinutesUntilChange <= 0)
     {
