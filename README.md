@@ -34,7 +34,11 @@ This repository contains a native Unreal Engine C++ project foundation. It is **
 | Elevator Blueprint events and timed door-state machine | IMPLEMENTED, NOT COMPILED |
 | NPC base character with age/height validation and schedule component | IMPLEMENTED, NOT COMPILED |
 | NPC hunger/thirst/energy/social/hygiene simulation | IMPLEMENTED, NOT COMPILED |
-| NPC identity/transform/needs persistence (records retained in schema v3) | IMPLEMENTED, NOT COMPILED |\n| Vehicle/pedestrian/service route authoring and route registry | IMPLEMENTED, NOT COMPILED |\n| Parking bay layout and tagged-vehicle occupancy events | IMPLEMENTED, NOT COMPILED |\n| Water-feature weather material integration | IMPLEMENTED, NOT COMPILED |\n| Weather snapshot in save schema v3 with v1/v2 compatibility | IMPLEMENTED, NOT COMPILED |
+| NPC identity/transform/needs persistence (records retained in schema v3) | IMPLEMENTED, NOT COMPILED |
+| Vehicle/pedestrian/service route authoring and route registry | IMPLEMENTED, NOT COMPILED |
+| Parking bay layout and tagged-vehicle occupancy events | IMPLEMENTED, NOT COMPILED |
+| Water-feature weather material integration | IMPLEMENTED, NOT COMPILED |
+| Weather snapshot in save schema v3 with v1/v2 compatibility | IMPLEMENTED, NOT COMPILED |
 | Unreal Build Tool compile | NOT TESTED |
 | Android packaging / device launch | NOT TESTED |
 | Actual 3D tower, art, lighting, animation | NOT IMPLEMENTED |
