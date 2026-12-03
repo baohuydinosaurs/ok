@@ -71,7 +71,7 @@ function render(){
  $("#autonomy-status").textContent=world.life.autonomy.enabled?"AI tự chủ đang hoạt động · "+world.entities.all().filter(n=>n.kind==="npc").length+" cư dân được quản lý.":"AI tự chủ đang tạm dừng.";
  $("#autonomy-toggle").textContent=world.life.autonomy.enabled?"Tạm tắt AI tự chủ":"Bật AI tự chủ";
  const socialPeople=world.entities.all().filter(n=>n.kind==="npc");const activeCouples=socialPeople.filter(n=>world.life.social.romance.status(n.id)).length/2;$("#social-overview").textContent=socialPeople.length+" cư dân · "+world.life.social.families.all().length+" gia đình · "+world.life.social.lifeEvents.snapshot().items.length+" sự kiện · "+activeCouples+" cặp đang hẹn hò.";
- const population=world.getNPCPopulation();$("#population-status").textContent=population.living.toLocaleString("vi-VN")+" / 1.000 NPC đang sống · "+population.deceased.toLocaleString("vi-VN")+" đã mất · Còn "+population.available.toLocaleString("vi-VN")+" chỗ.";$("#npc-birth").disabled=population.available===0;
+ const population=world.getNPCPopulation();$("#population-status").textContent=population.total.toLocaleString("vi-VN")+" / 1.000 NPC đã tạo · "+population.living.toLocaleString("vi-VN")+" đang sống · "+population.deceased.toLocaleString("vi-VN")+" đã mất · Còn "+population.available.toLocaleString("vi-VN")+" chỗ.";$("#npc-birth").disabled=population.available===0;
  drawWorldMap();drawInteriorRoom();
  const host=$("#people");host.replaceChildren();
  for(const npc of world.entities.all().filter(n=>n.kind==="npc")){
