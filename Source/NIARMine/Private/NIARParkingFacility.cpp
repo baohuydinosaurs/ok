@@ -79,8 +79,9 @@ void ANIARParkingFacility::RebuildParkingSlots()
     }
 
     ClearGeneratedComponents();
-    const int32 SafeCount = FMath::Clamp(SlotCount, 0, 500);
     const float SafeSpacing = FMath::Max(200.f, SlotSpacing);
+    const int32 GeometricCapacity = FMath::Max(0, FMath::FloorToInt(ParkingRowSpline->GetSplineLength() / SafeSpacing));
+    const int32 SafeCount = FMath::Min(FMath::Clamp(SlotCount, 0, 500), GeometricCapacity);
 
     UHierarchicalInstancedStaticMeshComponent* Markings = nullptr;
     if (bGenerateBayMarkings && BayMarkingMesh)
