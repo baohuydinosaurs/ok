@@ -6,7 +6,14 @@ const roster=[
 {id:"npc-minh",kind:"npc",name:"Minh",age:34,job:"Quản lý vận hành",activity:"working",position:{x:5,y:2},needs:{hunger:58,thirst:72,energy:64,social:82,hygiene:88}},
 {id:"npc-an",kind:"npc",name:"An",age:27,job:"Thiết kế tự do",activity:"personal",position:{x:9,y:1},needs:{hunger:88,thirst:45,energy:49,social:36,hygiene:76}}
 ];
-if(!world.load()){roster.forEach(n=>world.entities.add(n));world.schedule.update(world.clock.minuteOfDay)}
+if(!world.load()){
+ roster.forEach(n=>{world.entities.add(n);world.initializeResident(n)});
+ world.housing.assign("home-a","npc-linh");world.housing.assign("home-a","npc-minh");world.housing.assign("home-b","npc-an");
+ world.households.create({id:"household-linh-minh",name:"Gia đình căn hộ A",homeId:"home-a",leaderId:"npc-linh"});world.households.addMember("household-linh-minh","npc-minh");
+ world.chores.schedule({id:"chore-clean-a",homeId:"home-a",npcId:"npc-linh",task:"clean",minute:600});
+ world.chores.schedule({id:"chore-cook-b",homeId:"home-b",npcId:"npc-an",task:"cook",minute:690});
+ world.schedule.update(world.clock.minuteOfDay);
+}
 const labels={hunger:"Đói",thirst:"Khát",energy:"Năng lượng",social:"Xã hội",hygiene:"Vệ sinh"};
 const activity={sleeping:"Đang ngủ",preparing:"Chuẩn bị ngày mới",working:"Đang làm việc",eating:"Đang ăn",commuting:"Đang di chuyển",socializing:"Đang giao lưu",relaxing:"Đang thư giãn",personal:"Sinh hoạt cá nhân"};
 function render(){
@@ -20,13 +27,16 @@ function render(){
   const head=document.createElement("div");head.className="person-head";
   const title=document.createElement("div");const name=document.createElement("h3");name.textContent=npc.name;const meta=document.createElement("p");meta.textContent=`${npc.age} tuổi · ${npc.job||"Chưa có công việc"}`;title.append(name,meta);
   const state=document.createElement("span");state.className="state";state.textContent=activity[npc.activity]||npc.activity;head.append(title,state);card.append(head);
+  const home=world.housing.homeOf(npc.id);const living=document.createElement("p");living.className="living-summary";living.textContent=`Nhà: ${home?.name??"Chưa có"} · Ví: ${Math.floor(world.wallets.balance(npc.id))} xu`;card.append(living);
   for(const [key,label] of Object.entries(labels)){const line=document.createElement("div");line.className="need";const caption=document.createElement("div");caption.className="need-label";const t=document.createElement("span");t.textContent=label;const val=document.createElement("b");val.textContent=Math.round(npc.needs[key])+"%";caption.append(t,val);const track=document.createElement("div");track.className="track";const fill=document.createElement("i");fill.style.width=Math.max(0,Math.min(100,npc.needs[key]))+"%";track.append(fill);line.append(caption,track);card.append(line)}
   const actions=document.createElement("div");actions.className="actions";
   const act=document.createElement("button");act.textContent="Tự chăm sóc";act.addEventListener("click",()=>{const result=world.actForNPC(npc.id);$("#notice").textContent=npc.name+" chọn hành động: "+result;render()});
   const meet=document.createElement("button");meet.textContent="Gặp NPC";meet.className="quiet";meet.addEventListener("click",()=>{const result=world.meetNearest(npc.id);$("#notice").textContent=result?npc.name+" gặp "+result.other.name+". "+result.result.text:"Không có NPC nào ở gần.";render()});
   const talk=document.createElement("button");const active=world.conversations.activeFor(npc.id);talk.textContent=active?"Kết thúc trò chuyện":"Trò chuyện";talk.className="quiet";talk.addEventListener("click",()=>{if(active){world.conversations.end(npc.id);$("#notice").textContent="Cuộc trò chuyện đã kết thúc."}else{const nearby=world.perception.nearby(npc.id,12)[0]?.npc;const line=nearby?world.startConversation(npc.id,nearby.id):null;$("#notice").textContent=line?npc.name+" nói với "+nearby.name+": "+line.text:"Không có ai ở gần để trò chuyện."}render()});
+  const shop=document.createElement("button");shop.textContent="Mua nước";shop.className="quiet";shop.addEventListener("click",()=>{const order=world.purchase(npc.id,"water",1);$("#notice").textContent=order?npc.name+" mua nước, còn "+Math.floor(world.wallets.balance(npc.id))+" xu.":"Không đủ tiền hoặc hết hàng.";render()});
+  const appointment=document.createElement("button");appointment.textContent="Hẹn gặp";appointment.className="quiet";appointment.addEventListener("click",()=>{const ok=world.createAppointment(npc.id,"Gặp gỡ cư dân",world.clock.minuteOfDay+30);$("#notice").textContent=ok?"Đã thêm lịch hẹn sau 30 phút.":"Không thể tạo lịch hẹn.";render()});
   const chat=document.createElement("button");chat.textContent="Tạo kỷ niệm";chat.className="quiet";chat.addEventListener("click",()=>{world.memories.remember(npc.id,{tag:"player_interaction",summary:"Có một tương tác với người chơi.",minute:(world.clock.day-1)*1440+world.clock.minuteOfDay});$("#notice").textContent="Đã lưu một ký ức cho "+npc.name;render()});
-  actions.append(act,meet,talk,chat);card.append(actions);
+  actions.append(act,meet,talk,shop,appointment,chat);card.append(actions);
   const circle=world.socialNetwork.circles(npc.id);const social=document.createElement("p");social.className="social-summary";social.textContent=`Quan hệ: ${circle.close.length} thân thiết · ${circle.known.length} quen biết`;card.append(social);host.append(card);
  }
 }
@@ -36,7 +46,7 @@ $("#save").addEventListener("click",()=>{$("#notice").textContent=world.save()?"
 $("#load").addEventListener("click",()=>{$("#notice").textContent=world.load()?"Đã tải bản lưu.":"Chưa có bản lưu hợp lệ.";render()});
 $("#contribute").addEventListener("click",()=>{const npc=world.entities.all().find(n=>n.kind==="npc");if(npc)world.community.contribute("campus-welcome",npc.id,1);$("#notice").textContent="Đã đóng góp cho mục tiêu cộng đồng.";render()});
 $("#group").addEventListener("click",()=>{const members=world.entities.all().filter(n=>n.kind==="npc");const id="community-meetup-"+(world.clock.day)+"-"+world.clock.minuteOfDay;if(world.groups.create({id,title:"Buổi gặp mặt cư dân",hostId:members[0]?.id,capacity:6})&&members[1])world.groups.join(id,members[1].id);$("#notice").textContent="Đã tạo hoạt động nhóm: buổi gặp mặt cư dân.";});
-$("#add").addEventListener("click",()=>{const id="npc-"+crypto.randomUUID();const count=world.entities.all().filter(n=>n.kind==="npc").length+1;world.entities.add({id,kind:"npc",name:"Cư dân "+count,age:25+Math.floor(Math.random()*26),job:"Cư dân",activity:"personal",position:{x:Math.random()*12,y:Math.random()*8},needs:{hunger:85,thirst:90,energy:90,social:70,hygiene:90}});$("#notice").textContent="Đã thêm cư dân mới.";render()});
+$("#add").addEventListener("click",()=>{const id="npc-"+crypto.randomUUID();const count=world.entities.all().filter(n=>n.kind==="npc").length+1;world.entities.add({id,kind:"npc",name:"Cư dân "+count,age:25+Math.floor(Math.random()*26),job:"Cư dân",activity:"personal",position:{x:Math.random()*12,y:Math.random()*8},needs:{hunger:85,thirst:90,energy:90,social:70,hygiene:90}});world.initializeResident(world.entities.get(id));const home=world.housing.all().find(h=>h.residents.length<h.capacity);if(home)world.housing.assign(home.id,id);$("#notice").textContent="Đã thêm cư dân mới.";render()});
 world.events.on("npc:activity",()=>render());
 let previous=performance.now();
 function frame(now){const dt=Math.min(.25,(now-previous)/1000);previous=now;world.tick(dt);requestAnimationFrame(frame)}
